@@ -194,7 +194,9 @@
     "address": "Alamat",
     "managerLabel": "Pengelola",
     "levelNotOffered": "Tidak dibuka",
-    "levelPartial": "Sebagian kelas"
+    "levelPartial": "Sebagian kelas",
+    "scheduleUnknown": "Hubungi unit untuk jadwal",
+    "levelsUnknown": "Hubungi unit untuk info program"
   },
   "Activities": {
     "overline": "Kegiatan Seru",
@@ -1119,7 +1121,6 @@
       "slugTaken": "Slug ini sudah dipakai unit lain di kabupaten/kota yang sama.",
       "latitudeInvalid": "Lintang harus di antara -11,5 dan 6,5 (wilayah Indonesia). Pastikan lintang dan bujur tidak tertukar.",
       "longitudeInvalid": "Bujur harus di antara 94,5 dan 141,5 (wilayah Indonesia).",
-      "levelsRequired": "Pilih minimal satu level yang dibuka unit ini.",
       "quotaFull": "Kuota desa ini sudah penuh, jadi unit belum bisa diaktifkan. Lepas pesanan slot di Kuota Wilayah (jika pesanan itu untuk unit ini) atau pilih status lain.",
       "quotaFullHold": "Kuota desa ini sudah penuh, jadi slot untuk unit dalam persiapan ini tidak bisa dipesan. Pilih desa lain atau lepas pesanan slot lain di Kuota Wilayah.",
       "quotaExceeded": "Slot yang tersisa di desa ini hanya {limit}.",
@@ -1140,7 +1141,9 @@
       "gradeRange": "Kelas akhir tidak boleh lebih awal dari kelas awal.",
       "classNameTaken": "Nama kelas ini sudah dipakai di program yang sama.",
       "classInUse": "Ada kelas yang dibuka unit secara khusus. Lepas kelas itu dari unitnya dulu sebelum menghapusnya.",
-      "classesRequired": "Pilih minimal satu kelas di setiap level yang dibuka."
+      "classesRequired": "Pilih minimal satu kelas di setiap level yang dibuka.",
+      "coordinatesPair": "Isi lintang dan bujur sekaligus, atau kosongkan keduanya.",
+      "scheduleIncomplete": "Lengkapi hari, jam buka, dan jam tutup, atau kosongkan semuanya."
     },
     "back": "Kembali",
     "removeItem": "Hapus {item}",
@@ -1556,7 +1559,9 @@
       "levelsHint": "Centang level, lalu pilih kelas yang dibuka. Semua kelas dicentang berarti seluruh level, termasuk kelas yang ditambahkan nanti.",
       "allClasses": "Semua kelas",
       "someClasses": "{count} dari {total} kelas",
-      "classesOf": "Kelas {level}"
+      "classesOf": "Kelas {level}",
+      "courseName": "Nama bimbel",
+      "courseNameHint": "Nama lembaga milik mitra, tampil kecil di bawah nama unit. Boleh kosong."
     }
   },
   "AdminQuota": {

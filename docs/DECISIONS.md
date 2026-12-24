@@ -755,3 +755,18 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
     is poor;
   - a second search box on Cek Unit, set aside: two boxes in one panel confuse.
 - **Follow-up:** An area without a comma ("tanah baru depok") is still read as one name; the area line disambiguates.
+
+## ADR-048 — Existing partner units are imported with unknown details left empty
+
+- **Status:** accepted (2026-12-24)
+- **Context:** BEC's partner list has name, centre name, people, phone and address, but no map pin, opening hours or
+  programs. The units should be listed anyway, and nothing may be made up for them.
+- **Decision:**
+  - a unit's pin, schedule and programs are optional (pin: both coordinates or neither; schedule: days and both times or
+    nothing). The public site says to contact the unit, directions search the address, and a unit without a pin has
+    no distance and follows the others when sorting by location;
+  - `units.course_name` holds the partner's own centre name, shown under the unit name;
+  - `pnpm db:import-units <file.json>` adds existing units with the number they already have as their code. It checks
+    every row with the admin form's rules, is a dry run without `--confirm`, only adds, and skips codes that exist.
+    The file holds personal data and is never committed.
+- **Follow-up:** Complete pins, schedules and programs in admin as partners send them. Contract periods are not stored.

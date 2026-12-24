@@ -81,11 +81,10 @@ export type LocalBusinessInput = {
   streetAddress: string;
   locality: string;
   region?: string;
-  geo: { lat: number; lng: number };
-  /** schema.org day names, e.g. ["Monday", "Tuesday"]. */
-  openDays: readonly string[];
-  opens: string;
-  closes: string;
+  /** Left out when the place has no map pin. */
+  geo?: { lat: number; lng: number };
+  /** Left out while unknown; `days` are schema.org day names, e.g. ["Monday", "Tuesday"]. */
+  hours?: { days: readonly string[]; opens: string; closes: string };
 };
 
 /** `LocalBusiness` for a BEC unit (AGENTS.md § 4 SEO). */
@@ -102,13 +101,17 @@ export function localBusinessJsonLd(unit: LocalBusinessInput): JsonLdThing {
       ...(unit.region ? { addressRegion: unit.region } : {}),
       addressCountry: "ID",
     },
-    geo: { "@type": "GeoCoordinates", latitude: unit.geo.lat, longitude: unit.geo.lng },
-    openingHoursSpecification: {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: unit.openDays,
-      opens: unit.opens,
-      closes: unit.closes,
-    },
+    ...(unit.geo && {
+      geo: { "@type": "GeoCoordinates", latitude: unit.geo.lat, longitude: unit.geo.lng },
+    }),
+    ...(unit.hours && {
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: unit.hours.days,
+        opens: unit.hours.opens,
+        closes: unit.hours.closes,
+      },
+    }),
   };
 }
 

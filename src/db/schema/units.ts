@@ -39,21 +39,24 @@ export const units = pgTable(
     /** URL segment, unique within the unit's regency (checked by the service, ADR-021). */
     slug: varchar({ length: 80 }).notNull(),
     name: varchar({ length: 120 }).notNull(),
+    /** The partner's own course name ("Rumah Belajar Bintang"), shown with the unit name; may be empty. */
+    courseName: varchar({ length: 120 }).notNull().default(""),
     status: unitStatusEnum().notNull().default("onboarding"),
     enrollment: enrollmentStatusEnum().notNull().default("open"),
     villageCode: varchar({ length: 13 })
       .notNull()
       .references(() => regions.code),
     address: text().notNull(),
-    latitude: doublePrecision().notNull(),
-    longitude: doublePrecision().notNull(),
+    /** Both set or both null: without a pin the unit has no distance and maps search its address. */
+    latitude: doublePrecision(),
+    longitude: doublePrecision(),
     managerName: varchar({ length: 120 }).notNull(),
     /** International digits without "+", e.g. "6281200000001". */
     whatsapp: varchar({ length: 16 }).notNull(),
-    /** ISO weekdays the unit is open (1 = Monday … 7 = Sunday). */
+    /** ISO weekdays the unit is open (1 = Monday … 7 = Sunday); empty while the schedule is unknown. */
     openDays: smallint().array().notNull(),
-    opensAt: time().notNull(),
-    closesAt: time().notNull(),
+    opensAt: time(),
+    closesAt: time(),
     /** Currently enrolled students, kept up to date by the unit owner / admin. */
     studentsCount: integer().notNull().default(0),
     /** First day of operation; shown on the unit page and used for "newest units". */
@@ -69,6 +72,10 @@ export const units = pgTable(
     check(
       "units_coordinates",
       sql`${table.latitude} between -90 and 90 and ${table.longitude} between -180 and 180`,
+    ),
+    check(
+      "units_coordinates_pair",
+      sql`(${table.latitude} is null) = (${table.longitude} is null)`,
     ),
   ],
 );

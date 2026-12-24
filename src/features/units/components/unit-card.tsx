@@ -32,7 +32,7 @@ export async function UnitCard({ unit, distanceLabel, path }: UnitCardProps) {
         code: t("code", { code: unit.code }),
         enrollment: t("enrollment", { status: unit.enrollment }),
         manager: t("manager", { name: unit.manager }),
-        schedule: formatUnitSchedule(unit, locale),
+        schedule: formatUnitSchedule(unit, locale) ?? t("scheduleUnknown"),
         whatsappUrl: buildWhatsAppUrl(unit.whatsapp, tWhatsApp("unit", { unit: unit.name })),
         levelSlots: buildLevelSlots(levels, unit),
         labels: {
@@ -42,6 +42,7 @@ export async function UnitCard({ unit, distanceLabel, path }: UnitCardProps) {
           levels: t("levels"),
           levelNotOffered: t("levelNotOffered"),
           levelPartial: t("levelPartial"),
+          levelsUnknown: t("levelsUnknown"),
           chat: t("chat"),
           directions: t("directions"),
         },

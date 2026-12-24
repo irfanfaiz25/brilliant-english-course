@@ -27,8 +27,14 @@ export function unitJsonLd(
     locality: unit.regency,
     region,
     geo: unit.location,
-    openDays: unit.openDays.map((day) => SCHEMA_DAYS[day - 1] ?? "Monday"),
-    opens: unit.opensAt,
-    closes: unit.closesAt,
+    ...(unit.openDays.length > 0 &&
+      unit.opensAt &&
+      unit.closesAt && {
+        hours: {
+          days: unit.openDays.map((day) => SCHEMA_DAYS[day - 1] ?? "Monday"),
+          opens: unit.opensAt,
+          closes: unit.closesAt,
+        },
+      }),
   });
 }

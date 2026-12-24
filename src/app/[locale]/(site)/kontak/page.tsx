@@ -39,11 +39,13 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
 
   const t = await getTranslations("Contact");
   const contact = await getContactSettings();
-  const hours = contact.officeHours.map((entry) =>
-    formatUnitSchedule(
-      { openDays: entry.days, opensAt: entry.opens, closesAt: entry.closes },
-      locale,
-    ),
+  const hours = contact.officeHours.map(
+    (entry) =>
+      formatUnitSchedule(
+        { openDays: entry.days, opensAt: entry.opens, closesAt: entry.closes },
+        locale,
+        // Office hours always have days and times (their settings schema requires them).
+      ) ?? "",
   );
 
   return (

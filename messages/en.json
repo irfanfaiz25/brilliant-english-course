@@ -194,7 +194,9 @@
     "address": "Address",
     "managerLabel": "Manager",
     "levelNotOffered": "Not offered",
-    "levelPartial": "Some classes"
+    "levelPartial": "Some classes",
+    "scheduleUnknown": "Contact the unit for the schedule",
+    "levelsUnknown": "Contact the unit about programs"
   },
   "Activities": {
     "overline": "Fun Activities",
@@ -1119,7 +1121,6 @@
       "slugTaken": "Another unit in the same regency already uses this slug.",
       "latitudeInvalid": "Latitude must be between -11.5 and 6.5 (Indonesia). Check that latitude and longitude are not swapped.",
       "longitudeInvalid": "Longitude must be between 94.5 and 141.5 (Indonesia).",
-      "levelsRequired": "Choose at least one level this unit offers.",
       "quotaFull": "This village's quota is full, so the unit cannot be active yet. Release a reservation in Regional Quota (if it was made for this unit) or choose another status.",
       "quotaFullHold": "This village's quota is full, so no slot can be held for this onboarding unit. Choose another village or release another reservation in Regional Quota.",
       "quotaExceeded": "Only {limit} slots are left in this village.",
@@ -1140,7 +1141,9 @@
       "gradeRange": "The last school year cannot come before the first.",
       "classNameTaken": "This class name is already used in this program.",
       "classInUse": "A class is opened specifically by a unit. Remove it from that unit before deleting it.",
-      "classesRequired": "Choose at least one class in each level offered."
+      "classesRequired": "Choose at least one class in each level offered.",
+      "coordinatesPair": "Fill both latitude and longitude, or leave both empty.",
+      "scheduleIncomplete": "Fill the days, opening and closing time, or leave them all empty."
     },
     "back": "Back",
     "removeItem": "Remove {item}",
@@ -1556,7 +1559,9 @@
       "levelsHint": "Tick a level, then choose the classes it opens. All classes ticked means the whole level, including classes added later.",
       "allClasses": "All classes",
       "someClasses": "{count} of {total} classes",
-      "classesOf": "{level} classes"
+      "classesOf": "{level} classes",
+      "courseName": "Course centre name",
+      "courseNameHint": "The partner's own centre name, shown small under the unit name. Optional."
     }
   },
   "AdminQuota": {

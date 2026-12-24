@@ -4,13 +4,7 @@ import { enrollmentStatuses, unitStatuses } from "@/config/enums";
 import { limits } from "@/config/limits";
 import { levelSlugSchema, type LevelBadge } from "@/features/programs/schema";
 import { regionCodeSchema, villageCodeField } from "@/features/regions/schema";
-import {
-  integerField,
-  textField,
-  timeField,
-  weekdaysField,
-  whatsappField,
-} from "@/lib/form-schemas";
+import { integerField, textField, timeField, whatsappField } from "@/lib/form-schemas";
 import { slugSchemaPattern } from "@/lib/slug";
 
 /** Network-wide numbers shown on the site; always computed from data, never typed in (AGENTS.md § 4). */
@@ -34,19 +28,26 @@ export const unitSummarySchema = z.object({
   /** URL segment of the unit page, unique within its regency (admin-editable from Phase 4c). */
   slug: z.string().regex(slugSchemaPattern),
   name: z.string().min(1),
+  /** The partner's own course name; absent when it has none. */
+  courseName: z.string().optional(),
   address: z.string().min(1),
   district: z.string().min(1),
   regency: z.string().min(1),
   /** Kemendagri village code; the region filter matches any ancestor of it. */
   villageCode: regionCodeSchema,
-  location: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }),
+  /** Absent when the unit has no map pin yet. */
+  location: z
+    .object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) })
+    .optional(),
   manager: z.string().min(1),
   whatsapp: z.string().min(8),
   /** ISO weekdays the unit is open (1 = Monday … 7 = Sunday). */
-  openDays: z.array(z.number().int().min(1).max(7)).min(1),
-  opensAt: timeSchema,
-  closesAt: timeSchema,
-  levels: z.array(levelSlugSchema).min(1),
+  /** Empty, with no times, while the schedule is unknown. */
+  openDays: z.array(z.number().int().min(1).max(7)),
+  opensAt: timeSchema.optional(),
+  closesAt: timeSchema.optional(),
+  /** Empty while the unit's programs are unknown. */
+  levels: z.array(levelSlugSchema),
   /** Levels the unit opens only partly → the class ids it opens there (ADR-040). */
   someClasses: z.record(levelSlugSchema, z.array(z.uuid())).optional(),
   enrollment: z.enum(enrollmentStatuses),
@@ -72,11 +73,12 @@ export type UnitStatus = (typeof unitStatuses)[number];
 const U = limits.units;
 
 const coordinate = (range: { min: number; max: number }, code: string) =>
-  z.number("numberRequired").min(range.min, code).max(range.max, code);
+  z.number("numberRequired").min(range.min, code).max(range.max, code).nullable();
 
 export const unitFormSchema = z
   .object({
     name: textField(3, U.nameMax),
+    courseName: z.string().trim().max(U.nameMax, `tooLong:${U.nameMax}`),
     slug: z
       .string()
       .trim()
@@ -92,10 +94,13 @@ export const unitFormSchema = z
     longitude: coordinate(U.longitude, "longitudeInvalid"),
     managerName: textField(3, U.managerMax),
     whatsapp: whatsappField,
-    openDays: weekdaysField,
-    opensAt: timeField,
-    closesAt: timeField,
-    levels: z.array(levelSlugSchema).min(1, "levelsRequired"),
+    /* Schedule: days and both times, or nothing at all (checked below). */
+    openDays: z
+      .array(z.number().int().min(1).max(7))
+      .refine((days) => new Set(days).size === days.length, "daysRequired"),
+    opensAt: z.union([z.literal(""), timeField]),
+    closesAt: z.union([z.literal(""), timeField]),
+    levels: z.array(levelSlugSchema),
     /**
      * Classes the unit opens (ADR-040). Every class of a level = the whole level, including
      * classes added later; a subset = only those. Ids outside the chosen levels are ignored.
@@ -105,9 +110,18 @@ export const unitFormSchema = z
     /** `YYYY-MM-DD`, or "" when the opening date is not known yet. */
     openedAt: z.union([z.literal(""), z.iso.date("dateInvalid")]),
   })
-  .refine((unit) => unit.closesAt > unit.opensAt, {
-    message: "closesBeforeOpens",
-    path: ["closesAt"],
+  .superRefine((unit, ctx) => {
+    const issue = (path: keyof typeof unit, message: string) =>
+      ctx.addIssue({ code: "custom", path: [path], message });
+    if ((unit.latitude === null) !== (unit.longitude === null)) {
+      issue(unit.latitude === null ? "latitude" : "longitude", "coordinatesPair");
+    }
+    const { openDays, opensAt, closesAt } = unit;
+    if (openDays.length === 0 && !opensAt && !closesAt) return;
+    if (openDays.length === 0) issue("openDays", "daysRequired");
+    if (!opensAt) issue("opensAt", "scheduleIncomplete");
+    if (!closesAt) issue("closesAt", "scheduleIncomplete");
+    if (opensAt && closesAt && closesAt <= opensAt) issue("closesAt", "closesBeforeOpens");
   });
 
 export type UnitFormInput = z.input<typeof unitFormSchema>;
