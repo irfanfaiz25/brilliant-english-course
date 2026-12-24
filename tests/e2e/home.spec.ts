@@ -41,7 +41,7 @@ test.describe("home page — top sections", () => {
 
     await expect(programs.getByRole("article")).toHaveCount(3);
     await expect(
-      programs.getByRole("link", { name: "Lihat detail level" }).first(),
+      programs.getByRole("link", { name: "Kenalan dengan Bahasa Inggris" }),
     ).toHaveAttribute("href", "/program#kindy");
   });
 
@@ -61,7 +61,7 @@ test.describe("home page — top sections", () => {
       "href",
       "/en/find-a-unit",
     );
-    await expect(page.getByRole("link", { name: "See level details" }).first()).toHaveAttribute(
+    await expect(page.getByRole("link", { name: "First Steps in English" })).toHaveAttribute(
       "href",
       "/en/programs#kindy",
     );

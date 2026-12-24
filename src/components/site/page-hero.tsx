@@ -46,8 +46,7 @@ export function PageHero({
 
       <div className="mx-auto flex w-full max-w-page flex-col gap-4 px-5 pt-8 pb-6 md:px-8 md:pt-12 lg:pb-8">
         <Breadcrumbs items={breadcrumbs} className="animate-rise-in" />
-        <p className="inline-flex animate-rise-in items-center gap-2 text-overline text-partner uppercase [animation-delay:90ms]">
-          <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />
+        <p className="animate-rise-in text-overline text-partner uppercase [animation-delay:90ms]">
           {overline}
         </p>
         <h1

@@ -38,8 +38,6 @@ export async function ProgramsSection({ levels }: { levels: Level[] }) {
       <LevelCard
         level={level}
         ageLabel={t("ageRange", { min: level.ageMin, max: level.ageMax })}
-        detailLabel={t("detailLink")}
-        classesLabel={t("classesLabel")}
         gradeLabel={span ? formatGradeSpan(span.from, span.to, grades) : undefined}
       />
     );

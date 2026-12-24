@@ -19,8 +19,6 @@ export async function levelCardLabels(): Promise<LevelCardLabels> {
         locale,
         {
           ageRange: t.raw("ageRange") as string,
-          detailLink: t("detailLink"),
-          classes: t("classesLabel"),
           grades,
         },
       ];

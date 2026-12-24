@@ -1,34 +1,21 @@
-import {
-  BookOpenIcon,
-  CalendarDaysIcon,
-  CheckIcon,
-  MapPinIcon,
-  UsersRoundIcon,
-} from "lucide-react";
+import { BookOpenIcon, CalendarDaysIcon, UsersRoundIcon } from "lucide-react";
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
 
-import { BrandIcon } from "@/components/icons/brand-icon";
 import { Reveal } from "@/components/motion/reveal";
-import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { DecorBlob } from "@/components/site/decor-blob";
 import { Doodle } from "@/components/site/doodle";
 import { Section } from "@/components/site/section";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
-import { ClassPath } from "@/features/programs/components/class-path";
-import { gradeLabelsFor } from "@/features/programs/grade-labels";
 import { levelTheme } from "@/features/programs/level-theme";
 import type { Level } from "@/features/programs/schema";
-import { getContactSettings } from "@/features/settings/queries";
-import { getPathname, Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { absoluteUrl } from "@/lib/seo/absolute-url";
 import { courseJsonLd, JsonLd } from "@/lib/seo/json-ld";
 import { cn } from "@/lib/utils";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 type LevelDetailProps = {
   level: Level;
@@ -39,8 +26,8 @@ type LevelDetailProps = {
 };
 
 /**
- * One program level: what it is, what children learn, class facts, the two parent actions, and
- * `Course` structured data. `id` = level slug, the target of `/program#<slug>` links and the tabs.
+ * One program level: what it is, its class facts and photo, and `Course` structured data.
+ * `id` = level slug, the target of `/program#<slug>` links.
  */
 export async function LevelDetail({
   level,
@@ -48,16 +35,12 @@ export async function LevelDetail({
   aboveFold = false,
 }: LevelDetailProps) {
   const t = await getTranslations("Program.level");
-  const tWhatsApp = await getTranslations("WhatsApp");
-  const contact = await getContactSettings();
   const locale = (await getLocale()) as Locale;
-  const grades = await gradeLabelsFor(locale);
   const theme = levelTheme[level.theme];
   const headingId = `${level.slug}-title`;
 
   return (
-    // Extra scroll margin clears the sticky level tabs under the header.
-    <Section id={level.slug} aria-labelledby={headingId} className="scroll-mt-16">
+    <Section id={level.slug} aria-labelledby={headingId} className="scroll-mt-20">
       <JsonLd
         data={courseJsonLd({
           name: `${level.name} — ${level.tagline}`,
@@ -98,31 +81,7 @@ export async function LevelDetail({
             <p className="text-body-lg text-muted-foreground">{level.description}</p>
           </Reveal>
 
-          <div className="flex flex-col gap-3">
-            <p className="text-overline text-muted-foreground uppercase">{t("learnTitle")}</p>
-            <Stagger as="ul" immediate={aboveFold} className="grid gap-2.5 sm:grid-cols-2">
-              {level.curriculum.map((topic) => (
-                <StaggerItem
-                  key={topic}
-                  as="li"
-                  className="flex items-start gap-3 rounded-xl border border-border/60 bg-card p-3 text-body-sm text-foreground shadow-sm"
-                >
-                  <span
-                    className={cn(
-                      "inline-flex size-6 shrink-0 items-center justify-center rounded-full",
-                      theme.soft,
-                      theme.accent,
-                    )}
-                  >
-                    <CheckIcon aria-hidden className="size-3.5" />
-                  </span>
-                  {topic}
-                </StaggerItem>
-              ))}
-            </Stagger>
-          </div>
-
-          <Reveal as="div" immediate={aboveFold} className="flex flex-col gap-6">
+          <Reveal immediate={aboveFold}>
             <ul className="flex flex-wrap gap-2">
               <Fact icon={<CalendarDaysIcon aria-hidden />}>
                 {t("sessions", { count: level.sessionsPerWeek })}
@@ -132,36 +91,12 @@ export async function LevelDetail({
               </Fact>
               <Fact icon={<BookOpenIcon aria-hidden />}>{t("materials")}</Fact>
             </ul>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" pop>
-                <Link href="/cek-unit">
-                  <MapPinIcon aria-hidden />
-                  {t("findUnit")}
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="secondary" pop>
-                <a
-                  href={buildWhatsAppUrl(
-                    contact.whatsapp,
-                    tWhatsApp("level", { level: level.name }),
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <BrandIcon name="whatsapp" className="text-whatsapp" />
-                  {t("askWhatsApp")}
-                </a>
-              </Button>
-            </div>
           </Reveal>
         </div>
 
         <Reveal
           immediate={aboveFold}
-          className={cn(
-            "mx-auto flex w-full max-w-md flex-col gap-12 lg:max-w-none",
-            reversed && "lg:order-1",
-          )}
+          className={cn("mx-auto w-full max-w-md lg:max-w-none", reversed && "lg:order-1")}
         >
           {/* The photo, its tilted frame and the floating age badge belong together. */}
           <div className="relative">
@@ -192,18 +127,6 @@ export async function LevelDetail({
               {t("ages", { min: level.ageMin, max: level.ageMax })}
             </p>
           </div>
-          {level.classes.length > 0 && (
-            <div className="flex flex-col gap-4">
-              <h3 className="text-overline text-muted-foreground uppercase">
-                {t("classesTitle", { count: level.classes.length })}
-              </h3>
-              <ClassPath
-                level={level}
-                grades={grades}
-                label={t("classesLabel", { level: level.name })}
-              />
-            </div>
-          )}
         </Reveal>
       </div>
     </Section>

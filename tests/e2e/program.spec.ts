@@ -20,69 +20,16 @@ test.describe("program page", () => {
     }
   });
 
-  test("publishes Course, BreadcrumbList and FAQPage structured data", async ({ page }) => {
+  test("publishes Course and BreadcrumbList structured data", async ({ page }) => {
     await page.goto("/program");
     const data = await structuredData(page);
 
     expect(data.filter((item) => item["@type"] === "Course")).toHaveLength(3);
     expect(data.some((item) => item["@type"] === "BreadcrumbList")).toBe(true);
-    expect(data.find((item) => item["@type"] === "FAQPage")?.mainEntity).toHaveLength(4);
-  });
-
-  test("level tabs jump to a level and follow the scroll position", async ({ page }) => {
-    await page.goto("/program");
-    const tabs = page.getByRole("navigation", { name: "Level program" });
-
-    await tabs.getByRole("link", { name: /Secondary/ }).click();
-    await expect(page).toHaveURL(/#secondary$/);
-    await expect(tabs.getByRole("link", { name: /Secondary/ })).toHaveAttribute(
-      "aria-current",
-      "location",
-    );
-
-    await page.locator("#kindy").scrollIntoViewIfNeeded();
-    await page.evaluate(() => document.getElementById("kindy")?.scrollIntoView({ block: "start" }));
-    await expect(tabs.getByRole("link", { name: /Kindy/ })).toHaveAttribute(
-      "aria-current",
-      "location",
-    );
-  });
-
-  test("jumping between levels never flashes the levels in between", async ({ page }) => {
-    await page.goto("/program#elementary");
-    const tabs = page.getByRole("navigation", { name: "Level program" });
-    await expect(tabs.getByRole("link", { name: /Elementary/ })).toHaveAttribute(
-      "aria-current",
-      "location",
-    );
-
-    // Record every tab that becomes current while the page scrolls to Secondary.
-    await page.evaluate(() => {
-      const seen: string[] = [];
-      (window as unknown as { __seen: string[] }).__seen = seen;
-      new MutationObserver(() => {
-        const current = document.querySelector('[aria-current="location"]')?.getAttribute("href");
-        if (current && seen.at(-1) !== current) seen.push(current);
-      }).observe(document.body, {
-        subtree: true,
-        attributes: true,
-        attributeFilter: ["aria-current"],
-      });
-    });
-    await tabs.getByRole("link", { name: /Secondary/ }).click();
-    await page.waitForTimeout(1600);
-
-    const seen = await page.evaluate(() => (window as unknown as { __seen: string[] }).__seen);
-    expect(seen).toEqual(["#secondary"]);
   });
 
   test("home links land on the matching level", async ({ page }) => {
     await page.goto("/program#elementary");
-    await expect(
-      page
-        .getByRole("navigation", { name: "Level program" })
-        .getByRole("link", { name: /Elementary/ }),
-    ).toHaveAttribute("aria-current", "location");
     await expect(page.locator("#elementary-title")).toBeInViewport();
   });
 

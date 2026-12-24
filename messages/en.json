@@ -59,7 +59,6 @@
     "general": "Hi BEC, I'd like to ask about your English courses for kids.",
     "partner": "Hi BEC, I'm interested in opening a BEC unit (partnership). Could you share more information?",
     "unit": "Hi {unit}, I'd like to ask about English classes for my child.",
-    "level": "Hi BEC, I'd like to ask about the {level} program for my child.",
     "partnerApplication": "Hello BEC, I'm {name} and I just applied for a partnership in {village} (application no. {reference}). Could you share the next steps?",
     "activity": "Hello {to}, I'd like to ask about the {activity} activity for my child."
   },
@@ -91,13 +90,11 @@
     "programs": {
       "overline": "BEC Programs",
       "title": "Levels Matched to Your Child's Age",
-      "lead": "The BEC curriculum teaches conversation and grammar step by step — children learn through play, then move up a level with confidence.",
+      "lead": "The BEC curriculum teaches conversation and grammar step by step, children learn through play, then move up a level with confidence.",
       "ageRange": "Ages {min}–{max}",
-      "detailLink": "See level details",
       "railLabel": "All program levels",
       "previous": "Previous levels",
-      "next": "Next levels",
-      "classesLabel": "Classes"
+      "next": "Next levels"
     },
     "unitFinder": {
       "overline": "Find a BEC Unit",
@@ -173,6 +170,19 @@
       "lead": "Find the nearest unit or chat with the BEC team first — free, no commitment.",
       "primary": "Find the Nearest Unit",
       "secondary": "Chat on WhatsApp"
+    },
+    "why": {
+      "overline": "Why BEC",
+      "title": "Fun Learning, Measurable Results",
+      "lead": "Every unit uses the same method, so class quality stays consistent wherever your child learns.",
+      "conversationTitle": "Conversation first",
+      "conversationText": "Children start speaking from the very first class.",
+      "grammarTitle": "Step-by-step grammar",
+      "grammarText": "From the basics to fluency, matched to each level.",
+      "classTitle": "Small classes",
+      "classText": "Teachers can pay attention to every child.",
+      "reportTitle": "Progress reports",
+      "reportText": "Parents get regular updates on their child's progress."
     }
   },
   "Grades": {
@@ -255,40 +265,16 @@
     "hero": {
       "overline": "BEC Curriculum",
       "title": "BEC Programs",
-      "lead": "A real English course — conversation and grammar from the basics to fluency, split into levels by age. Every BEC unit uses the same curriculum.",
+      "lead": "A real English course. Conversation and grammar from the basics to fluency, split into levels by age. Every BEC unit uses the same curriculum.",
       "levelsCount": "{count, plural, one {# level} other {# levels}}",
       "sameCurriculum": "Same curriculum at every unit",
-      "classesCount": "{count, plural, one {# step-by-step class} other {# step-by-step classes}}",
-      "pathTitle": "The BEC learning path",
-      "placement": "School years are a guide. Each child is placed by ability, and the unit helps choose the right class."
-    },
-    "tabs": {
-      "label": "Program levels",
-      "age": "{min}–{max} yrs"
+      "classesCount": "{count, plural, one {# step-by-step class} other {# step-by-step classes}}"
     },
     "level": {
       "ages": "Ages {min}–{max}",
-      "learnTitle": "What children learn",
       "sessions": "{count}× classes / week",
       "classSize": "Max. {count} students / class",
-      "materials": "BEC modules",
-      "findUnit": "Find the Nearest Unit",
-      "askWhatsApp": "Ask on WhatsApp",
-      "classesTitle": "Class path · {count, plural, one {# class} other {# classes}}",
-      "classesLabel": "Classes in {level}"
-    },
-    "why": {
-      "overline": "Why BEC",
-      "title": "Fun Learning, Measurable Results",
-      "lead": "Every unit uses the same method, so class quality stays consistent wherever your child learns.",
-      "conversationTitle": "Conversation first",
-      "conversationText": "Children start speaking from the very first class.",
-      "grammarTitle": "Step-by-step grammar",
-      "grammarText": "From the basics to fluency, matched to each level.",
-      "classTitle": "Small classes",
-      "classText": "Teachers can pay attention to every child.",
-      "reportTitle": "Progress reports",
-      "reportText": "Parents get regular updates on their child's progress."
+      "materials": "BEC modules"
     },
     "compare": {
       "overline": "Comparison",
@@ -304,14 +290,6 @@
       "sessionsValue": "{count}× / week",
       "classSizeValue": "Max. {count} students",
       "caption": "Comparison of the {levels} levels"
-    },
-    "faq": {
-      "overline": "FAQ",
-      "title": "Frequently Asked Questions",
-      "lead": "Not answered here? Ask your nearest unit directly on WhatsApp.",
-      "askTitle": "Still have questions?",
-      "askText": "The BEC admin is happy to help you choose the right level for your child.",
-      "askCta": "Ask on WhatsApp"
     },
     "cta": {
       "title": "Ready to start learning?",
@@ -1381,7 +1359,7 @@
       "description": "Description",
       "descriptionHint": "Shown in the level section of the Programs page.",
       "curriculum": "What children learn",
-      "curriculumHint": "Topic list on the Programs page.",
+      "curriculumHint": "Sample topics in the level comparison table on the Programs page.",
       "curriculumLabel": "Topic {index}",
       "addCurriculum": "Add topic",
       "imageAlt": "Photo alt text",

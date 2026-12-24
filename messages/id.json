@@ -59,7 +59,6 @@
     "general": "Halo BEC, saya ingin bertanya tentang kursus bahasa Inggris anak.",
     "partner": "Halo BEC, saya tertarik membuka unit BEC (kemitraan). Boleh minta informasinya?",
     "unit": "Halo {unit}, saya ingin bertanya tentang kelas bahasa Inggris untuk anak saya.",
-    "level": "Halo BEC, saya ingin bertanya tentang program {level} untuk anak saya.",
     "partnerApplication": "Halo BEC, saya {name} baru saja mendaftar kemitraan untuk Desa {village} (no. pendaftaran {reference}). Mohon info langkah selanjutnya.",
     "activity": "Halo {to}, saya ingin bertanya tentang kegiatan {activity} untuk anak saya."
   },
@@ -91,13 +90,11 @@
     "programs": {
       "overline": "Program BEC",
       "title": "Level Sesuai Usia Anak",
-      "lead": "Kurikulum BEC mengajarkan conversation dan grammar bertahap — anak belajar sambil bermain, lalu naik level dengan percaya diri.",
+      "lead": "Kurikulum BEC mengajarkan conversation dan grammar bertahap, anak belajar sambil bermain, lalu naik level dengan percaya diri.",
       "ageRange": "{min}–{max} tahun",
-      "detailLink": "Lihat detail level",
       "railLabel": "Semua level program",
       "previous": "Level sebelumnya",
-      "next": "Level berikutnya",
-      "classesLabel": "Kelas"
+      "next": "Level berikutnya"
     },
     "unitFinder": {
       "overline": "Cek Unit BEC",
@@ -173,6 +170,19 @@
       "lead": "Temukan unit terdekat atau ngobrol dulu dengan tim BEC — gratis, tanpa komitmen.",
       "primary": "Cek Unit Terdekat",
       "secondary": "Chat via WhatsApp"
+    },
+    "why": {
+      "overline": "Kenapa BEC",
+      "title": "Belajar Seru, Hasilnya Terukur",
+      "lead": "Metode yang sama dipakai di semua unit, jadi kualitas kelas tetap terjaga di mana pun anak belajar.",
+      "conversationTitle": "Fokus conversation",
+      "conversationText": "Anak diajak bicara sejak pertemuan pertama.",
+      "grammarTitle": "Grammar bertahap",
+      "grammarText": "Dari dasar sampai mahir, sesuai level.",
+      "classTitle": "Kelas kecil",
+      "classText": "Guru bisa memperhatikan tiap anak.",
+      "reportTitle": "Laporan progres",
+      "reportText": "Orang tua dapat update perkembangan anak."
     }
   },
   "Grades": {
@@ -255,40 +265,16 @@
     "hero": {
       "overline": "Kurikulum BEC",
       "title": "Program BEC",
-      "lead": "Real English Course — conversation dan grammar dari dasar sampai mahir, dibagi per level sesuai usia anak. Semua unit BEC memakai kurikulum yang sama.",
+      "lead": "Real English Course. Conversation dan grammar dari dasar sampai mahir, dibagi per level sesuai usia anak. Semua unit BEC memakai kurikulum yang sama.",
       "levelsCount": "{count, plural, other {# level}}",
       "sameCurriculum": "Kurikulum sama di semua unit",
-      "classesCount": "{count, plural, other {# kelas}} berjenjang",
-      "pathTitle": "Jalur belajar BEC",
-      "placement": "Rentang kelas sekolah hanya patokan. Penempatan kelas menyesuaikan kemampuan anak, dan unit akan membantu memilih kelas yang pas."
-    },
-    "tabs": {
-      "label": "Level program",
-      "age": "{min}–{max} th"
+      "classesCount": "{count, plural, other {# kelas}} berjenjang"
     },
     "level": {
       "ages": "Usia {min}–{max} tahun",
-      "learnTitle": "Yang dipelajari",
       "sessions": "{count}× pertemuan / minggu",
       "classSize": "Maks. {count} siswa / kelas",
-      "materials": "Modul BEC",
-      "findUnit": "Cek Unit Terdekat",
-      "askWhatsApp": "Tanya via WhatsApp",
-      "classesTitle": "Jalur kelas · {count, plural, other {# kelas}}",
-      "classesLabel": "Kelas di {level}"
-    },
-    "why": {
-      "overline": "Kenapa BEC",
-      "title": "Belajar Seru, Hasilnya Terukur",
-      "lead": "Metode yang sama dipakai di semua unit, jadi kualitas kelas tetap terjaga di mana pun anak belajar.",
-      "conversationTitle": "Fokus conversation",
-      "conversationText": "Anak diajak bicara sejak pertemuan pertama.",
-      "grammarTitle": "Grammar bertahap",
-      "grammarText": "Dari dasar sampai mahir, sesuai level.",
-      "classTitle": "Kelas kecil",
-      "classText": "Guru bisa memperhatikan tiap anak.",
-      "reportTitle": "Laporan progres",
-      "reportText": "Orang tua dapat update perkembangan anak."
+      "materials": "Modul BEC"
     },
     "compare": {
       "overline": "Perbandingan",
@@ -304,14 +290,6 @@
       "sessionsValue": "{count}× / minggu",
       "classSizeValue": "Maks. {count} siswa",
       "caption": "Perbandingan level {levels}"
-    },
-    "faq": {
-      "overline": "FAQ",
-      "title": "Pertanyaan yang Sering Ditanyakan",
-      "lead": "Belum terjawab? Tanyakan langsung ke unit terdekat lewat WhatsApp.",
-      "askTitle": "Masih ada pertanyaan?",
-      "askText": "Admin BEC siap membantu memilih level yang pas untuk anak.",
-      "askCta": "Tanya via WhatsApp"
     },
     "cta": {
       "title": "Siap mulai belajar?",
@@ -1335,7 +1313,7 @@
       },
       "appearance": {
         "title": "Tampilan",
-        "description": "Warna level di kartu, tab halaman Program, dan lencana unit."
+        "description": "Warna level di kartu, halaman Program, dan lencana unit."
       },
       "photo": {
         "title": "Foto",
@@ -1381,7 +1359,7 @@
       "description": "Deskripsi",
       "descriptionHint": "Tampil di bagian level pada halaman Program.",
       "curriculum": "Yang dipelajari",
-      "curriculumHint": "Daftar materi di halaman Program.",
+      "curriculumHint": "Contoh materi di tabel Bandingkan Level pada halaman Program.",
       "curriculumLabel": "Materi {index}",
       "addCurriculum": "Tambah materi",
       "imageAlt": "Teks alternatif foto",

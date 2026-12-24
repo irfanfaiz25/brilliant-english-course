@@ -770,3 +770,16 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
     every row with the admin form's rules, is a dry run without `--confirm`, only adds, and skips codes that exist.
     The file holds personal data and is never committed.
 - **Follow-up:** Complete pins, schedules and programs in admin as partners send them. Contract periods are not stored.
+
+## ADR-049 — Program pages follow client revision V1
+
+- **Status:** accepted (2026-12-25)
+- **Context:** BEC's revision V1 removes parts of the program content and moves "Why BEC" to the home page.
+- **Decision:**
+  - Home: the level cards drop the class chips and the "Lihat detail level" link (the tagline stays the card's link),
+    and "Why BEC" follows them;
+  - Program page: no learning path, level tabs, per-level topic list, class path or buttons, "Why BEC" or FAQ;
+  - section and page overlines have no leading dash, on every page.
+- **Consequences:** classes still show in the comparison table and on unit cards, and each level's curriculum in the
+  comparison table and `Course` structured data. Class focus texts and FAQ entries with the topic "program" are no
+  longer shown anywhere.

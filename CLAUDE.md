@@ -162,7 +162,7 @@ Rules:
   Public cards an admin edits are pure views (`LevelCard`, `ActivityCard`, `UnitCardView`) so forms can preview them.
   An activity card opens its detail popup (`ActivityExplorer`, URL `?kegiatan=<slug>`, back closes it; ADR-042).
   Program levels group classes (ADR-040): school-year labels come from `formatGradeSpan()` (`features/programs/grades.ts`,
-  templates from `gradeLabelsFor()` / `useGradeLabels()`), shown with `LearningPath` and `ClassPath`; a unit's classes
+  templates from `gradeLabelsFor()` / `useGradeLabels()`); a unit's classes
   are picked with `LevelOfferField` and stored through `resolveLevelOffers()`.
   The Kemitraan page content (benefits, starter kit + investment, training, procedure) is four settings edited in
   Halaman Kemitraan (ADR-041): lists use `ItemListField` (`components/admin`, both locales side by side), icons are

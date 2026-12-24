@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CheckIcon, GraduationCapIcon } from "lucide-react";
+import { CheckIcon, GraduationCapIcon } from "lucide-react";
 import Image from "next/image";
 
 import { Badge } from "@/components/ui/badge";
@@ -11,24 +11,15 @@ import type { Level } from "../schema";
 type LevelCardProps = {
   level: Level;
   ageLabel: string;
-  detailLabel: string;
-  /** Heading of the class chips, e.g. "Kelas"; the chips show only with it. */
-  classesLabel?: string;
   /** School years the classes cover, e.g. "TK – SD kelas 3" (`formatGradeSpan`). */
   gradeLabel?: string;
 };
 
 /**
- * Program level card. The whole card is one link (stretched) to the level on the Program page.
+ * Program level card. The whole card is one link (the tagline, stretched) to the level on the Program page.
  * Its id (`level-<slug>`) is the target of the hero age chips, which highlight it via `:target`.
  */
-export function LevelCard({
-  level,
-  ageLabel,
-  detailLabel,
-  classesLabel,
-  gradeLabel,
-}: LevelCardProps) {
+export function LevelCard({ level, ageLabel, gradeLabel }: LevelCardProps) {
   const theme = levelTheme[level.theme];
 
   return (
@@ -61,7 +52,14 @@ export function LevelCard({
           <Badge variant={theme.badge} className="text-label">
             {level.name}
           </Badge>
-          <h3 className="text-h4 text-foreground">{level.tagline}</h3>
+          <h3 className="text-h4 text-foreground">
+            <Link
+              href={{ pathname: "/program", hash: level.slug }}
+              className="after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
+            >
+              {level.tagline}
+            </Link>
+          </h3>
           {gradeLabel && (
             <p className="flex items-center gap-1.5 text-body-sm font-semibold text-foreground">
               <GraduationCapIcon aria-hidden className={cn("size-4 shrink-0", theme.accent)} />
@@ -70,28 +68,6 @@ export function LevelCard({
           )}
           <p className="text-body text-muted-foreground">{level.summary}</p>
         </div>
-
-        {classesLabel && level.classes.length > 0 && (
-          <div className="flex flex-col gap-2">
-            <p className="text-caption font-semibold tracking-wide text-muted-foreground uppercase">
-              {classesLabel}
-            </p>
-            <ul className="flex flex-wrap gap-1.5">
-              {level.classes.map((item) => (
-                <li
-                  key={item.id}
-                  className={cn(
-                    "rounded-full px-3 py-1 text-caption font-semibold",
-                    theme.soft,
-                    theme.accent,
-                  )}
-                >
-                  {item.name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
 
         <ul className="flex flex-col gap-2">
           {level.skills.map((skill) => (
@@ -109,17 +85,6 @@ export function LevelCard({
             </li>
           ))}
         </ul>
-
-        <Link
-          href={{ pathname: "/program", hash: level.slug }}
-          className="mt-auto inline-flex items-center gap-1.5 pt-2 text-label text-primary after:absolute after:inset-0 after:rounded-xl focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-ring"
-        >
-          {detailLabel}
-          <ArrowRightIcon
-            aria-hidden
-            className="size-4 transition-transform duration-(--duration-fast) group-hover:translate-x-1"
-          />
-        </Link>
       </div>
     </article>
   );

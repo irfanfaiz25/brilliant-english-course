@@ -1,15 +1,13 @@
-import { BookOpenCheckIcon, InfoIcon, LayersIcon, ListOrderedIcon } from "lucide-react";
+import { BookOpenCheckIcon, LayersIcon, ListOrderedIcon } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 
 import { Breadcrumbs } from "@/components/site/breadcrumbs";
 import { DecorBlob } from "@/components/site/decor-blob";
 import { Doodle } from "@/components/site/doodle";
-import { LearningPath } from "@/features/programs/components/learning-path";
 import type { Level } from "@/features/programs/schema";
 
 /**
- * Page header: breadcrumb, title, the facts that frame the curriculum and the learning path of
- * every class in order (ADR-040).
+ * Page header: breadcrumb, title and the facts that frame the curriculum.
  */
 export async function ProgramHero({ levels }: { levels: Level[] }) {
   const t = await getTranslations("Program.hero");
@@ -34,8 +32,7 @@ export async function ProgramHero({ levels }: { levels: Level[] }) {
           ]}
           className="animate-rise-in"
         />
-        <p className="inline-flex animate-rise-in items-center gap-2 text-overline text-partner uppercase [animation-delay:90ms]">
-          <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />
+        <p className="animate-rise-in text-overline text-partner uppercase [animation-delay:90ms]">
           {t("overline")}
         </p>
         <h1 id="program-title" className="text-display text-primary">
@@ -60,16 +57,6 @@ export async function ProgramHero({ levels }: { levels: Level[] }) {
             {t("sameCurriculum")}
           </li>
         </ul>
-        {classCount > 0 && (
-          <div className="mt-4 flex animate-rise-in flex-col gap-3 [animation-delay:360ms]">
-            <h2 className="text-overline text-muted-foreground uppercase">{t("pathTitle")}</h2>
-            <LearningPath levels={levels} label={t("pathTitle")} />
-            <p className="flex items-start gap-2 text-body-sm text-muted-foreground">
-              <InfoIcon aria-hidden className="mt-0.5 size-4 shrink-0 text-primary" />
-              {t("placement")}
-            </p>
-          </div>
-        )}
       </div>
     </section>
   );

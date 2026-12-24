@@ -124,7 +124,7 @@ test.describe("page layout on phones", () => {
   });
 
   // iPhone Safari shakes a sticky bar that sits under an `overflow` clip while the page scrolls.
-  for (const path of ["/program", "/kemitraan"]) {
+  for (const path of ["/kemitraan"]) {
     test(`${path} section tabs have no clipped ancestor`, async ({ page }) => {
       await page.goto(path);
       const clipped = await page
