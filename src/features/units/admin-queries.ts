@@ -193,6 +193,7 @@ export async function getUnitForEdit(actor: SessionUser, id: string): Promise<Un
     updatedAt: unit.updatedAt,
     values: {
       name: unit.name,
+      courseName: unit.courseName,
       slug: unit.slug,
       status: unit.status,
       enrollment: unit.enrollment,
@@ -203,8 +204,8 @@ export async function getUnitForEdit(actor: SessionUser, id: string): Promise<Un
       managerName: unit.managerName,
       whatsapp: unit.whatsapp,
       openDays: unit.openDays,
-      opensAt: timeOfDay(unit.opensAt),
-      closesAt: timeOfDay(unit.closesAt),
+      opensAt: unit.opensAt ? timeOfDay(unit.opensAt) : "",
+      closesAt: unit.closesAt ? timeOfDay(unit.closesAt) : "",
       levels: (levels.get(id) ?? []).map((level) => level.slug),
       classIds,
       studentsCount: unit.studentsCount,

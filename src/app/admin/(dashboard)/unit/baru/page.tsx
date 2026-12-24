@@ -25,13 +25,14 @@ export async function generateMetadata(): Promise<Metadata> {
 /** A new unit starts as "onboarding": it is not public and does not use a quota slot yet. */
 const emptyUnit: UnitFormInput = {
   name: "",
+  courseName: "",
   slug: "",
   status: "onboarding",
   enrollment: "open",
   villageCode: "",
   address: "",
-  latitude: Number.NaN,
-  longitude: Number.NaN,
+  latitude: null,
+  longitude: null,
   managerName: "",
   whatsapp: "",
   openDays: [1, 2, 3, 4, 5],

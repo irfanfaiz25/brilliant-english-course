@@ -15,6 +15,7 @@ export async function unitCardTemplates(): Promise<UnitCardTemplates> {
     code: t.raw("code") as string,
     manager: t.raw("manager") as string,
     whatsappMessage: tWhatsApp.raw("unit") as string,
+    scheduleUnknown: t("scheduleUnknown"),
     enrollment: Object.fromEntries(
       enrollmentStatuses.map((status) => [status, t("enrollment", { status })]),
     ) as UnitCardTemplates["enrollment"],
@@ -25,6 +26,7 @@ export async function unitCardTemplates(): Promise<UnitCardTemplates> {
       levels: t("levels"),
       levelNotOffered: t("levelNotOffered"),
       levelPartial: t("levelPartial"),
+      levelsUnknown: t("levelsUnknown"),
       chat: t("chat"),
       directions: t("directions"),
     },

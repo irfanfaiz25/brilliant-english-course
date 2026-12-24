@@ -189,6 +189,16 @@ sudo -u deploy bash -c 'cd /srv/bec && BEC_TAG=$(cat current-release) \
 Public pages are cached for hours, so data written outside admin (`db:starter`) appears after the
 next build: run the Deploy workflow by hand afterwards.
 
+**Existing partner units** (ADR-048): the import file holds personal data, so it stays out of the repository and
+is mounted into the tools container, then removed from the server. Copy it to `/srv/bec/units.json` (readable by the container), take a fresh database
+backup, run it once without `--confirm` (writes nothing), then with it, then run the Deploy workflow by hand:
+
+```sh
+sudo -u deploy bash -c 'cd /srv/bec && BEC_TAG=$(cat current-release) \
+  docker compose --profile tools run --rm -v /srv/bec/units.json:/data/units.json:ro \
+  tools pnpm --silent db:import-units /data/units.json'
+```
+
 Never run `pnpm db:seed` in production: it refuses to, and its sample content must not reach real
 data. The first super admin creates everyone else in Pengguna.
 

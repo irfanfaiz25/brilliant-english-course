@@ -88,7 +88,9 @@ export function UnitForm({
       : () => router.push(leadId ? `${adminRoutes.leads}/${leadId}` : adminRoutes.units),
   });
   const number = { valueAsNumber: true } as const;
-  const hasCoordinates = Number.isFinite(latitude) && Number.isFinite(longitude);
+  // An emptied coordinate is "no pin" (null), not zero or NaN.
+  const coordinate = { setValueAs: (value: unknown) => (value === "" ? null : Number(value)) };
+  const hasCoordinates = typeof latitude === "number" && typeof longitude === "number";
 
   return (
     <form onSubmit={onSubmit} noValidate className="flex flex-col gap-6">
@@ -141,6 +143,15 @@ export function UnitForm({
                     spellCheck={false}
                     maxLength={U.slugMax}
                   />
+                )}
+              </Field>
+              <Field
+                label={t("fields.courseName")}
+                description={t("fields.courseNameHint")}
+                error={errorText(errors.courseName?.message)}
+              >
+                {(control) => (
+                  <Input {...control} {...form.register("courseName")} maxLength={U.nameMax} />
                 )}
               </Field>
               {id && (
@@ -214,30 +225,22 @@ export function UnitForm({
             </Field>
             <div className="flex flex-col gap-3">
               <div className="grid gap-5 sm:grid-cols-2">
-                <Field
-                  label={t("fields.latitude")}
-                  error={errorText(errors.latitude?.message)}
-                  required
-                >
+                <Field label={t("fields.latitude")} error={errorText(errors.latitude?.message)}>
                   {(control) => (
                     <Input
                       {...control}
-                      {...form.register("latitude", number)}
+                      {...form.register("latitude", coordinate)}
                       type="number"
                       inputMode="decimal"
                       step="any"
                     />
                   )}
                 </Field>
-                <Field
-                  label={t("fields.longitude")}
-                  error={errorText(errors.longitude?.message)}
-                  required
-                >
+                <Field label={t("fields.longitude")} error={errorText(errors.longitude?.message)}>
                   {(control) => (
                     <Input
                       {...control}
-                      {...form.register("longitude", number)}
+                      {...form.register("longitude", coordinate)}
                       type="number"
                       inputMode="decimal"
                       step="any"
@@ -248,7 +251,7 @@ export function UnitForm({
               <p className="text-body-sm text-muted-foreground">{t("fields.coordinatesHint")}</p>
               {hasCoordinates && (
                 <a
-                  href={buildMapUrl({ lat: Number(latitude), lng: Number(longitude) })}
+                  href={buildMapUrl({ lat: latitude, lng: longitude })}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex w-fit items-center gap-1.5 rounded-md text-body-sm font-semibold text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"

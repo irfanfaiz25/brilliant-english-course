@@ -17,7 +17,7 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 import type { EnrollmentStatus, UnitSummary } from "../schema";
-import { buildDirectionsUrl, type LevelSlot } from "../service";
+import { buildDirectionsUrl, distinctCourseName, type LevelSlot } from "../service";
 
 const enrollmentBadge: Record<EnrollmentStatus, NonNullable<BadgeProps["variant"]>> = {
   open: "success",
@@ -30,6 +30,7 @@ export type UnitCardText = {
   code: string;
   enrollment: string;
   manager: string;
+  /** The schedule, or a line asking to contact the unit while it is unknown. */
   schedule: string;
   whatsappUrl: string;
   /** Every site level in display order, marked with what the unit opens (`buildLevelSlots`). */
@@ -41,6 +42,7 @@ export type UnitCardText = {
     levels: string;
     levelNotOffered: string;
     levelPartial: string;
+    levelsUnknown: string;
     chat: string;
     directions: string;
   };
@@ -62,6 +64,7 @@ type UnitCardViewProps = {
  * bottom. Pure markup so the admin can preview it live; `UnitCard` fills the texts on the server.
  */
 export function UnitCardView({ unit, text, distanceLabel, path }: UnitCardViewProps) {
+  const courseName = distinctCourseName(unit.courseName);
   return (
     <article className="@container flex h-full flex-col gap-4 rounded-xl border border-border/60 bg-card p-5 shadow-card transition-[transform,box-shadow] duration-(--duration-base) ease-out hover:-translate-y-0.5 hover:shadow-lg sm:p-6">
       {/* Name | status; the code below spans both, so it never wraps beside the status. */}
@@ -81,6 +84,11 @@ export function UnitCardView({ unit, text, distanceLabel, path }: UnitCardViewPr
         <Badge variant={enrollmentBadge[unit.enrollment]} dot className="whitespace-nowrap">
           {text.enrollment}
         </Badge>
+        {courseName && (
+          <p className="col-span-2 truncate text-label text-primary" title={courseName}>
+            {courseName}
+          </p>
+        )}
         <p className="col-span-2 text-caption text-muted-foreground">{text.code}</p>
       </header>
 
@@ -109,11 +117,18 @@ export function UnitCardView({ unit, text, distanceLabel, path }: UnitCardViewPr
         <p aria-hidden className="text-overline text-muted-foreground uppercase">
           {text.labels.levels}
         </p>
-        <ul className="grid auto-cols-fr grid-flow-col gap-1.5">
-          {text.levelSlots.map((level) => (
-            <LevelSlotItem key={level.slug} level={level} labels={text.labels} />
-          ))}
-        </ul>
+        {unit.levels.length === 0 ? (
+          // Dashes would read as "not offered": say the programs are not listed yet instead.
+          <p className="rounded-lg bg-muted/60 px-3 py-2 text-caption text-muted-foreground">
+            {text.labels.levelsUnknown}
+          </p>
+        ) : (
+          <ul className="grid auto-cols-fr grid-flow-col gap-1.5">
+            {text.levelSlots.map((level) => (
+              <LevelSlotItem key={level.slug} level={level} labels={text.labels} />
+            ))}
+          </ul>
+        )}
       </section>
 
       {/* Side by side once the card itself is wide enough (also inside the admin preview). */}

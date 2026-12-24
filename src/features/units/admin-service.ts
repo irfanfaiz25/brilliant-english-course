@@ -157,6 +157,7 @@ async function writeLevels(tx: Tx, unitId: string, form: Pick<UnitForm, "levels"
 
 const columns = (form: UnitForm) => ({
   name: form.name,
+  courseName: form.courseName,
   slug: form.slug,
   status: form.status,
   enrollment: form.enrollment,
@@ -167,8 +168,8 @@ const columns = (form: UnitForm) => ({
   managerName: form.managerName,
   whatsapp: form.whatsapp,
   openDays: form.openDays,
-  opensAt: form.opensAt,
-  closesAt: form.closesAt,
+  opensAt: form.opensAt || null,
+  closesAt: form.closesAt || null,
   studentsCount: form.studentsCount,
   openedAt: form.openedAt || null,
 });

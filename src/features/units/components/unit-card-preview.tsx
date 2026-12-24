@@ -21,6 +21,7 @@ export type UnitCardTemplates = Omit<
   manager: string;
   whatsappMessage: string;
   enrollment: Record<EnrollmentStatus, string>;
+  scheduleUnknown: string;
 };
 
 type UnitCardPreviewProps = {
@@ -52,24 +53,22 @@ export function UnitCardPreview({
   const name = filled(values.name, t("fields.name"));
   const manager = filled(values.managerName, t("fields.managerName"));
   const enrollment = values.enrollment ?? "open";
-  const opensAt = values.opensAt || "00:00";
-  const closesAt = values.closesAt || "00:00";
   const openDays = (values.openDays ?? []).filter((day): day is number => typeof day === "number");
 
   const unit: UnitSummary = {
     code,
     slug: values.slug || "unit",
     name,
+    courseName: values.courseName,
     address: filled(values.address, t("fields.address")),
     district,
     regency,
     villageCode: values.villageCode || "00",
-    location: { lat: Number(values.latitude) || 0, lng: Number(values.longitude) || 0 },
     manager,
     whatsapp: normalizeWhatsAppNumber(values.whatsapp ?? ""),
     openDays,
-    opensAt,
-    closesAt,
+    opensAt: values.opensAt || undefined,
+    closesAt: values.closesAt || undefined,
     levels: (values.levels ?? []).filter((level) => level !== undefined),
     enrollment,
   };
@@ -82,7 +81,7 @@ export function UnitCardPreview({
           code: fillTemplate(templates.code, { code }),
           manager: fillTemplate(templates.manager, { name: manager }),
           enrollment: templates.enrollment[enrollment],
-          schedule: openDays.length > 0 ? formatUnitSchedule(unit, "id") : "—",
+          schedule: formatUnitSchedule(unit, "id") ?? templates.scheduleUnknown,
           whatsappUrl: buildWhatsAppUrl(
             unit.whatsapp || "0",
             fillTemplate(templates.whatsappMessage, { unit: name }),

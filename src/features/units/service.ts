@@ -27,12 +27,14 @@ function formatTime(time: string, locale: Locale): string {
 
 /**
  * Human schedule like "Senin – Sabtu · 14.00 – 18.00". Consecutive days collapse into a range;
- * other sets are listed ("Senin, Rabu, Jumat").
+ * other sets are listed ("Senin, Rabu, Jumat"). `undefined` while the schedule is unknown.
  */
 export function formatUnitSchedule(
   unit: Pick<UnitSummary, "openDays" | "opensAt" | "closesAt">,
   locale: Locale,
-): string {
+): string | undefined {
+  const { opensAt, closesAt } = unit;
+  if (unit.openDays.length === 0 || !opensAt || !closesAt) return undefined;
   const days = [...new Set(unit.openDays)].sort((a, b) => a - b);
   const first = days[0];
   const last = days[days.length - 1];
@@ -43,7 +45,7 @@ export function formatUnitSchedule(
           days.map((day) => weekdayName(day, locale)),
         );
 
-  return `${dayText} · ${formatTime(unit.opensAt, locale)} – ${formatTime(unit.closesAt, locale)}`;
+  return `${dayText} · ${formatTime(opensAt, locale)} – ${formatTime(closesAt, locale)}`;
 }
 
 /** "14:00:00" (Postgres `time`) → "14:00", the `HH:MM` form unit schedules use. */
@@ -59,11 +61,11 @@ export function buildDirectionsUrl(address: string): string {
   return url.toString();
 }
 
-/** Google Maps pin at the unit's coordinates (opens the app on phones). */
-export function buildMapUrl(location: { lat: number; lng: number }): string {
+/** Google Maps pin at the unit's coordinates, or a search for its address when it has none. */
+export function buildMapUrl(place: { lat: number; lng: number } | string): string {
   const url = new URL("https://www.google.com/maps/search/");
   url.searchParams.set("api", "1");
-  url.searchParams.set("query", `${location.lat},${location.lng}`);
+  url.searchParams.set("query", typeof place === "string" ? place : `${place.lat},${place.lng}`);
   return url.toString();
 }
 
@@ -80,6 +82,15 @@ export function distanceKm(from: GeoPoint, to: GeoPoint): number {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(from.lat)) * Math.cos(toRad(to.lat)) * Math.sin(dLng / 2) ** 2;
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.sqrt(a));
+}
+
+/**
+ * The course name worth showing beside the unit name: none when empty or when it is only the
+ * brand itself, which the unit name already says.
+ */
+export function distinctCourseName(courseName: string | undefined): string | undefined {
+  const name = courseName?.trim();
+  return !name || /^brilliant english( course)?$/i.test(name) ? undefined : name;
 }
 
 /** Lowercase, accent-free, single-spaced text for forgiving search ("Pakánsari " → "pakansari"). */
@@ -113,18 +124,20 @@ export function searchUnits(units: readonly UnitSummary[], search: UnitSearch): 
     if (search.regionCode && !isWithinRegion(unit.villageCode, search.regionCode)) return false;
     if (words.length === 0) return true;
     const haystack = normalizeSearchText(
-      [unit.name, unit.district, unit.regency, unit.address].join(" "),
+      [unit.name, unit.courseName, unit.district, unit.regency, unit.address].join(" "),
     );
     return words.every((word) => haystack.includes(word));
   });
 
+  const byName = [...matches].sort((a, b) => a.name.localeCompare(b.name, "id"));
   const { near } = search;
-  if (near) {
-    return matches
-      .map((unit) => ({ ...unit, distanceKm: distanceKm(near, unit.location) }))
-      .sort((a, b) => a.distanceKm - b.distanceKm);
-  }
-  return [...matches].sort((a, b) => a.name.localeCompare(b.name, "id"));
+  if (!near) return byName;
+  // Units without a pin have no distance: they follow the others, by name.
+  return byName
+    .map((unit): UnitResult =>
+      unit.location ? { ...unit, distanceKm: distanceKm(near, unit.location) } : unit,
+    )
+    .sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity) || 0);
 }
 
 /** What a unit offers in one level: every class (also later ones) or only `classIds`. */

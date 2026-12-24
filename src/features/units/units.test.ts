@@ -5,6 +5,7 @@ import {
   buildDirectionsUrl,
   buildLevelSlots,
   distanceKm,
+  distinctCourseName,
   formatUnitSchedule,
   normalizeSearchText,
   searchUnits,
@@ -85,5 +86,17 @@ describe("buildLevelSlots", () => {
       { slug: "elementary", offered: false, partial: false },
       { slug: "secondary", offered: true, partial: false },
     ]);
+  });
+});
+
+describe("units with missing details", () => {
+  it("has no schedule text until days and hours are known", () => {
+    expect(formatUnitSchedule({ openDays: [] }, "id")).toBeUndefined();
+  });
+
+  it("shows a course name only when it differs from the brand", () => {
+    expect(distinctCourseName("BRILLIANT ENGLISH COURSE")).toBeUndefined();
+    expect(distinctCourseName("  ")).toBeUndefined();
+    expect(distinctCourseName("Rumah Cermat")).toBe("Rumah Cermat");
   });
 });

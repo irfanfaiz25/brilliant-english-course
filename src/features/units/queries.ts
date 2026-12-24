@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, asc, countDistinct, desc, eq, isNull, sql, sum } from "drizzle-orm";
+import { and, asc, countDistinct, eq, isNull, sql, sum } from "drizzle-orm";
 import { alias } from "drizzle-orm/pg-core";
 import { cacheLife, cacheTag } from "next/cache";
 
@@ -61,7 +61,8 @@ async function loadPublicUnits(): Promise<UnitSummary[]> {
       .innerJoin(district, sql`${district.code} = left(${units.villageCode}, 8)`)
       .innerJoin(regency, sql`${regency.code} = left(${units.villageCode}, 5)`)
       .where(isPublic)
-      .orderBy(desc(units.openedAt), asc(units.name)),
+      // A unit without a start date is not the newest one (Postgres puts nulls first by default).
+      .orderBy(sql`${units.openedAt} desc nulls last`, asc(units.name)),
     db
       .select({ unitId: unitLevels.unitId, slug: programLevels.slug })
       .from(unitLevels)
@@ -92,31 +93,26 @@ async function loadPublicUnits(): Promise<UnitSummary[]> {
     someClasses.set(unitId, byLevel);
   }
 
-  return rows.flatMap(({ unit, districtName, regencyName }) => {
-    const unitLevelSlugs = levelsByUnit.get(unit.id) ?? [];
-    // A unit without levels has nothing to offer parents yet; admin validation prevents it later.
-    if (unitLevelSlugs.length === 0) return [];
-    return [
-      {
-        code: unit.code,
-        slug: unit.slug,
-        name: unit.name,
-        address: unit.address,
-        district: shortRegionName(districtName),
-        regency: shortRegionName(regencyName),
-        villageCode: unit.villageCode,
-        location: { lat: unit.latitude, lng: unit.longitude },
-        manager: unit.managerName,
-        whatsapp: unit.whatsapp,
-        openDays: unit.openDays,
-        opensAt: timeOfDay(unit.opensAt),
-        closesAt: timeOfDay(unit.closesAt),
-        levels: unitLevelSlugs,
-        ...(someClasses.has(unit.id) && { someClasses: someClasses.get(unit.id) }),
-        enrollment: unit.enrollment,
-      },
-    ];
-  });
+  return rows.map(({ unit, districtName, regencyName }) => ({
+    code: unit.code,
+    slug: unit.slug,
+    name: unit.name,
+    ...(unit.courseName && { courseName: unit.courseName }),
+    address: unit.address,
+    district: shortRegionName(districtName),
+    regency: shortRegionName(regencyName),
+    villageCode: unit.villageCode,
+    ...(unit.latitude !== null &&
+      unit.longitude !== null && { location: { lat: unit.latitude, lng: unit.longitude } }),
+    manager: unit.managerName,
+    whatsapp: unit.whatsapp,
+    openDays: unit.openDays,
+    ...(unit.opensAt && { opensAt: timeOfDay(unit.opensAt) }),
+    ...(unit.closesAt && { closesAt: timeOfDay(unit.closesAt) }),
+    levels: levelsByUnit.get(unit.id) ?? [],
+    ...(someClasses.has(unit.id) && { someClasses: someClasses.get(unit.id) }),
+    enrollment: unit.enrollment,
+  }));
 }
 
 /** All active units shown on the public site, newest first. */

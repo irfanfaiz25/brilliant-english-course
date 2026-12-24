@@ -35,6 +35,7 @@ import {
   buildDirectionsUrl,
   buildMapUrl,
   distanceKm,
+  distinctCourseName,
   formatUnitSchedule,
 } from "@/features/units/service";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -87,11 +88,17 @@ export async function UnitView({
     const some = unit.someClasses?.[level.slug];
     return some ? level.classes.filter((item) => some.includes(item.id)) : level.classes;
   };
+  // Nearest by distance; a unit without a pin (on either side) only counts within the same regency.
   const nearby = allUnits
     .filter((other) => other.code !== unit.code)
-    .map((other) => ({ unit: other, km: distanceKm(unit.location, other.location) }))
-    .sort((a, b) => a.km - b.km)
+    .map((other) => ({
+      unit: other,
+      km: unit.location && other.location ? distanceKm(unit.location, other.location) : undefined,
+    }))
+    .filter((entry) => entry.km !== undefined || entry.unit.path[1] === unit.path[1])
+    .sort((a, b) => (a.km ?? Infinity) - (b.km ?? Infinity) || 0)
     .slice(0, NEARBY_UNITS);
+  const courseName = distinctCourseName(unit.courseName);
   const distanceFormat = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const kmByCode = new Map(nearby.map((entry) => [entry.unit.code, entry.km]));
   const url = absoluteUrl(getPathname({ href: unitHref(unit.path), locale }));
@@ -111,7 +118,9 @@ export async function UnitView({
         ]}
         overline={t("overline", { regency: regency.name })}
         title={unit.name}
-        lead={t("lead", { district: unit.district, regency: regency.name })}
+        lead={[courseName, t("lead", { district: unit.district, regency: regency.name })]
+          .filter(Boolean)
+          .join(" · ")}
       >
         <Badge variant={enrollmentBadge[unit.enrollment]} dot>
           {tUnits("enrollment", { status: unit.enrollment })}
@@ -140,7 +149,7 @@ export async function UnitView({
                   <span className="flex flex-col gap-2">
                     {unit.address}
                     <a
-                      href={buildMapUrl(unit.location)}
+                      href={buildMapUrl(unit.location ?? unit.address)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex w-fit items-center gap-1.5 text-label text-primary underline-offset-4 hover:underline"
@@ -151,7 +160,7 @@ export async function UnitView({
                   </span>
                 </FactRow>
                 <FactRow icon={<ClockIcon aria-hidden />} label={tUnits("schedule")}>
-                  {formatUnitSchedule(unit, locale)}
+                  {formatUnitSchedule(unit, locale) ?? tUnits("scheduleUnknown")}
                 </FactRow>
                 <FactRow icon={<UserRoundIcon aria-hidden />} label={tUnits("managerLabel")}>
                   {unit.manager}
@@ -205,7 +214,9 @@ export async function UnitView({
               <h2 id="unit-levels-title" className="text-h4 text-foreground">
                 {t("levelsTitle")}
               </h2>
-              <p className="text-body-sm text-muted-foreground">{t("levelsLead")}</p>
+              <p className="text-body-sm text-muted-foreground">
+                {offered.length > 0 ? t("levelsLead") : tUnits("levelsUnknown")}
+              </p>
             </div>
             <Stagger as="ul" className="flex flex-col gap-3">
               {offered.map((level) => {

@@ -30,6 +30,7 @@ describe("unitSlugFromName", () => {
 
 describe("unitFormSchema", () => {
   const valid: UnitFormInput = {
+    courseName: "",
     name: "Unit Sukamaju",
     slug: "sukamaju",
     status: "active",
@@ -66,11 +67,31 @@ describe("unitFormSchema", () => {
     });
   });
 
-  it("needs a village, a level and closing after opening", () => {
-    expect(errorsOf({ ...valid, villageCode: "32.01", levels: [], closesAt: "13:00" })).toEqual({
+  it("needs a village and closing after opening", () => {
+    expect(errorsOf({ ...valid, villageCode: "32.01", closesAt: "13:00" })).toEqual({
       villageCode: "villageRequired",
-      levels: "levelsRequired",
       closesAt: "closesBeforeOpens",
+    });
+  });
+
+  it("accepts a unit whose pin, schedule and programs are not known yet", () => {
+    const unknown = {
+      ...valid,
+      latitude: null,
+      longitude: null,
+      openDays: [],
+      opensAt: "",
+      closesAt: "",
+      levels: [],
+      classIds: [],
+    };
+    expect(errorsOf(unknown)).toEqual({});
+  });
+
+  it("refuses half a pin or half a schedule", () => {
+    expect(errorsOf({ ...valid, longitude: null, closesAt: "" })).toEqual({
+      longitude: "coordinatesPair",
+      closesAt: "scheduleIncomplete",
     });
   });
 

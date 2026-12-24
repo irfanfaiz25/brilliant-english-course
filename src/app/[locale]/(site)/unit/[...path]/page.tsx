@@ -44,14 +44,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       getTranslations({ locale, namespace: "UnitPages.unit" }),
       getLevels(locale),
     ]);
+    // While a unit's programs are unknown its description names every level of the network.
+    const offered = levels.filter((level) => match.unit.levels.includes(level.slug));
     const values = {
       unit: match.unit.name,
       district: match.unit.district,
       regency: match.regency.name,
-      levels: levels
-        .filter((level) => match.unit.levels.includes(level.slug))
-        .map((level) => level.name)
-        .join(", "),
+      levels: (offered.length > 0 ? offered : levels).map((level) => level.name).join(", "),
     };
     return {
       title: { absolute: t("metaTitle", values) },
