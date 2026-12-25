@@ -343,7 +343,7 @@ Implementation rules:
 
 **Beranda, 5a-2:**
 
-- **Why BEC** (right after the level cards): four benefit cards with tinted icons that tilt on hover.
+- **Why BEC** (right before the level cards): four benefit cards with tinted icons that tilt on hover.
 - **Unit finder teaser:** a plain GET `<form role="search">` to the localized Cek Unit URL (`?q=`), so it works without JS;
   "Use my location" links to `?dekat=1`. Preview of active units uses the shared `UnitCard` (`features/units/components`).
 - **Unit card:** enrollment badge (text + color) pinned top right, address / schedule / manager (`formatUnitSchedule`,
@@ -354,7 +354,7 @@ Implementation rules:
   while their parts rise/grow in with CSS. Auto-play time per step comes from the amount of text (`stepDurationMs`:
   3.5 s + 250 ms/word, clamped 6–10 s, ≈ 7 s now) with a progress bar; pauses on hover/focus, stops after a manual
   choice, never with reduced motion. Keyboard: arrows, Home, End.
-- **Partnership teaser:** a dark rounded **panel** floating on the canvas (never a full-width band), `inverse` + `pop`
+- **Partnership teaser** (`PartnerPanel`, `components/site`, shared with Kemitraan): a dark rounded **panel** floating on the canvas (never a full-width band), `inverse` + `pop`
   outline button paired with the partner CTA, quota note, count-up of joined units.
 - **Testimonials:** quote cards with rating (`aria-label`), CSS scroll-snap row on phones, grid from `lg`.
 - **FAQ:** sticky intro + "ask on WhatsApp" card beside the accordion; `FAQPage` JSON-LD via `src/lib/seo/json-ld.tsx`.
@@ -402,7 +402,7 @@ Implementation rules:
 
 - **Order follows the partner's questions:** promise (hero) → why join (benefits) → what you receive (starter kit +
   investment) → how you are trained → "is this for me?" (profiles + what to prepare) → the procedure → **quota check +
-  form** → partner stories → FAQ → closing CTA. Sticky `SectionTabs` jump between sections (scroll-spy as on Program).
+  form** → partner stories → FAQ → `PartnerPanel` (apply or WhatsApp). Sticky `SectionTabs` jump between sections (scroll-spy as on Program).
   Benefits, starter kit, training and procedure are admin content (ADR-041); layout stays in code.
 - **Hero:** partner-colored CTA pair "Cek Kuota Desamu" (`#kuota`) + "Daftar Jadi Mitra" (`#daftar`), stats card with
   CountUp (joined units, cities) and the quota rule "Maks. 2 unit per desa". Photo + floating badge from `lg` only.
@@ -418,14 +418,8 @@ Implementation rules:
   show name and description; a card without a photo shows its icon on a tile in the group colour; compact image-left
   rows on phones. Beside it (sticky from `lg`) the package card: item count, investment (only when admins publish it,
   otherwise "explained during the consultation") and WhatsApp.
-- **Training gallery (`PhotoGallery`, `components/site`):** real moments (training, partners at their unit) beside the
-  lesson flow. From `sm` a collage of one large photo and two beside it, the last saying "+N" when more follow; on phones
-  a swipeable row with the next photo peeking. Captions sit on a small pill and are the alt text. Every photo opens a
-  viewer that shows the whole picture (`object-contain`, never cropped) with its caption, position, previous/next and
-  arrow keys.
-- **Training:** the lesson flow as a tab list of numbered stages (arrow/Home/End keys, roving tabindex, the active tab
-  scrolls into view) over a panel with a progress bar and previous/next; no autoplay. Beside it the gallery and the training
-  formats; on phones the flow comes first.
+- **Training:** the training formats as a stack of cards beside one photo (the first uploaded) with a badge; on phones
+  the photo comes first (ADR-049).
 - **Procedure:** the shared timeline, one column per step up to six (rows of four beyond); a step may link to `#kuota`,
   `#daftar` or WhatsApp.
 - **Village search first (ADR-047):** "Cari desa/kelurahan" suggests villages as you type, each with its area and quota

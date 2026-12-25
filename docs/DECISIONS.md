@@ -771,15 +771,19 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
     The file holds personal data and is never committed.
 - **Follow-up:** Complete pins, schedules and programs in admin as partners send them. Contract periods are not stored.
 
-## ADR-049 — Program pages follow client revision V1
+## ADR-049 — Public pages follow client revision V1
 
 - **Status:** accepted (2026-12-25)
-- **Context:** BEC's revision V1 removes parts of the program content and moves "Why BEC" to the home page.
+- **Context:** BEC's revision V1 and the client's follow-up feedback remove or rearrange parts of the public pages.
 - **Decision:**
-  - Home: the level cards drop the class chips and the "Lihat detail level" link (the tagline stays the card's link),
-    and "Why BEC" follows them;
+  - Home: "Why BEC" comes right before the level cards, which drop the class chips and the "Lihat detail level" link
+    (the tagline stays the card's link); the partnership teaser asks "Tertarik untuk Buka Unit BEC di Rumah?";
   - Program page: no learning path, level tabs, per-level topic list, class path or buttons, "Why BEC" or FAQ;
+  - Kemitraan: training is the formats beside one photo (no lesson flow or photo gallery); the page closes with the
+    same partner panel as Home (`PartnerPanel`);
+  - Blog index: no closing call to action (articles keep theirs);
   - section and page overlines have no leading dash, on every page.
-- **Consequences:** classes still show in the comparison table and on unit cards, and each level's curriculum in the
-  comparison table and `Course` structured data. Class focus texts and FAQ entries with the topic "program" are no
-  longer shown anywhere.
+- **Consequences:** classes still show in the comparison table and on unit cards. A level's curriculum is only used in
+  `Course` structured data; class focus texts and FAQ entries with the topic "program" are no longer shown anywhere.
+  The lesson flow was removed from the `partnershipTraining` setting (old stored values are ignored, no migration), and
+  only the first training photo is shown.

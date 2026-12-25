@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]">): Prom
 }
 
 /**
- * Home page (Phase 5a): parent journey first (hero → programs → why BEC → find a unit → how to join),
+ * Home page (Phase 5a): parent journey first (hero → why BEC → programs → find a unit → how to join),
  * then the partner teaser, social proof, FAQ and a closing call to action.
  */
 export default async function HomePage({ params }: PageProps<"/[locale]">) {
@@ -54,8 +54,8 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
     <PageCanvas>
       <HeroSection levels={levels} />
       <StatsSection stats={stats} />
-      <ProgramsSection levels={levels} />
       <WhySection />
+      <ProgramsSection levels={levels} />
       <ActivitiesSection activities={activities} />
       <UnitFinderSection units={units} unitPaths={unitPathsByCode(directory)} />
       <StepsSection />

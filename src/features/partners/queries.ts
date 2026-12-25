@@ -70,9 +70,8 @@ export type PartnershipPage = {
     items: (Copy & ItemIcon & { group: StarterKitGroup; image: ImageRef | null })[];
   };
   training: {
-    /** The gallery, photos missing from the library left out. */
-    photos: { image: ImageRef; caption: string }[];
-    flow: Copy[];
+    /** The first photo still in the library. */
+    photo: ImageRef | null;
     formats: (Copy & ItemIcon)[];
   };
   steps: (Copy & ItemIcon & { action: PartnerStepAction })[];
@@ -115,12 +114,11 @@ export async function getPartnershipPage(locale: Locale): Promise<PartnershipPag
       })),
     },
     training: {
-      // The caption is the alt text; the section adds a generic one when a caption is empty.
-      photos: training.photos.flatMap(({ imageId, caption }) => {
-        const ref = image(imageId, caption[locale]);
-        return ref ? [{ image: ref, caption: caption[locale] }] : [];
-      }),
-      flow: training.flow.map(({ texts }) => texts[locale]),
+      // The page shows the first photo that still exists; its caption is the alt text.
+      photo:
+        training.photos
+          .map(({ imageId, caption }) => image(imageId, caption[locale]))
+          .find((ref) => ref !== null) ?? null,
       formats: training.formats.map(localize),
     },
     steps: steps.items.map(localize),

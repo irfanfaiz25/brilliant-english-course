@@ -141,12 +141,6 @@
       }
     },
     "partnership": {
-      "overline": "BEC Partnership",
-      "title": "Open a BEC Unit at Home",
-      "lead": "Turn your living room into a fun place to learn. BEC provides the curriculum, training and support to get your unit running quickly.",
-      "benefit1": "Ready-to-use curriculum & modules",
-      "benefit2": "Teacher training and mentoring",
-      "benefit3": "Marketing materials and systems",
       "quotaNote": "Max. {max, plural, one {# unit} other {# units}} per village — secure your area first.",
       "primaryCta": "Become a Partner",
       "secondaryCta": "Explore the Partnership",
@@ -184,6 +178,14 @@
       "reportTitle": "Progress reports",
       "reportText": "Parents get regular updates on their child's progress."
     }
+  },
+  "PartnerPanel": {
+    "overline": "BEC Partnership",
+    "title": "Interested in Opening a BEC Unit at Home?",
+    "lead": "Turn your living room into a fun place to learn. BEC provides the curriculum, training and support to get your unit running quickly.",
+    "benefit1": "Ready-to-use curriculum & modules",
+    "benefit2": "Teacher training and mentoring",
+    "benefit3": "Marketing materials and systems"
   },
   "Grades": {
     "tk": "Kindergarten",
@@ -412,18 +414,8 @@
       "overline": "Training",
       "title": "Ready to Teach the BEC Way",
       "lead": "You and your tutors are trained until you feel confident: teaching, admin and book walkthroughs.",
-      "flowTitle": "How one BEC lesson runs",
-      "progress": "Stage {current} of {total}",
-      "previous": "Previous",
-      "next": "Next",
-      "gallery": {
-        "label": "Training & partner moments",
-        "open": "Open photo {index}",
-        "more": "+{count} photos",
-        "position": "Photo {current} of {total}",
-        "previous": "Previous photo",
-        "next": "Next photo"
-      }
+      "badge": "Trained until confident",
+      "photoAlt": "A BEC training session"
     },
     "fit": {
       "overline": "Who fits",
@@ -500,10 +492,9 @@
       "askCta": "Chat the partnership team"
     },
     "cta": {
-      "title": "Ready to Open a BEC Unit in Your Village?",
-      "lead": "Every village has a limited quota. Apply today and the BEC partnership team will contact you.",
+      "joined": "{count}+ partners have joined",
       "primary": "Apply as a Partner",
-      "secondary": "Chat the Partnership Team"
+      "secondary": "Ask About the Program"
     }
   },
   "PartnerForm": {
@@ -646,12 +637,6 @@
         "primary": "Check Your Village Quota",
         "secondary": "Chat the Partnership Team"
       }
-    },
-    "cta": {
-      "title": "Ready to Learn with BEC?",
-      "lead": "Find the nearest unit or ask our admin on WhatsApp.",
-      "primary": "Find the Nearest Unit",
-      "secondary": "Chat on WhatsApp"
     }
   },
   "Contact": {
@@ -1359,7 +1344,7 @@
       "description": "Description",
       "descriptionHint": "Shown in the level section of the Programs page.",
       "curriculum": "What children learn",
-      "curriculumHint": "Sample topics in the level comparison table on the Programs page.",
+      "curriculumHint": "Not shown on the site; used in search engine data.",
       "curriculumLabel": "Topic {index}",
       "addCurriculum": "Add topic",
       "imageAlt": "Photo alt text",
@@ -2330,17 +2315,13 @@
     },
     "training": {
       "title": "Training",
-      "description": "How a BEC lesson runs, as tutors learn it, and the training formats.",
-      "flowTitle": "Lesson flow",
-      "flowHint": "The stages of one lesson, in order from opening to closing.",
-      "flowItem": "Stage {index}",
-      "addFlow": "Add stage",
+      "description": "Training formats and the photo in the training section.",
       "formatsTitle": "Training formats",
       "formatsHint": "For example online/in person, admin or book walkthroughs.",
       "formatItem": "Format {index}",
       "addFormat": "Add format",
-      "photosTitle": "Training gallery",
-      "photosHint": "Photos of training sessions and partners in the field. The first is shown large; more than three open from the \"+N\" tile. Up to 8 photos."
+      "photosTitle": "Training photo",
+      "photosHint": "Only the first photo is shown on the Partnership page."
     },
     "steps": {
       "title": "Partnership procedure",

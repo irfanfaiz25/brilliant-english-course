@@ -108,7 +108,6 @@ const trainingFields = z.object({
       }),
     )
     .max(P.photosMax, `tooMany:${P.photosMax}`),
-  flow: list(z.object({ texts: itemTextsSchema }), P.flowMin, P.flowMax),
   formats: list(z.object({ ...iconFields, texts: itemTextsSchema }), 1, P.formatsMax),
 });
 
