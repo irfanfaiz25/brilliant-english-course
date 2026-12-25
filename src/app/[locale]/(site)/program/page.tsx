@@ -3,12 +3,9 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
 import { ClosingCtaSection } from "@/components/site/closing-cta-section";
-import { FaqSection } from "@/components/site/faq-section";
 import { PageCanvas } from "@/components/site/page-canvas";
-import { SectionTabs } from "@/components/site/section-tabs";
 import { ActivitiesSection } from "@/features/activities/components/activities-section";
 import { getActivities } from "@/features/activities/queries";
-import { getFaqItems } from "@/features/faq/queries";
 import { getLevels } from "@/features/programs/queries";
 import { pageMetadata } from "@/features/seo/pages";
 import { routing } from "@/i18n/routing";
@@ -16,7 +13,6 @@ import { routing } from "@/i18n/routing";
 import { CompareSection } from "./_sections/compare-section";
 import { LevelDetail } from "./_sections/level-detail";
 import { ProgramHero } from "./_sections/program-hero";
-import { WhySection } from "./_sections/why-section";
 
 export async function generateMetadata({
   params,
@@ -27,9 +23,8 @@ export async function generateMetadata({
 }
 
 /**
- * Program page (Phase 5b): the learning path of every class, sticky level tabs with scroll-spy
- * over one detail section per level (anchors `#<slug>`, its classes as a path), then activities (`#kegiatan`), why BEC, a level
- * comparison, FAQ and a closing call to action.
+ * Program page (Phase 5b, revision V1 in ADR-049): one section per level (anchors `#<slug>`), then
+ * activities (`#kegiatan`), a level comparison and a closing call to action.
  */
 export default async function ProgramPage({ params }: PageProps<"/[locale]/program">) {
   const { locale } = await params;
@@ -37,23 +32,11 @@ export default async function ProgramPage({ params }: PageProps<"/[locale]/progr
 
   const t = await getTranslations("Program");
   const tWhatsApp = await getTranslations("WhatsApp");
-  const [levels, activities, faqItems] = await Promise.all([
-    getLevels(locale),
-    getActivities(locale),
-    getFaqItems(locale, "program"),
-  ]);
+  const [levels, activities] = await Promise.all([getLevels(locale), getActivities(locale)]);
 
   return (
     <PageCanvas>
       <ProgramHero levels={levels} />
-      <SectionTabs
-        label={t("tabs.label")}
-        tabs={levels.map((level) => ({
-          slug: level.slug,
-          label: level.name,
-          meta: t("tabs.age", { min: level.ageMin, max: level.ageMax }),
-        }))}
-      />
       {levels.map((level, index) => (
         <LevelDetail
           key={level.slug}
@@ -63,20 +46,7 @@ export default async function ProgramPage({ params }: PageProps<"/[locale]/progr
         />
       ))}
       <ActivitiesSection activities={activities} id="kegiatan" />
-      <WhySection />
       <CompareSection levels={levels} />
-      <FaqSection
-        overline={t("faq.overline")}
-        title={t("faq.title")}
-        lead={t("faq.lead")}
-        items={faqItems}
-        help={{
-          title: t("faq.askTitle"),
-          text: t("faq.askText"),
-          cta: t("faq.askCta"),
-          whatsappMessage: tWhatsApp("general"),
-        }}
-      />
       <ClosingCtaSection
         title={t("cta.title")}
         lead={t("cta.lead")}

@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 
-import { ClosingCtaSection } from "@/components/site/closing-cta-section";
 import { FaqSection } from "@/components/site/faq-section";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { SectionTabs } from "@/components/site/section-tabs";
@@ -17,6 +16,7 @@ import { routing } from "@/i18n/routing";
 import { ApplySection } from "./_sections/apply-section";
 import { BenefitsSection } from "./_sections/benefits-section";
 import { FitSection } from "./_sections/fit-section";
+import { PartnerCtaSection } from "./_sections/partner-cta-section";
 import { PartnershipHero } from "./_sections/partnership-hero";
 import { StarterKitSection } from "./_sections/starter-kit-section";
 import { StepsSection } from "./_sections/steps-section";
@@ -93,14 +93,7 @@ export default async function PartnershipPage(props: PageProps<"/[locale]/kemitr
           whatsappMessage: tWhatsApp("partner"),
         }}
       />
-      <ClosingCtaSection
-        audience="partner"
-        title={t("cta.title")}
-        lead={t("cta.lead")}
-        primaryLabel={t("cta.primary")}
-        secondaryLabel={t("cta.secondary")}
-        whatsappMessage={tWhatsApp("partner")}
-      />
+      <PartnerCtaSection activeUnits={stats.activeUnits} />
     </PageCanvas>
   );
 }

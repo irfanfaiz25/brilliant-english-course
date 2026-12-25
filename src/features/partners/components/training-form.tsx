@@ -30,7 +30,7 @@ type TrainingFormProps = {
   canEdit: boolean;
 };
 
-/** BEC training: a photo gallery, the lesson flow tutors learn and the training formats. */
+/** BEC training: the training formats and the photo (the first one is shown on the page). */
 export function TrainingForm({
   defaultValues,
   mediaOptions,
@@ -62,24 +62,6 @@ export function TrainingForm({
             max={P.photosMax}
             captionMax={P.captionMax}
             disabled={!canEdit}
-          />
-        </section>
-        <section className="flex flex-col gap-3">
-          <div className="flex flex-col gap-1">
-            <h3 className="text-label text-foreground">{t("training.flowTitle")}</h3>
-            <p className="text-body-sm text-muted-foreground">{t("training.flowHint")}</p>
-          </div>
-          <ItemListField
-            form={form}
-            name="flow"
-            itemLabel={(index) => t("training.flowItem", { index })}
-            addLabel={t("training.addFlow")}
-            min={P.flowMin}
-            max={P.flowMax}
-            titleMax={P.titleMax}
-            textMax={P.textMax}
-            disabled={!canEdit}
-            newItem={() => ({ texts: { id: blank, en: blank } })}
           />
         </section>
         <section className="flex flex-col gap-3">

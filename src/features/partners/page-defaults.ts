@@ -223,44 +223,6 @@ export const partnershipKitDefaults: PartnershipKit = {
 
 export const partnershipTrainingDefaults: PartnershipTraining = {
   photos: [],
-  flow: [
-    {
-      texts: texts(
-        ["Pembukaan", "Salam, doa, dan pemanasan singkat supaya anak siap belajar."],
-        ["Opening", "Greetings and a short warm-up so children are ready to learn."],
-      ),
-    },
-    {
-      texts: texts(
-        ["Apersepsi", "Mengulang materi sebelumnya dan mengaitkannya dengan topik hari ini."],
-        ["Recall", "Review the last lesson and link it to today's topic."],
-      ),
-    },
-    {
-      texts: texts(
-        ["Mengerjakan modul", "Anak belajar dan berlatih langsung di modul BEC."],
-        ["Module work", "Children learn and practise in the BEC module."],
-      ),
-    },
-    {
-      texts: texts(
-        ["Pengayaan", "Worksheet tambahan untuk menguatkan pemahaman."],
-        ["Enrichment", "Extra worksheets that deepen understanding."],
-      ),
-    },
-    {
-      texts: texts(
-        ["Permainan", "Boardgames dan games kelas supaya anak berani bicara."],
-        ["Games", "Board and classroom games that get children talking."],
-      ),
-    },
-    {
-      texts: texts(
-        ["Penutup", "Rangkuman, apresiasi, dan pesan untuk pertemuan berikutnya."],
-        ["Closing", "A recap, praise and a note for next time."],
-      ),
-    },
-  ],
   formats: [
     {
       icon: "monitor",

@@ -1,24 +1,22 @@
+import { UsersRoundIcon } from "lucide-react";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 
 import { Reveal } from "@/components/motion/reveal";
 import { Stagger, StaggerItem } from "@/components/motion/stagger";
 import { DecorBlob } from "@/components/site/decor-blob";
-import { PhotoGallery } from "@/components/site/photo-gallery";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
+import { placeholderImages } from "@/config/placeholder-images";
 import { ItemIcon } from "@/features/partners/components/item-icon";
 import type { PartnershipPage } from "@/features/partners/queries";
-import { balancedGridClass, balancedItemClass } from "@/lib/balanced-grid";
-import { cn } from "@/lib/utils";
-
-import { LessonFlow } from "./lesson-flow";
 
 /**
- * BEC training (ADR-041): the lesson flow tutors learn as an interactive walk-through, beside a
- * gallery of real training moments and the training formats (online/offline, admin, books).
+ * BEC training (ADR-041, ADR-049): the training formats beside one photo of a training session.
  */
 export async function TrainingSection({ training }: { training: PartnershipPage["training"] }) {
   const t = await getTranslations("Partnership.training");
+  const photo = training.photo ?? { src: placeholderImages.levelIntro.src, alt: "" };
 
   return (
     <Section id="pelatihan" aria-labelledby="training-title" className="scroll-mt-16">
@@ -30,61 +28,47 @@ export async function TrainingSection({ training }: { training: PartnershipPage[
         lead={t("lead")}
       />
 
-      <div className="mt-10 grid grid-cols-1 items-start gap-8 lg:mt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-10">
-        <div className="flex min-w-0 flex-col gap-4">
-          <Reveal>
-            <PhotoGallery
-              photos={training.photos}
-              labels={{
-                gallery: t("gallery.label"),
-                open: t.raw("gallery.open") as string,
-                more: t.raw("gallery.more") as string,
-                position: t.raw("gallery.position") as string,
-                previous: t("gallery.previous"),
-                next: t("gallery.next"),
-              }}
-            />
-          </Reveal>
-          <Stagger as="ul" className={cn(balancedGridClass, "gap-3")}>
-            {training.formats.map((format, index) => (
-              <StaggerItem
-                key={format.title}
-                as="li"
-                className={cn(
-                  "flex items-start gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-card",
-                  balancedItemClass(index, training.formats.length, {
-                    base: 1,
-                    sm: 2,
-                    lg: 1,
-                    xl: 2,
-                  }),
+      <div className="mt-10 grid grid-cols-1 items-center gap-12 lg:mt-14 lg:grid-cols-2">
+        <Stagger as="ul" className="order-last flex min-w-0 flex-col gap-3 lg:order-none">
+          {training.formats.map((format) => (
+            <StaggerItem
+              key={format.title}
+              as="li"
+              className="flex items-start gap-3 rounded-2xl border border-border/60 bg-card p-4 shadow-card"
+            >
+              <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                <ItemIcon item={format} className="size-5" />
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-label text-foreground">{format.title}</span>
+                {format.text && (
+                  <span className="text-body-sm text-muted-foreground">{format.text}</span>
                 )}
-              >
-                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
-                  <ItemIcon item={format} className="size-5" />
-                </span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="text-label text-foreground">{format.title}</span>
-                  {format.text && (
-                    <span className="text-body-sm text-muted-foreground">{format.text}</span>
-                  )}
-                </span>
-              </StaggerItem>
-            ))}
-          </Stagger>
-        </div>
+              </span>
+            </StaggerItem>
+          ))}
+        </Stagger>
 
-        <Reveal className="order-first flex min-w-0 flex-col gap-3 lg:sticky lg:top-36 lg:order-none">
-          <p className="text-label text-foreground">{t("flowTitle")}</p>
-          <LessonFlow
-            stages={training.flow}
-            labels={{
-              list: t("flowTitle"),
-              progress: t.raw("progress") as string,
-              previous: t("previous"),
-              next: t("next"),
-            }}
-          />
+        <Reveal className="mx-auto w-full max-w-xl min-w-0 lg:max-w-none">
+          <div className="relative">
+            <span
+              aria-hidden
+              className="absolute -inset-3 -z-10 rotate-2 rounded-3xl bg-highlight-soft"
+            />
+            <div className="relative aspect-[3/2] overflow-hidden rounded-3xl border-4 border-background shadow-lg">
+              <Image
+                src={photo.src}
+                alt={photo.alt || t("photoAlt")}
+                fill
+                sizes="(min-width: 1024px) 50vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <p className="absolute -bottom-4 -left-2 inline-flex items-center gap-2 rounded-full bg-background px-4 py-2.5 text-label text-foreground shadow-lg sm:-left-5">
+              <UsersRoundIcon aria-hidden className="size-4 text-partner" />
+              {t("badge")}
+            </p>
+          </div>
         </Reveal>
       </div>
     </Section>

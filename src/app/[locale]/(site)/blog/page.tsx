@@ -3,7 +3,6 @@ import { hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 
-import { ClosingCtaSection } from "@/components/site/closing-cta-section";
 import { PageCanvas } from "@/components/site/page-canvas";
 import { Section } from "@/components/site/section";
 import { pageMetadata } from "@/features/seo/pages";
@@ -27,23 +26,15 @@ export default async function BlogPage(props: PageProps<"/[locale]/blog">) {
   const { locale } = await props.params;
   if (!hasLocale(routing.locales, locale)) return null;
   const t = await getTranslations("Blog");
-  const tWhatsApp = await getTranslations("WhatsApp");
 
   return (
     <PageCanvas>
       <BlogHero />
-      <Section id="artikel" spacing="none" className="scroll-mt-24 pb-6 md:pb-10">
+      <Section id="artikel" spacing="none" className="scroll-mt-24 pb-20 md:pb-28">
         <Suspense fallback={<BlogSkeleton label={t("loading")} />}>
           <BlogListing searchParams={props.searchParams} />
         </Suspense>
       </Section>
-      <ClosingCtaSection
-        title={t("cta.title")}
-        lead={t("cta.lead")}
-        primaryLabel={t("cta.primary")}
-        secondaryLabel={t("cta.secondary")}
-        whatsappMessage={tWhatsApp("general")}
-      />
     </PageCanvas>
   );
 }

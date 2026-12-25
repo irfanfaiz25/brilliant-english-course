@@ -122,8 +122,7 @@ test.describe("admin programs", () => {
 
     try {
       await page.goto("/program");
-      const tabs = page.getByRole("navigation", { name: "Level program" });
-      await expect(tabs.getByRole("link", { name: new RegExp(name) })).toBeVisible();
+      await expect(page.getByRole("heading", { level: 2, name: new RegExp(name) })).toBeVisible();
       await page.goto("/");
       await expect(page.locator(`[id^="level-klub-e2e"]`)).toBeVisible();
       // Outside the age finder: no hero chip points at it.
@@ -168,11 +167,8 @@ test.describe("admin programs", () => {
 
     try {
       await page.goto("/program");
-      const path = page.getByRole("list", { name: "Jalur belajar BEC" });
-      await expect(path).toContainText(name);
-      await expect(page.getByRole("list", { name: "Kelas di Secondary Level" })).toContainText(
-        "SMP kelas 3",
-      );
+      // The comparison table lists every class (desktop layout and phone cards).
+      await expect(page.getByText(name).filter({ visible: true })).toBeVisible();
     } finally {
       await page.goto("/admin/program/secondary");
       await page.waitForLoadState("networkidle");
@@ -181,7 +177,7 @@ test.describe("admin programs", () => {
       await saved(page);
     }
     await page.goto("/program");
-    await expect(page.getByRole("list", { name: "Jalur belajar BEC" })).not.toContainText(name);
+    await expect(page.getByText(name)).toHaveCount(0);
   });
 
   test("asks before leaving a form with unsaved changes", async ({ page }, testInfo) => {

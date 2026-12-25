@@ -334,13 +334,8 @@ Implementation rules:
 - **Level cards:** photo, level color bar, age chip, skills with level-colored checks; whole card is one link to `/program#<slug>`.
   One to four levels sit in a balanced grid (one centered, two side by side, four in a row from `xl`); five or more
   scroll in a `ScrollRail` from `md` (about 3.2 cards per view, so the next one peeks) and stay stacked on phones.
-  With classes (ADR-040) a card adds the school-year span under its tagline ("TK – SD kelas 3") and the class names as
-  level-colored chips; the card stays one link.
-- **Classes on the Program page:** the hero ends with the learning path (`LearningPath`): every class in order, one
-  rounded strip per level with its name as a link, chevrons between classes, strips that hug their content below `lg`
-  and share the row from `lg`; then one line on placement by ability (said once, never per class). Each level section
-  shows its classes under the photo as a numbered vertical path (`ClassPath`, a line in the level color, span on the
-  right, focus line below). Admins never type spans: they pick school years and the label is generated.
+  With classes (ADR-040) a card adds the school-year span under its tagline ("TK – SD kelas 3"); class names are not
+  listed on the card (ADR-049).
 - **Activities:** photo-led cards with text on a dark gradient; CSS scroll-snap row on phones, grid from `md`.
   A card opens a detail popup (ADR-042): photo with thumbnails (whole picture, never cropped), audience, schedule,
   description, "what children do" checklist, skill chips, then "find the nearest unit" + WhatsApp. Side by side from
@@ -348,6 +343,7 @@ Implementation rules:
 
 **Beranda, 5a-2:**
 
+- **Why BEC** (right before the level cards): four benefit cards with tinted icons that tilt on hover.
 - **Unit finder teaser:** a plain GET `<form role="search">` to the localized Cek Unit URL (`?q=`), so it works without JS;
   "Use my location" links to `?dekat=1`. Preview of active units uses the shared `UnitCard` (`features/units/components`).
 - **Unit card:** enrollment badge (text + color) pinned top right, address / schedule / manager (`formatUnitSchedule`,
@@ -358,7 +354,7 @@ Implementation rules:
   while their parts rise/grow in with CSS. Auto-play time per step comes from the amount of text (`stepDurationMs`:
   3.5 s + 250 ms/word, clamped 6–10 s, ≈ 7 s now) with a progress bar; pauses on hover/focus, stops after a manual
   choice, never with reduced motion. Keyboard: arrows, Home, End.
-- **Partnership teaser:** a dark rounded **panel** floating on the canvas (never a full-width band), `inverse` + `pop`
+- **Partnership teaser** (`PartnerPanel`, `components/site`, shared with Kemitraan): a dark rounded **panel** floating on the canvas (never a full-width band), `inverse` + `pop`
   outline button paired with the partner CTA, quota note, count-up of joined units.
 - **Testimonials:** quote cards with rating (`aria-label`), CSS scroll-snap row on phones, grid from `lg`.
 - **FAQ:** sticky intro + "ask on WhatsApp" card beside the accordion; `FAQPage` JSON-LD via `src/lib/seo/json-ld.tsx`.
@@ -367,22 +363,19 @@ Implementation rules:
 **Program, 5b:**
 
 - **Header:** breadcrumb (`Breadcrumbs`, with `BreadcrumbList` JSON-LD), overline, title, lead, two fact chips.
-- **Sticky level tabs** (shared `SectionTabs`, `components/site/section-tabs.tsx`): plain `#<slug>` anchors under the header, glass bar;
-  A sticky bar must have no clipped ancestor (`overflow` other than `visible`): on iPhone Safari it then shakes while
-  scrolling. `PageCanvas` clips only its decor layer; sections clip their own decoration.
-  a pill slides to the current tab (measured offsets); when the tabs do not fit the bar scrolls, keeps the current tab
-  in view and fades the edge where more tabs wait. Scroll-spy with
-  IntersectionObserver: the current level is the last one whose top passed the top 40% of the viewport. Level sections
-  add `scroll-mt-16` so anchors land below header + tabs.
-- **Level detail** (one per level, photo side alternates): level-colored blob, frame, badge and checks; curriculum as
-  small cards (stagger); fact chips (classes/week, class size, modules); "find a unit" + level-specific WhatsApp
-  (`pop` pair); `Course` JSON-LD per level.
+- **Level detail** (one per level, photo side alternates): level-colored blob, frame and badge; description, fact chips
+  (classes/week, class size, modules) and the photo; `Course` JSON-LD per level. Level sections add `scroll-mt-20` so
+  `#<slug>` anchors land below the header. No level tabs, topic list, class path or buttons (ADR-049).
+- **Sticky section tabs** (shared `SectionTabs`, `components/site/section-tabs.tsx`): plain `#<slug>` anchors under the
+  header, glass bar; a pill slides to the current tab (measured offsets); when the tabs do not fit the bar scrolls, keeps
+  the current tab in view and fades the edge where more tabs wait. Scroll-spy with IntersectionObserver. A sticky bar
+  must have no clipped ancestor (`overflow` other than `visible`): on iPhone Safari it then shakes while scrolling.
+  `PageCanvas` clips only its decor layer; sections clip their own decoration.
 - **Activities** reuse the shared section with `id="kegiatan"`; cards open the same detail popup as on Beranda.
-- **Why BEC:** four benefit cards with tinted icons that tilt on hover.
 - **Comparison:** a real `<table>` (caption, row/column headers) from `md`, stacked definition-list cards on phones —
   both generated from the same level data. Beyond three levels the table keeps readable columns, scrolls sideways in a
   focusable region and pins the feature column (no row hover then, the pinned cell could not follow it).
-- **FAQ** (`topic: "program"`) and **closing CTA** use the shared `FaqSection` / `ClosingCtaSection`.
+- **Closing CTA** uses the shared `ClosingCtaSection`.
 
 **Cek Unit, 5c:**
 
@@ -409,7 +402,7 @@ Implementation rules:
 
 - **Order follows the partner's questions:** promise (hero) → why join (benefits) → what you receive (starter kit +
   investment) → how you are trained → "is this for me?" (profiles + what to prepare) → the procedure → **quota check +
-  form** → partner stories → FAQ → closing CTA. Sticky `SectionTabs` jump between sections (scroll-spy as on Program).
+  form** → partner stories → FAQ → `PartnerPanel` (apply or WhatsApp). Sticky `SectionTabs` jump between sections (scroll-spy as on Program).
   Benefits, starter kit, training and procedure are admin content (ADR-041); layout stays in code.
 - **Hero:** partner-colored CTA pair "Cek Kuota Desamu" (`#kuota`) + "Daftar Jadi Mitra" (`#daftar`), stats card with
   CountUp (joined units, cities) and the quota rule "Maks. 2 unit per desa". Photo + floating badge from `lg` only.
@@ -425,14 +418,8 @@ Implementation rules:
   show name and description; a card without a photo shows its icon on a tile in the group colour; compact image-left
   rows on phones. Beside it (sticky from `lg`) the package card: item count, investment (only when admins publish it,
   otherwise "explained during the consultation") and WhatsApp.
-- **Training gallery (`PhotoGallery`, `components/site`):** real moments (training, partners at their unit) beside the
-  lesson flow. From `sm` a collage of one large photo and two beside it, the last saying "+N" when more follow; on phones
-  a swipeable row with the next photo peeking. Captions sit on a small pill and are the alt text. Every photo opens a
-  viewer that shows the whole picture (`object-contain`, never cropped) with its caption, position, previous/next and
-  arrow keys.
-- **Training:** the lesson flow as a tab list of numbered stages (arrow/Home/End keys, roving tabindex, the active tab
-  scrolls into view) over a panel with a progress bar and previous/next; no autoplay. Beside it the gallery and the training
-  formats; on phones the flow comes first.
+- **Training:** the training formats as a stack of cards beside one photo (the first uploaded) with a badge; on phones
+  the photo comes first (ADR-049).
 - **Procedure:** the shared timeline, one column per step up to six (rows of four beyond); a step may link to `#kuota`,
   `#daftar` or WhatsApp.
 - **Village search first (ADR-047):** "Cari desa/kelurahan" suggests villages as you type, each with its area and quota

@@ -13,10 +13,7 @@ import type { Level, LevelForm, LevelFormInput } from "../schema";
 import { LevelCard } from "./level-card";
 
 /** Labels of the public level card in each locale, as plain templates (`{min}–{max} tahun`). */
-export type LevelCardLabels = Record<
-  Locale,
-  { ageRange: string; detailLink: string; classes: string; grades: GradeLabels }
->;
+export type LevelCardLabels = Record<Locale, { ageRange: string; grades: GradeLabels }>;
 
 type LevelCardPreviewProps = {
   control: Control<LevelFormInput, unknown, LevelForm>;
@@ -74,8 +71,6 @@ export function LevelCardPreview({
         <LevelCard
           level={level}
           ageLabel={fillTemplate(labels[locale].ageRange, { min: ageMin, max: ageMax })}
-          detailLabel={labels[locale].detailLink}
-          classesLabel={labels[locale].classes}
           gradeLabel={span ? formatGradeSpan(span.from, span.to, labels[locale].grades) : undefined}
         />
       )}

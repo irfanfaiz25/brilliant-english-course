@@ -69,8 +69,7 @@ export async function PartnershipHero({
             ]}
             className="animate-rise-in"
           />
-          <p className="inline-flex animate-rise-in items-center gap-2 text-overline text-partner uppercase [animation-delay:90ms]">
-            <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />
+          <p className="animate-rise-in text-overline text-partner uppercase [animation-delay:90ms]">
             {t("overline")}
           </p>
           <h1 id="partnership-title" className="text-display text-foreground">

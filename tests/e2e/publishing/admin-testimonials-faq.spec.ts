@@ -105,14 +105,14 @@ test.describe("admin testimonials", () => {
 });
 
 test.describe("admin FAQ", () => {
-  test("adds a program question, edits it and deletes it", async ({ page }) => {
+  test("adds a question, edits it and deletes it", async ({ page }) => {
     const question = `Pertanyaan uji E2E ${Date.now() % 100000}?`;
     const edited = `${question.slice(0, -1)} (diubah)?`;
-    await signInTo(page, "/admin/faq?topic=program");
+    await signInTo(page, "/admin/faq?topic=parents");
 
     await page.getByRole("link", { name: "Tambah pertanyaan" }).click();
-    await expect(page).toHaveURL(/\/admin\/faq\/baru\?topic=program$/);
-    await expect(page.getByRole("combobox", { name: "Topik" })).toHaveValue("program");
+    await expect(page).toHaveURL(/\/admin\/faq\/baru\?topic=parents$/);
+    await expect(page.getByRole("combobox", { name: "Topik" })).toHaveValue("parents");
 
     await panel(page, "id").getByRole("textbox", { name: "Pertanyaan" }).fill(question);
     await panel(page, "id")
@@ -127,7 +127,7 @@ test.describe("admin FAQ", () => {
       .fill("A test answer that is long enough.");
     await page.getByRole("button", { name: "Tambah pertanyaan" }).click();
 
-    await expect(page).toHaveURL(/\/admin\/faq\?topic=program$/);
+    await expect(page).toHaveURL(/\/admin\/faq$/);
     const rows = page.getByRole("main").locator("ol[data-sortable] > li");
     await expect(rows.last()).toContainText(question);
 
@@ -145,30 +145,32 @@ test.describe("admin FAQ", () => {
       await expect(rows.nth(count - 2)).toContainText(question);
 
       // The answer keeps its line break on the site.
-      await page.goto("/program");
+      await page.goto("/");
       await page.getByRole("button", { name: question }).click();
-      const answer = page.getByText("Baris pertama jawaban uji.");
+      const answer = page
+        .getByRole("region", { name: question })
+        .getByText("Baris pertama jawaban uji.");
       await expect(answer).toBeVisible();
       await expect(answer).toHaveCSS("white-space", "pre-line");
 
-      await page.goto("/admin/faq?topic=program");
+      await page.goto("/admin/faq?topic=parents");
       await page.getByRole("link", { name: `Ubah pertanyaan: ${question}` }).click();
       await expect(page.getByRole("heading", { level: 1, name: "Ubah pertanyaan" })).toBeVisible();
       await panel(page, "id").getByRole("textbox", { name: "Pertanyaan" }).fill(edited);
       await page.getByRole("button", { name: "Simpan perubahan" }).click();
       await expect(page.getByText("Perubahan tersimpan dan sudah tampil di situs.")).toBeVisible();
 
-      await page.goto("/program");
+      await page.goto("/");
       await expect(page.getByRole("button", { name: edited })).toBeVisible();
     } finally {
-      await page.goto("/admin/faq?topic=program");
+      await page.goto("/admin/faq?topic=parents");
       // This run's question only (before or after the edit): the stem both share.
       const row = rows.filter({ hasText: question.slice(0, -1) });
       await row.getByRole("button", { name: /^Hapus pertanyaan/ }).click();
       await page.getByRole("alertdialog").getByRole("button", { name: "Hapus pertanyaan" }).click();
       await expect(page.getByText("Pertanyaan dihapus.")).toBeVisible();
     }
-    await page.goto("/program");
+    await page.goto("/");
     await expect(page.getByRole("button", { name: edited })).toHaveCount(0);
   });
 });

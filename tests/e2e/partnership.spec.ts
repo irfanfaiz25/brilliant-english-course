@@ -37,9 +37,22 @@ test.describe("partnership page", () => {
     await expect(page.getByRole("heading", { name: "5 Langkah Jadi Mitra BEC" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Pertanyaan Calon Mitra" })).toBeVisible();
     await expect(visibleText(page, "Pilih desa untuk melihat kuota")).toBeVisible();
+
+    const training = page.locator("#pelatihan");
+    await expect(training.getByText("Bedah buku bersama", { exact: true })).toBeAttached();
+    await expect(training.getByRole("img")).toHaveCount(1);
+    const cta = page.getByRole("region", { name: "Tertarik untuk Buka Unit BEC di Rumah?" });
+    await expect(cta.getByRole("link", { name: "Daftar Jadi Mitra" })).toHaveAttribute(
+      "href",
+      "/kemitraan#daftar",
+    );
+    await expect(cta.getByRole("link", { name: "Konsultasi Program" })).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\//,
+    );
   });
 
-  test("filters the starter kit and walks through a lesson", async ({ page }) => {
+  test("filters the starter kit", async ({ page }) => {
     await page.goto("/kemitraan#starter-kit");
 
     const kit = page.locator("#starter-kit");
@@ -53,26 +66,6 @@ test.describe("partnership page", () => {
     await expect(kit.getByRole("heading", { name: "Silabus" })).toHaveCount(0);
     await filters.getByRole("button", { name: /^Semua/ }).click();
     await expect(kit.getByRole("heading", { name: "Silabus" })).toBeVisible();
-
-    const stages = page.getByRole("tablist", { name: "Alur satu sesi kelas BEC" });
-    await stages.getByRole("tab", { name: /Pembukaan/ }).focus();
-    await page.keyboard.press("ArrowRight");
-    await expect(stages.getByRole("tab", { name: /Apersepsi/ })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await expect(page.getByRole("tabpanel")).toContainText("Tahap 2 dari 6");
-    await page.getByRole("button", { name: "Berikutnya" }).click();
-    await expect(page.getByRole("tabpanel")).toContainText("Tahap 3 dari 6");
-
-    // The training gallery opens a viewer that moves with the arrow keys (the dev seed has photos).
-    await page.getByRole("button", { name: "Buka foto 1" }).filter({ visible: true }).click();
-    const viewer = page.getByRole("dialog");
-    await expect(viewer).toContainText(/Foto 1 dari \d+/);
-    await page.keyboard.press("ArrowRight");
-    await expect(viewer).toContainText(/Foto 2 dari \d+/);
-    await page.keyboard.press("Escape");
-    await expect(viewer).toHaveCount(0);
   });
 
   test("finds a village by name, even misspelled, and checks its quota (ADR-047)", async ({

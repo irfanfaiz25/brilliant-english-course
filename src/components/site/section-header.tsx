@@ -34,11 +34,10 @@ export function SectionHeader({
     >
       <p
         className={cn(
-          "inline-flex items-center gap-2 text-overline uppercase",
+          "text-overline uppercase",
           tone === "inverse" ? "text-sunny-300" : "text-partner",
         )}
       >
-        <span aria-hidden className="h-0.5 w-6 rounded-full bg-current" />
         {overline}
       </p>
       <h2

@@ -59,7 +59,6 @@
     "general": "Hi BEC, I'd like to ask about your English courses for kids.",
     "partner": "Hi BEC, I'm interested in opening a BEC unit (partnership). Could you share more information?",
     "unit": "Hi {unit}, I'd like to ask about English classes for my child.",
-    "level": "Hi BEC, I'd like to ask about the {level} program for my child.",
     "partnerApplication": "Hello BEC, I'm {name} and I just applied for a partnership in {village} (application no. {reference}). Could you share the next steps?",
     "activity": "Hello {to}, I'd like to ask about the {activity} activity for my child."
   },
@@ -91,13 +90,11 @@
     "programs": {
       "overline": "BEC Programs",
       "title": "Levels Matched to Your Child's Age",
-      "lead": "The BEC curriculum teaches conversation and grammar step by step — children learn through play, then move up a level with confidence.",
+      "lead": "The BEC curriculum teaches conversation and grammar step by step, children learn through play, then move up a level with confidence.",
       "ageRange": "Ages {min}–{max}",
-      "detailLink": "See level details",
       "railLabel": "All program levels",
       "previous": "Previous levels",
-      "next": "Next levels",
-      "classesLabel": "Classes"
+      "next": "Next levels"
     },
     "unitFinder": {
       "overline": "Find a BEC Unit",
@@ -144,12 +141,6 @@
       }
     },
     "partnership": {
-      "overline": "BEC Partnership",
-      "title": "Open a BEC Unit at Home",
-      "lead": "Turn your living room into a fun place to learn. BEC provides the curriculum, training and support to get your unit running quickly.",
-      "benefit1": "Ready-to-use curriculum & modules",
-      "benefit2": "Teacher training and mentoring",
-      "benefit3": "Marketing materials and systems",
       "quotaNote": "Max. {max, plural, one {# unit} other {# units}} per village — secure your area first.",
       "primaryCta": "Become a Partner",
       "secondaryCta": "Explore the Partnership",
@@ -173,7 +164,28 @@
       "lead": "Find the nearest unit or chat with the BEC team first — free, no commitment.",
       "primary": "Find the Nearest Unit",
       "secondary": "Chat on WhatsApp"
+    },
+    "why": {
+      "overline": "Why BEC",
+      "title": "Fun Learning, Measurable Results",
+      "lead": "Every unit uses the same method, so class quality stays consistent wherever your child learns.",
+      "conversationTitle": "Conversation first",
+      "conversationText": "Children start speaking from the very first class.",
+      "grammarTitle": "Step-by-step grammar",
+      "grammarText": "From the basics to fluency, matched to each level.",
+      "classTitle": "Small classes",
+      "classText": "Teachers can pay attention to every child.",
+      "reportTitle": "Progress reports",
+      "reportText": "Parents get regular updates on their child's progress."
     }
+  },
+  "PartnerPanel": {
+    "overline": "BEC Partnership",
+    "title": "Interested in Opening a BEC Unit at Home?",
+    "lead": "Turn your living room into a fun place to learn. BEC provides the curriculum, training and support to get your unit running quickly.",
+    "benefit1": "Ready-to-use curriculum & modules",
+    "benefit2": "Teacher training and mentoring",
+    "benefit3": "Marketing materials and systems"
   },
   "Grades": {
     "tk": "Kindergarten",
@@ -255,40 +267,16 @@
     "hero": {
       "overline": "BEC Curriculum",
       "title": "BEC Programs",
-      "lead": "A real English course — conversation and grammar from the basics to fluency, split into levels by age. Every BEC unit uses the same curriculum.",
+      "lead": "A real English course. Conversation and grammar from the basics to fluency, split into levels by age. Every BEC unit uses the same curriculum.",
       "levelsCount": "{count, plural, one {# level} other {# levels}}",
       "sameCurriculum": "Same curriculum at every unit",
-      "classesCount": "{count, plural, one {# step-by-step class} other {# step-by-step classes}}",
-      "pathTitle": "The BEC learning path",
-      "placement": "School years are a guide. Each child is placed by ability, and the unit helps choose the right class."
-    },
-    "tabs": {
-      "label": "Program levels",
-      "age": "{min}–{max} yrs"
+      "classesCount": "{count, plural, one {# step-by-step class} other {# step-by-step classes}}"
     },
     "level": {
       "ages": "Ages {min}–{max}",
-      "learnTitle": "What children learn",
       "sessions": "{count}× classes / week",
       "classSize": "Max. {count} students / class",
-      "materials": "BEC modules",
-      "findUnit": "Find the Nearest Unit",
-      "askWhatsApp": "Ask on WhatsApp",
-      "classesTitle": "Class path · {count, plural, one {# class} other {# classes}}",
-      "classesLabel": "Classes in {level}"
-    },
-    "why": {
-      "overline": "Why BEC",
-      "title": "Fun Learning, Measurable Results",
-      "lead": "Every unit uses the same method, so class quality stays consistent wherever your child learns.",
-      "conversationTitle": "Conversation first",
-      "conversationText": "Children start speaking from the very first class.",
-      "grammarTitle": "Step-by-step grammar",
-      "grammarText": "From the basics to fluency, matched to each level.",
-      "classTitle": "Small classes",
-      "classText": "Teachers can pay attention to every child.",
-      "reportTitle": "Progress reports",
-      "reportText": "Parents get regular updates on their child's progress."
+      "materials": "BEC modules"
     },
     "compare": {
       "overline": "Comparison",
@@ -304,14 +292,6 @@
       "sessionsValue": "{count}× / week",
       "classSizeValue": "Max. {count} students",
       "caption": "Comparison of the {levels} levels"
-    },
-    "faq": {
-      "overline": "FAQ",
-      "title": "Frequently Asked Questions",
-      "lead": "Not answered here? Ask your nearest unit directly on WhatsApp.",
-      "askTitle": "Still have questions?",
-      "askText": "The BEC admin is happy to help you choose the right level for your child.",
-      "askCta": "Ask on WhatsApp"
     },
     "cta": {
       "title": "Ready to start learning?",
@@ -434,18 +414,8 @@
       "overline": "Training",
       "title": "Ready to Teach the BEC Way",
       "lead": "You and your tutors are trained until you feel confident: teaching, admin and book walkthroughs.",
-      "flowTitle": "How one BEC lesson runs",
-      "progress": "Stage {current} of {total}",
-      "previous": "Previous",
-      "next": "Next",
-      "gallery": {
-        "label": "Training & partner moments",
-        "open": "Open photo {index}",
-        "more": "+{count} photos",
-        "position": "Photo {current} of {total}",
-        "previous": "Previous photo",
-        "next": "Next photo"
-      }
+      "badge": "Trained until confident",
+      "photoAlt": "A BEC training session"
     },
     "fit": {
       "overline": "Who fits",
@@ -522,10 +492,9 @@
       "askCta": "Chat the partnership team"
     },
     "cta": {
-      "title": "Ready to Open a BEC Unit in Your Village?",
-      "lead": "Every village has a limited quota. Apply today and the BEC partnership team will contact you.",
+      "joined": "{count}+ partners have joined",
       "primary": "Apply as a Partner",
-      "secondary": "Chat the Partnership Team"
+      "secondary": "Ask About the Program"
     }
   },
   "PartnerForm": {
@@ -668,12 +637,6 @@
         "primary": "Check Your Village Quota",
         "secondary": "Chat the Partnership Team"
       }
-    },
-    "cta": {
-      "title": "Ready to Learn with BEC?",
-      "lead": "Find the nearest unit or ask our admin on WhatsApp.",
-      "primary": "Find the Nearest Unit",
-      "secondary": "Chat on WhatsApp"
     }
   },
   "Contact": {
@@ -1381,7 +1344,7 @@
       "description": "Description",
       "descriptionHint": "Shown in the level section of the Programs page.",
       "curriculum": "What children learn",
-      "curriculumHint": "Topic list on the Programs page.",
+      "curriculumHint": "Not shown on the site; used in search engine data.",
       "curriculumLabel": "Topic {index}",
       "addCurriculum": "Add topic",
       "imageAlt": "Photo alt text",
@@ -2352,17 +2315,13 @@
     },
     "training": {
       "title": "Training",
-      "description": "How a BEC lesson runs, as tutors learn it, and the training formats.",
-      "flowTitle": "Lesson flow",
-      "flowHint": "The stages of one lesson, in order from opening to closing.",
-      "flowItem": "Stage {index}",
-      "addFlow": "Add stage",
+      "description": "Training formats and the photo in the training section.",
       "formatsTitle": "Training formats",
       "formatsHint": "For example online/in person, admin or book walkthroughs.",
       "formatItem": "Format {index}",
       "addFormat": "Add format",
-      "photosTitle": "Training gallery",
-      "photosHint": "Photos of training sessions and partners in the field. The first is shown large; more than three open from the \"+N\" tile. Up to 8 photos."
+      "photosTitle": "Training photo",
+      "photosHint": "Only the first photo is shown on the Partnership page."
     },
     "steps": {
       "title": "Partnership procedure",

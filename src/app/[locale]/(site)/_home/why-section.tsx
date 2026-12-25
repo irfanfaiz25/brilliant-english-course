@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 /** "Why BEC": four benefits as cards with tinted icons and a staggered reveal. */
 export async function WhySection() {
-  const t = await getTranslations("Program.why");
+  const t = await getTranslations("Home.why");
   const items = [
     {
       icon: MessagesSquareIcon,

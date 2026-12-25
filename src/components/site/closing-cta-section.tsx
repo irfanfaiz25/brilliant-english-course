@@ -1,4 +1,4 @@
-import { ClipboardPenIcon, MapPinIcon } from "lucide-react";
+import { MapPinIcon } from "lucide-react";
 
 import { BrandIcon } from "@/components/icons/brand-icon";
 import { Reveal } from "@/components/motion/reveal";
@@ -16,20 +16,16 @@ type ClosingCtaSectionProps = {
   primaryLabel: string;
   secondaryLabel: string;
   whatsappMessage: string;
-  /** Parents are sent to the unit finder, prospective partners to the application form. */
-  audience?: "parent" | "partner";
 };
 
-/** Closing call to action: one last nudge towards the page's main action, or WhatsApp. */
+/** Closing call to action for parents: the unit finder, or WhatsApp. */
 export async function ClosingCtaSection({
   title,
   lead,
   primaryLabel,
   secondaryLabel,
   whatsappMessage,
-  audience = "parent",
 }: ClosingCtaSectionProps) {
-  const forPartners = audience === "partner";
   const { whatsapp } = await getContactSettings();
 
   return (
@@ -55,9 +51,9 @@ export async function ClosingCtaSection({
             </h2>
             <p className="text-body-lg text-muted-foreground">{lead}</p>
             <div className="flex w-full flex-col justify-center gap-3 pt-2 sm:w-auto sm:flex-row">
-              <Button asChild size="lg" variant={forPartners ? "partner" : "primary"} pop>
-                <Link href={forPartners ? { pathname: "/kemitraan", hash: "daftar" } : "/cek-unit"}>
-                  {forPartners ? <ClipboardPenIcon aria-hidden /> : <MapPinIcon aria-hidden />}
+              <Button asChild size="lg" variant="primary" pop>
+                <Link href="/cek-unit">
+                  <MapPinIcon aria-hidden />
                   {primaryLabel}
                 </Link>
               </Button>

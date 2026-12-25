@@ -85,8 +85,6 @@ export const limits = {
     benefitsMax: 9,
     kitMin: 3,
     kitMax: 12,
-    flowMin: 3,
-    flowMax: 8,
     formatsMax: 6,
     stepsMin: 3,
     stepsMax: 8,

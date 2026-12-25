@@ -132,7 +132,7 @@ Rules:
   reusable section building blocks (`Section`, `SectionHeader`, `DecorBlob`, `Doodle`, `PageCanvas`) live in `components/site`.
   Wrap a page's sections in `PageCanvas` so backgrounds stay continuous (`DESIGN.md` § 1.1).
   Sections used by more than one page are shared and prop-driven: `FaqSection`, `ClosingCtaSection`, `Breadcrumbs`,
-  `SectionTabs`, `ScrollRail`, `UrlStateShell`, `CopyLinkButton`, `PageHero`, `PartnerBanner`, `FactRow` (`components/site`), `ActivitiesSection`, `TestimonialsSection` and `RegionFilter`
+  `SectionTabs`, `PartnerPanel`, `ScrollRail`, `UrlStateShell`, `CopyLinkButton`, `PageHero`, `PartnerBanner`, `FactRow` (`components/site`), `ActivitiesSection`, `TestimonialsSection` and `RegionFilter`
   (`features/<domain>/components`). Promote a section the moment a
   second page needs it; don't copy it.
 - Public `queries.ts` read Postgres and are cached with `"use cache"` + `cacheTag(cacheTags.x)` from
@@ -162,13 +162,13 @@ Rules:
   Public cards an admin edits are pure views (`LevelCard`, `ActivityCard`, `UnitCardView`) so forms can preview them.
   An activity card opens its detail popup (`ActivityExplorer`, URL `?kegiatan=<slug>`, back closes it; ADR-042).
   Program levels group classes (ADR-040): school-year labels come from `formatGradeSpan()` (`features/programs/grades.ts`,
-  templates from `gradeLabelsFor()` / `useGradeLabels()`), shown with `LearningPath` and `ClassPath`; a unit's classes
+  templates from `gradeLabelsFor()` / `useGradeLabels()`); a unit's classes
   are picked with `LevelOfferField` and stored through `resolveLevelOffers()`.
   The Kemitraan page content (benefits, starter kit + investment, training, procedure) is four settings edited in
   Halaman Kemitraan (ADR-041): lists use `ItemListField` (`components/admin`, both locales side by side), icons are
   picked with `IconPicker` (the fixed `partnershipIcons` grid, or a custom image) and shown with `ItemIcon`, and photos
-  and custom icons in settings count as media usage (`usage.ts`). Captioned photo galleries are edited with
-  `PhotoListField` (`components/admin`) and shown with `PhotoGallery` (`components/site`: collage, swipe row, viewer).
+  and custom icons in settings count as media usage (`usage.ts`). Captioned photo lists are edited with
+  `PhotoListField` (`components/admin`).
   Card lists whose length admins decide use `balancedGridClass` + `balancedItemClass()` (`lib/balanced-grid.ts`), so
   the last row is always full (`DESIGN.md` § 2.3 Balanced grids).
   Charts are hand-built SVG (`components/admin/charts`, geometry in `lib/chart.ts`, colours `chart-1`/`chart-2`): no chart
