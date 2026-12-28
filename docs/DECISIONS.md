@@ -787,3 +787,18 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
   `Course` structured data; class focus texts and FAQ entries with the topic "program" are no longer shown anywhere.
   The lesson flow was removed from the `partnershipTraining` setting (old stored values are ignored, no migration), and
   only the first training photo is shown.
+
+## ADR-050 — Nightly database backups to a private R2 bucket
+
+- **Status:** accepted (2026-12-29)
+- **Context:** Production holds real partner data and had no automatic backup.
+- **Decision:**
+  - a systemd timer on the server runs `deploy/backup.sh` every night at 02:00 WIB: `pg_dump` (custom format), a check of
+    the dump, then an upload to the separate private bucket `bec-backups`;
+  - daily backups are kept 14 days and one per month 180 days. The bucket's lifecycle rules delete them, not the script;
+  - the job has its own R2 token, limited to that bucket, in `/srv/bec/backup.env`; a person enters it;
+  - Healthchecks.io alerts when a run fails or is missed; `backup.sh restore-test` proves that a backup restores.
+- **Why:** The server and database can both be lost, so the copy lives with another provider. The monthly copy covers
+  mistakes noticed after two weeks. `pg_dump` and rclone run from pinned images, so nothing is installed on the server.
+- **Alternatives:** GitHub Actions on a schedule, set aside: the data would pass through CI of a public repository.
+- **Consequences:** Up to one day of data can be lost. Photos in `bec-production` are not backed up.

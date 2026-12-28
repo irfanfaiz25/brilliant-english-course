@@ -1,0 +1,10 @@
+[Unit]
+Description=Nightly database backup (BEC)
+
+[Timer]
+# Server time is Asia/Jakarta. A run missed while the server was off starts after boot.
+OnCalendar=*-*-* 02:00:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target
