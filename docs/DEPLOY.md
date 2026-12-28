@@ -247,3 +247,49 @@ Tracked in tasks APX-301 (noindex), APX-302 (redirects), APX-303 (launch checkli
 | 502 from Cloudflare              | `docker compose ps`, `curl 127.0.0.1:3000/api/health`, `docker compose logs caddy`                |
 | 521/522 from Cloudflare          | UFW rules (`sudo ufw status`), the Cloudflare timer (`systemctl status bec-cloudflare-ufw.timer`) |
 | Health says database unreachable | Sumopod status, `DATABASE_URL`, connection count                                                  |
+
+## 10. Backups
+
+Every night at 02:00 WIB `bec-backup.timer` runs `/srv/bec/backup.sh run` as `deploy` (ADR-050). It dumps the
+database, checks the dump, uploads it to the private R2 bucket `bec-backups` and reports to Healthchecks.io, which
+sends an alert when a run fails or does not happen.
+
+| Prefix     | Written                               | Deleted by the bucket's lifecycle rule |
+| ---------- | ------------------------------------- | -------------------------------------- |
+| `daily/`   | every run                             | after 14 days                          |
+| `monthly/` | the first successful run of the month | after 180 days                         |
+
+Photos (`bec-production`) are not part of the backup.
+
+### Install
+
+1. An admin copies `deploy/backup.sh` and `deploy/setup-backup.sh` to `/srv/bec` (owner `deploy`, mode 755) and
+   `deploy/systemd/*` to `/etc/systemd/system`.
+2. A person runs `sudo /srv/bec/setup-backup.sh` in their own terminal and enters the R2 token `bec-backups-server`
+   ("Object Read & Write", this bucket only) and the Healthchecks.io ping URL. No AI or CI sees these values.
+3. `sudo systemctl daemon-reload && sudo systemctl enable --now bec-backup.timer`.
+4. First run and proof: `sudo systemctl start bec-backup`, then the restore test below.
+
+Healthchecks.io check: cron `0 2 * * *`, timezone Asia/Jakarta, grace time 1 hour.
+
+### Check
+
+```bash
+sudo -u deploy /srv/bec/backup.sh list          # stored backups
+sudo -u deploy /srv/bec/backup.sh restore-test  # restore the newest one into a throwaway Postgres
+systemctl list-timers bec-backup.timer          # next run
+journalctl -u bec-backup -n 50                  # last runs
+```
+
+`restore-test` never writes to the live database. Run it after changing the job and every few months.
+
+### Restore
+
+Restoring replaces live data, so a person decides it. Restore into a **new** database first, check it, then switch:
+
+1. Download the dump from the bucket (Cloudflare dashboard, R2, `bec-backups`).
+2. As the Sumopod admin user: `create database bec_restore owner bec_app;`
+3. `pg_restore --no-owner --no-privileges --exit-on-error --dbname=<bec_app URL of bec_restore> <file>` with
+   PostgreSQL 17 tools.
+4. Grant `bec_build` its read access again (§ 4), point `DATABASE_URL` in `/srv/bec/.env` and the GitHub secret
+   `BUILD_DATABASE_URL` to `bec_restore`, then run the Deploy workflow.

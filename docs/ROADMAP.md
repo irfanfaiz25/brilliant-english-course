@@ -150,7 +150,7 @@ Sub-phases: 5a Beranda ✅ (5a-1 hero, stats, programs, activities · 5a-2 unit 
 ## Phase 8 — Deployment & operations
 
 Sub-phases: **8a** server setup ✅ (key-only SSH, fail2ban, UFW Cloudflare-only, Docker) · **8b** deploy
-pipeline 🟨 (ADR-043) · **8c** first deploy on `dash.beccourses.com` ⬜ · **8d** backups and monitoring ⬜ ·
+pipeline 🟨 (ADR-043) · **8c** first deploy on `dash.beccourses.com` ⬜ · **8d** backups and monitoring 🟨 (ADR-050) ·
 **8e** launch on `beccourses.com` ⬜. Runbook: `docs/DEPLOY.md`.
 
 - Multi-stage Dockerfile (standalone `runner` + `tools`), images built in GitHub Actions → GHCR.
