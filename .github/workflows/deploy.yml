@@ -1,25 +1,33 @@
 name: Deploy
 
-# Production release (ADR-043, ADR-044, ADR-045): every merge into `staging` releases it. CI already
-# passed on the pull request (branch protection), so it is not repeated here.
+# Releases (ADR-043, ADR-045, ADR-051). The branch decides the environment:
+#
+#   staging ──► environment "staging"     (dash.beccourses.com, the test site)
+#   main    ──► environment "production"  (the live site)
+#
+# CI already passed on the pull request (branch protection), so it is not repeated here.
 #
 #   tools ──► migrate ──► app ──► release
 #
 # Migrations run on the server before the app image is built, because the build prerenders public
-# pages from the production database and must see the new schema. They are additive, so the
+# pages from the environment's database and must see the new schema. They are additive, so the
 # running release keeps working until the new one replaces it. Runbook: docs/DEPLOY.md.
+#
+# An image belongs to one environment: the site URL, indexing and prerendered content are baked in.
+# Production tags are "<sha>", staging tags "staging-<sha>".
 
 on:
   push:
-    branches: [staging]
+    branches: [staging, main]
+  # Run it on `staging` or `main` ("Use workflow from"): that branch's environment is released.
   workflow_dispatch:
     inputs:
       ref:
-        description: "Commit SHA on staging to deploy (default: the latest commit)"
+        description: "Commit SHA on that branch to deploy (default: the latest commit)"
         required: false
 
 concurrency:
-  group: deploy-production
+  group: deploy-${{ github.ref_name }}
   cancel-in-progress: false
 
 permissions:
@@ -28,13 +36,15 @@ permissions:
 env:
   IMAGE: ghcr.io/irfanfaiz25/bec
   TOOLS_IMAGE: ghcr.io/irfanfaiz25/bec-tools
+  ENVIRONMENT: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
+  TAG_PREFIX: ${{ github.ref_name != 'main' && 'staging-' || '' }}
 
 jobs:
   tools:
     name: Tools image
     # Off until the server is configured. A repository variable: an environment's variables are
     # not visible to a job's `if` (docs/DEPLOY.md § 2).
-    if: vars.DEPLOY_HOST != ''
+    if: vars.DEPLOY_HOST != '' && (github.ref_name == 'staging' || github.ref_name == 'main')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -52,8 +62,8 @@ jobs:
         id: release
         run: |
           sha="$(git rev-parse HEAD)"
-          # Only commits on the release branch are deployed.
-          git merge-base --is-ancestor "$sha" origin/staging || { echo "$sha is not on staging"; exit 1; }
+          # Only commits on the branch being released are deployed.
+          git merge-base --is-ancestor "$sha" "origin/$GITHUB_REF_NAME" || { echo "$sha is not on $GITHUB_REF_NAME"; exit 1; }
           echo "ref=$sha" >> "$GITHUB_OUTPUT"
           echo "sha=${sha:0:12}" >> "$GITHUB_OUTPUT"
 
@@ -72,9 +82,7 @@ jobs:
           target: tools
           platforms: linux/amd64
           push: true
-          tags: |
-            ${{ env.TOOLS_IMAGE }}:${{ steps.release.outputs.sha }}
-            ${{ env.TOOLS_IMAGE }}:latest
+          tags: ${{ env.TOOLS_IMAGE }}:${{ env.TAG_PREFIX }}${{ steps.release.outputs.sha }}
           cache-from: type=gha,scope=tools
           cache-to: type=gha,scope=tools,mode=max
 
@@ -82,7 +90,7 @@ jobs:
     name: Migrate the database
     needs: tools
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     steps:
       - name: SSH key and known host
         run: |
@@ -101,7 +109,7 @@ jobs:
     name: App image
     needs: [tools, migrate]
     runs-on: ubuntu-latest
-    environment: production
+    environment: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
     permissions:
       contents: read
       packages: write
@@ -118,34 +126,33 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push (prerendered from the production database)
+      - name: Build and push (prerendered from the environment's database)
         uses: docker/build-push-action@v6
         with:
           context: .
           target: runner
           platforms: linux/amd64
           push: true
-          tags: |
-            ${{ env.IMAGE }}:${{ needs.tools.outputs.sha }}
-            ${{ env.IMAGE }}:latest
+          tags: ${{ env.IMAGE }}:${{ env.TAG_PREFIX }}${{ needs.tools.outputs.sha }}
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_MEDIA_URL=${{ vars.NEXT_PUBLIC_MEDIA_URL }}
             SITE_INDEXING=${{ vars.SITE_INDEXING || 'false' }}
+            APP_ENV=${{ env.ENVIRONMENT }}
             APP_VERSION=${{ needs.tools.outputs.sha }}
             BUILD_ID=${{ github.run_id }}-${{ github.run_attempt }}
           # Read-only database role: the build only reads published content.
           secrets: |
             database_url=${{ secrets.BUILD_DATABASE_URL }}
-          cache-from: type=gha,scope=app
-          cache-to: type=gha,scope=app,mode=max
+          cache-from: type=gha,scope=app-${{ env.ENVIRONMENT }}
+          cache-to: type=gha,scope=app-${{ env.ENVIRONMENT }},mode=max
 
   release:
     name: Release on the server
     needs: [tools, app]
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: ${{ github.ref_name == 'main' && 'production' || 'staging' }}
       url: ${{ vars.NEXT_PUBLIC_SITE_URL }}
     steps:
       - name: SSH key and known host

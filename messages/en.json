@@ -831,6 +831,7 @@
   "Admin": {
     "metaTitle": "Dashboard",
     "area": "BEC Admin",
+    "testEnvironment": "TEST site",
     "greeting": "Hi, {name}",
     "role": {
       "super_admin": "Super admin",

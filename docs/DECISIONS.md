@@ -802,3 +802,28 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
   mistakes noticed after two weeks. `pg_dump` and rclone run from pinned images, so nothing is installed on the server.
 - **Alternatives:** GitHub Actions on a schedule, set aside: the data would pass through CI of a public repository.
 - **Consequences:** Up to one day of data can be lost. Photos in `bec-production` are not backed up.
+
+## ADR-051 — Two environments: production from `main`, staging from `staging`
+
+- **Status:** accepted (2026-12-29); replaces "one environment" in ADR-043 and the release branch in ADR-044
+- **Context:** The site is about to launch while development goes on. With one environment every merge would reach
+  visitors and tests would touch real data.
+- **Decision:**
+  - production is released from `main`, on `live.beccourses.com` until launch and then on `beccourses.com`; staging is
+    released from `staging` on `dash.beccourses.com`, which stays the test site and is never indexed;
+  - both run on the same server and the same PostgreSQL server, with separate databases, roles, buckets, auth secrets,
+    GitHub environments and deploy keys. A deploy key fixes its environment on the server;
+  - images are built per environment (tags `<sha>` and `staging-<sha>`), because the site URL, indexing and prerendered
+    content are baked in;
+  - production is backed up before a new release migrates it; no backup, no release;
+  - staging data comes from production with `refresh-staging.sh`: one way, in one transaction, with applicants' personal
+    data replaced;
+  - `APP_ENV` marks the staging admin with a badge and forbids indexing there.
+- **Why:** On 2026-12-29 the server used about 0.9 of 1.9 GB memory and 2% CPU, and the database 33 MB of 2 GB, so a
+  second app fits. Separate databases cost nothing extra and keep tests away from real data.
+- **Alternatives:**
+  - one shared database, rejected: a test or a migration on staging would change real data;
+  - a second server or database server, set aside: more cost and upkeep than the traffic justifies;
+  - promoting one image from staging to production, rejected: its prerendered pages would hold staging content.
+- **Consequences:** A failure of the server or the database server stops both environments; staging has a lower memory
+  limit and is stopped first when memory runs out. A production release needs a second pull request and CI run.

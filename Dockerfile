@@ -6,7 +6,7 @@
 #            the region dataset and the first staff account (`docs/DEPLOY.md`)
 #
 # Public pages are prerendered from the database during `next build`, so the build reads the
-# production database through a BuildKit secret (`database_url`); it is never stored in a layer.
+# environment's database through a BuildKit secret (`database_url`); it is never stored in a layer.
 
 ARG NODE_IMAGE=node:24-bookworm-slim
 
@@ -45,6 +45,7 @@ COPY . .
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_MEDIA_URL
 ARG SITE_INDEXING=false
+ARG APP_ENV=production
 ARG APP_VERSION=dev
 # Changes on every CI run, so the build below never comes from the layer cache: it prerenders from
 # the database, whose content can change while the source does not (ADR-046).
@@ -54,6 +55,7 @@ ENV NODE_ENV=production \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     NEXT_PUBLIC_MEDIA_URL=${NEXT_PUBLIC_MEDIA_URL} \
     SITE_INDEXING=${SITE_INDEXING} \
+    APP_ENV=${APP_ENV} \
     APP_VERSION=${APP_VERSION}
 # The auth secret only has to pass validation here: nothing is signed during the build.
 RUN --mount=type=secret,id=database_url,required=true \
@@ -68,6 +70,7 @@ FROM ${NODE_IMAGE} AS runner
 ARG NEXT_PUBLIC_SITE_URL
 ARG NEXT_PUBLIC_MEDIA_URL
 ARG SITE_INDEXING=false
+ARG APP_ENV=production
 ARG APP_VERSION=dev
 ENV NODE_ENV=production \
     NEXT_TELEMETRY_DISABLED=1 \
@@ -76,6 +79,7 @@ ENV NODE_ENV=production \
     NEXT_PUBLIC_SITE_URL=${NEXT_PUBLIC_SITE_URL} \
     NEXT_PUBLIC_MEDIA_URL=${NEXT_PUBLIC_MEDIA_URL} \
     SITE_INDEXING=${SITE_INDEXING} \
+    APP_ENV=${APP_ENV} \
     APP_VERSION=${APP_VERSION}
 WORKDIR /app
 COPY --from=build --chown=node:node /app/public ./public

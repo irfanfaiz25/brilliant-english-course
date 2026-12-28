@@ -1,4 +1,4 @@
-# Reverse proxy in front of the app (ADR-043), installed at /srv/bec/Caddyfile.
+# Reverse proxy in front of both environments (ADR-043, ADR-051), installed at /srv/bec/Caddyfile.
 # TLS uses the Cloudflare Origin Certificate (SSL mode "Full (strict)"); Cloudflare is the only
 # client that can reach this server (UFW), so no public ACME certificates are requested.
 {
@@ -10,6 +10,7 @@
 	}
 }
 
+# import common <port of the environment on localhost>
 (common) {
 	tls /certs/origin.pem /certs/origin.key
 	header {
@@ -20,25 +21,31 @@
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
 		-Server
 	}
-	reverse_proxy 127.0.0.1:3000
+	reverse_proxy 127.0.0.1:{args[0]}
 	log
 }
 
-# Preview before launch: never indexed, whatever the app says.
-dash.beccourses.com {
-	import common
+# Production, on a temporary address until launch: not indexed yet.
+live.beccourses.com {
+	import common 3000
 	header X-Robots-Tag "noindex, nofollow"
 }
 
-# At launch (docs/DEPLOY.md § Launch), replace the block above with:
+# Staging: the test site, never indexed, whatever the app says.
+dash.beccourses.com {
+	import common 3001
+	header X-Robots-Tag "noindex, nofollow"
+}
+
+# At launch (docs/DEPLOY.md § 8), replace the `live.` block with:
 #
 # beccourses.com {
-# 	import common
+# 	import common 3000
 # }
 #
-# dash.beccourses.com {
+# live.beccourses.com {
 # 	tls /certs/origin.pem /certs/origin.key
 # 	redir https://beccourses.com{uri} permanent
 # }
 #
-# `www` is redirected by a Cloudflare Redirect Rule: the Origin Certificate does not cover it.
+# `www` is redirected by a Cloudflare Redirect Rule.

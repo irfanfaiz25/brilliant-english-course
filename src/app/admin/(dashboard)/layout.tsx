@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 
+import { EnvironmentBadge } from "@/components/admin/environment-badge";
 import { SkipLink } from "@/components/site/skip-link";
 import { DecorBlob } from "@/components/site/decor-blob";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -65,6 +66,7 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
             <Link href={adminRoutes.home} className="rounded-md lg:hidden">
               {logo}
             </Link>
+            <EnvironmentBadge />
             <div className="flex-1" />
             <Suspense fallback={<Skeleton className="h-11 w-11 rounded-full sm:w-40" />}>
               <UserMenu />
