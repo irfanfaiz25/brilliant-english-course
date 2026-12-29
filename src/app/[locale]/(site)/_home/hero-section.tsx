@@ -6,9 +6,9 @@ import { getTranslations } from "next-intl/server";
 import { DecorBlob } from "@/components/site/decor-blob";
 import { Doodle } from "@/components/site/doodle";
 import { Button } from "@/components/ui/button";
-import { placeholderImages } from "@/config/placeholder-images";
 import { levelTheme } from "@/features/programs/level-theme";
 import type { Level } from "@/features/programs/schema";
+import type { PagePhoto } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +27,7 @@ const enterDelay = (step: number): CSSProperties => ({
  * other hero elements rise in with CSS on load, and the photo only settles from a slight zoom.
  * Decorative layers drift with scroll (`parallax-*`, CSS scroll-driven, off for reduced motion).
  */
-export async function HeroSection({ levels }: { levels: Level[] }) {
+export async function HeroSection({ levels, photo }: { levels: Level[]; photo: PagePhoto }) {
   const t = await getTranslations("Home.hero");
 
   return (
@@ -167,8 +167,8 @@ export async function HeroSection({ levels }: { levels: Level[] }) {
           />
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-4 border-background shadow-glow-primary lg:aspect-[5/6]">
             <Image
-              src={placeholderImages.hero.src}
-              alt={t("imageAlt")}
+              src={photo.src}
+              alt={photo.alt ?? t("imageAlt")}
               fill
               priority
               sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, 90vw"

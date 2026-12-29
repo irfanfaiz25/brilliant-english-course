@@ -1141,7 +1141,9 @@
       "cancelPick": "Batal",
       "upload": "Unggah gambar baru",
       "backToLibrary": "Kembali ke pustaka",
-      "remove": "Hapus gambar"
+      "remove": "Hapus gambar",
+      "fallback": "Foto bawaan situs.",
+      "useFallback": "Pakai foto bawaan"
     },
     "preview": {
       "title": "Pratinjau di situs",
@@ -1202,7 +1204,7 @@
     }
   },
   "AdminSettings": {
-    "description": "Kontak kantor pusat dan paket kemitraan yang tampil di situs.",
+    "description": "Kontak kantor pusat dan foto utama yang tampil di situs.",
     "contact": {
       "title": "Kontak kantor pusat",
       "description": "Dipakai di header, footer, halaman Kontak, dan semua tombol WhatsApp umum.",
@@ -1223,6 +1225,18 @@
     "locales": {
       "id": "Bahasa Indonesia",
       "en": "English"
+    },
+    "photos": {
+      "title": "Foto halaman",
+      "description": "Foto di tempat tetap pada halaman Beranda dan Kemitraan. Selama belum dipilih, situs memakai foto bawaan.",
+      "homeHero": "Foto utama Beranda",
+      "homeHeroHint": "Bagian paling atas Beranda. Tampil tegak, jadi letakkan objek utama di tengah.",
+      "alt": "Deskripsi foto ({locale})",
+      "altHint": "Dibacakan untuk pengunjung tunanetra, misalnya \"Anak-anak belajar di kelas\".",
+      "partnershipHero": "Foto utama Kemitraan",
+      "partnershipHeroHint": "Bagian paling atas halaman Kemitraan, hanya di layar komputer. Tampil tegak.",
+      "partnerPanel": "Foto ajakan bermitra",
+      "partnerPanelHint": "Panel ajakan di Beranda dan Kemitraan. Tegak di HP, persegi di komputer."
     }
   },
   "AdminSeo": {

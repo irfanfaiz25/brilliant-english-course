@@ -827,3 +827,24 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
   - promoting one image from staging to production, rejected: its prerendered pages would hold staging content.
 - **Consequences:** A failure of the server or the database server stops both environments; staging has a lower memory
   limit and is stopped first when memory runs out. A production release needs a second pull request and CI run.
+
+## ADR-052 — Sitemap from data, old addresses redirected, page photos editable
+
+- **Status:** accepted (2026-12-29)
+- **Context:** The launch on `beccourses.com` replaces a WordPress site whose pages are known to search engines, and three
+  photos on the home and Kemitraan pages could only be changed in code.
+- **Decision:**
+  - `src/app/sitemap.ts` lists every public page in each language with its hreflang alternates, from the same cached queries
+    as the pages, so a change in admin refreshes it. Pages marked `noindex` and languages a post is not written in are left
+    out. Only posts have a `lastmod`. `robots.txt` names the sitemap only when `SITE_INDEXING` is on;
+  - the old site's sitemap had seven pages and no posts. The five whose address changed are permanent redirects in
+    `src/config/legacy-redirects.ts`, read by `next.config.ts`;
+  - the `pagePhotos` setting (Pengaturan › Foto halaman) holds the home hero, the Kemitraan hero and the partner panel
+    photo. An empty or deleted photo falls back to the bundled one. The home photo has a description per language, cleared
+    when the photo changes;
+  - Next.js is 16.5.3 or later. On 16.4.6, after any save in admin, the first in-site navigation to a post could cache that
+    post for everyone without title and canonical and with `noindex` (fixed upstream in vercel/next.js#101295).
+- **Why:** Redirects in the app are tested with the code and work on staging, before the domain moves. In Caddy they would be
+  a manual step on launch day.
+- **Consequences:** An old address with a trailing slash takes two hops, because Next.js removes the slash first. Search
+  engines follow that. A new static page appears in the sitemap once it is in `seoPages`.

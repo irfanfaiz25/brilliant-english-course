@@ -1,12 +1,7 @@
 import "server-only";
 
-import { inArray } from "drizzle-orm";
-import { cacheLife, cacheTag } from "next/cache";
-
-import { cacheTags } from "@/config/cache-tags";
-import { db } from "@/db/client";
-import { mediaAssets } from "@/db/schema";
-import { toImageRef, type MediaRow } from "@/features/media/service";
+import { getSettingMedia } from "@/features/media/queries";
+import { toImageRef } from "@/features/media/service";
 import { readSetting } from "@/features/settings/queries";
 import type { Locale } from "@/i18n/routing";
 import type { ImageRef } from "@/lib/schemas";
@@ -39,24 +34,6 @@ export async function getPartnershipPageContent(): Promise<PartnershipPageConten
   return { benefits, kit, training, steps };
 }
 
-/** Library rows of the given ids (photos picked for the page), cached with the settings. */
-async function getMediaRows(ids: readonly string[]): Promise<Record<string, MediaRow>> {
-  "use cache";
-  cacheTag(cacheTags.settings);
-  cacheLife("hours");
-  if (ids.length === 0) return {};
-  const rows = await db
-    .select({
-      id: mediaAssets.id,
-      key: mediaAssets.key,
-      width: mediaAssets.width,
-      height: mediaAssets.height,
-    })
-    .from(mediaAssets)
-    .where(inArray(mediaAssets.id, [...ids]));
-  return Object.fromEntries(rows.map(({ id, ...row }) => [id, row]));
-}
-
 type Copy = { title: string; text: string };
 
 /** An item's icon: the fixed one, and the uploaded image that replaces it when set. */
@@ -86,7 +63,7 @@ export async function getPartnershipPage(locale: Locale): Promise<PartnershipPag
   const iconImageIds = [...benefits.items, ...kit.items, ...training.formats, ...steps.items].map(
     (item) => item.iconImageId,
   );
-  const media = await getMediaRows(
+  const media = await getSettingMedia(
     [
       ...training.photos.map((photo) => photo.imageId),
       ...kit.items.map((item) => item.imageId),

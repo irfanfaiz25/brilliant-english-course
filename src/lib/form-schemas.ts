@@ -45,6 +45,9 @@ export function toRows(values: readonly string[]): { value: string }[] {
 /** A `media_assets` id picked in the media picker. */
 export const imageIdField = z.uuid("imageRequired");
 
+/** An optional media library id: "" when no image is picked. */
+export const optionalImageIdField = z.union([z.literal(""), z.uuid()]);
+
 /** "HH:MM", 24-hour. "HH:MM" strings compare correctly as text (`closes > opens`). */
 export const timeField = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "timeInvalid");
 

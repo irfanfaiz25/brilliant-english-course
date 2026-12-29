@@ -60,6 +60,42 @@ test.describe("admin settings", () => {
     }
   });
 
+  test("replaces the home photo and returns to the built-in one", async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== "desktop", "saves shared data: desktop only");
+    await signInTo(page, "/admin/pengaturan", e2eUsers(testInfo.project.name).admin.email);
+    await page.waitForLoadState("networkidle");
+
+    const panel = page.getByRole("region", { name: "Foto halaman" });
+    const home = panel.getByRole("group", { name: "Foto utama Beranda" });
+    await expect(home.getByText("Foto bawaan situs.")).toBeVisible();
+    await home.getByRole("button", { name: "Ganti gambar" }).click();
+    const dialog = page.getByRole("dialog", { name: "Pustaka media" });
+    await dialog.getByRole("radio", { name: /level-secondary/ }).click();
+    await dialog.getByRole("button", { name: "Pakai gambar ini" }).click();
+    const alt = `Foto uji ${Date.now() % 10000}`;
+    await home.getByLabel("Deskripsi foto (Bahasa Indonesia)").fill(alt);
+    await save(page, panel);
+
+    try {
+      await page.goto("/");
+      const photo = page.getByRole("img", { name: alt });
+      await expect(photo).toBeVisible();
+      await expect(photo).toHaveAttribute("src", /level-secondary/);
+      // The library knows the photo is in use now.
+      await page.goto("/admin/media?q=level-secondary");
+      await page.getByRole("link", { name: /level-secondary/ }).click();
+      await expect(page.getByRole("link", { name: /Foto halaman/ })).toBeVisible();
+    } finally {
+      await page.goto("/admin/pengaturan");
+      await page.waitForLoadState("networkidle");
+      await home.getByRole("button", { name: "Pakai foto bawaan" }).click();
+      await expect(home.getByLabel(/^Deskripsi foto/)).toHaveCount(0);
+      await save(page, panel);
+    }
+    await page.goto("/");
+    await expect(page.getByRole("img", { name: /Anak perempuan tersenyum/ })).toBeVisible();
+  });
+
   test("overrides a page title and falls back when cleared", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "saves shared data: desktop only");
     await signInTo(page, "/admin/seo", e2eUsers(testInfo.project.name).admin.email);

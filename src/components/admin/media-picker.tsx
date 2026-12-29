@@ -24,6 +24,8 @@ type MediaPickerProps = {
   canUpload?: boolean;
   /** The image is optional: offers removing it (the field then holds ""). */
   optional?: boolean;
+  /** What the site shows while nothing is picked (a bundled photo); implies `optional`. */
+  fallbackSrc?: string;
   /** `icon`: a small square preview showing the whole image (custom icons), not a photo crop. */
   preview?: "photo" | "icon";
 };
@@ -37,7 +39,8 @@ export function MediaPicker({
   error,
   disabled,
   canUpload = false,
-  optional = false,
+  fallbackSrc,
+  optional = fallbackSrc !== undefined,
   preview = "photo",
 }: MediaPickerProps) {
   const t = useTranslations("AdminForms.media");
@@ -46,6 +49,7 @@ export function MediaPicker({
   const [picked, setPicked] = useState<MediaOption | null>(null);
   const selected =
     options.find((option) => option.id === value) ?? (picked?.id === value ? picked : undefined);
+  const src = selected?.src ?? (value ? undefined : fallbackSrc);
 
   return (
     // A container, not the viewport, decides the layout: the picker also sits in narrow side columns.
@@ -63,9 +67,9 @@ export function MediaPicker({
             preview === "icon" ? "size-20 bg-dots p-3" : "aspect-[3/2] w-full @sm:w-48",
           )}
         >
-          {selected ? (
+          {src ? (
             <Image
-              src={selected.src}
+              src={src}
               alt=""
               fill
               sizes={preview === "icon" ? "5rem" : "(min-width: 640px) 352px, 100vw"}
@@ -82,7 +86,7 @@ export function MediaPicker({
             className="w-full max-w-full truncate text-body-sm text-muted-foreground"
             aria-live="polite"
           >
-            {selected ? selected.name : t("none")}
+            {selected ? selected.name : src ? t("fallback") : t("none")}
           </p>
           <Button
             type="button"
@@ -91,7 +95,7 @@ export function MediaPicker({
             disabled={disabled}
             onClick={() => setOpen(true)}
           >
-            {selected ? t("change") : t("pick")}
+            {src ? t("change") : t("pick")}
           </Button>
           {optional && value && (
             <Button
@@ -101,7 +105,7 @@ export function MediaPicker({
               disabled={disabled}
               onClick={() => onChange("")}
             >
-              {t("remove")}
+              {fallbackSrc ? t("useFallback") : t("remove")}
             </Button>
           )}
           <MediaLibraryDialog

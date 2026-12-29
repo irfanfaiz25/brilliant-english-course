@@ -268,21 +268,22 @@ data. The first super admin creates everyone else in Pengguna.
 Tracked in tasks APX-301 (noindex), APX-302 (redirects), APX-303 (launch checklist).
 
 1. Real content complete. Test data deleted: test leads, units and photos.
-2. Full backup of the old WordPress site.
+2. The old WordPress site was not backed up (no access). Keep its hosting active and do not change it.
 3. GitHub variables: `NEXT_PUBLIC_SITE_URL=https://beccourses.com`, `SITE_INDEXING=true`. Same in
    `/srv/bec/.env`.
-4. Caddyfile: replace the `live.` block with the launch blocks at the end of `deploy/Caddyfile`, plus the 301 redirects
-   from the old WordPress URLs.
+4. Caddyfile: replace the `live.` block with the launch blocks at the end of `deploy/Caddyfile`. The old
+   WordPress addresses are redirected by the app (`src/config/legacy-redirects.ts`, ADR-052).
 5. R2 CORS: add `https://beccourses.com`.
 6. DNS: `beccourses.com` → server IP (proxied). Cloudflare: extend the Full (strict) Configuration Rule
    to `beccourses.com`, and add a Redirect Rule `www.beccourses.com/*` → `https://beccourses.com/$1` (301).
 7. Run the Deploy workflow on `main` (new build with the new URL), then reload Caddy:
    `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
 8. Check:
-   - canonical URLs, `robots.txt` and the absence of `X-Robots-Tag` on `beccourses.com`;
+   - canonical URLs, `robots.txt` (names the sitemap) and the absence of `X-Robots-Tag` on `beccourses.com`;
+   - `/sitemap.xml` lists `https://beccourses.com` addresses, and `/kemitraan-bec/` leads to `/kemitraan`;
    - `live.` and `www.` redirect to the main domain; `dash.` stays the test site, still noindex;
    - sign in works.
-9. Search Console: verify the domain. Watch 404s in the Caddy logs for two weeks.
+9. Search Console: verify the domain and submit `https://beccourses.com/sitemap.xml`. Watch 404s in the Caddy logs for two weeks.
 
 ## 9. Troubleshooting
 

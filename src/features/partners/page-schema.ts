@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { partnerStepActions, partnershipIcons, starterKitGroups } from "@/config/enums";
 import { limits } from "@/config/limits";
-import { textField } from "@/lib/form-schemas";
+import { optionalImageIdField, textField } from "@/lib/form-schemas";
 
 /*
  * Content of the Kemitraan page that admins edit (ADR-041): one setting per section, each a list
@@ -29,16 +29,13 @@ const itemTextsSchema = z.object({ id: itemTextSchema, en: itemTextSchema });
 export type ItemText = z.output<typeof itemTextSchema>;
 export type ItemTexts = z.output<typeof itemTextsSchema>;
 
-/** A media library id, or "" for none (the card then shows its icon). */
-const optionalImageField = z.union([z.literal(""), z.uuid()]);
-
 /**
  * An item's icon: one of the fixed set, optionally replaced by an uploaded image from the media
  * library (`iconImageId`). Documents saved before custom icons existed read as "" (none).
  */
 const iconFields = {
   icon: z.enum(partnershipIcons),
-  iconImageId: optionalImageField.default(""),
+  iconImageId: optionalImageIdField.default(""),
 };
 
 const list = <T extends z.ZodType>(item: T, min: number, max: number) =>
@@ -69,7 +66,7 @@ export const partnershipKitSchema = z.object({
     z.object({
       group: z.enum(starterKitGroups),
       ...iconFields,
-      imageId: optionalImageField,
+      imageId: optionalImageIdField,
       texts: itemTextsSchema,
     }),
     P.kitMin,

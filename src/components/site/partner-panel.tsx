@@ -8,11 +8,12 @@ import { DecorBlob } from "@/components/site/decor-blob";
 import { Doodle } from "@/components/site/doodle";
 import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
-import { placeholderImages } from "@/config/placeholder-images";
+import type { PagePhoto } from "@/features/settings/queries";
 import { cn } from "@/lib/utils";
 
 type PartnerPanelProps = {
   titleId: string;
+  photo: PagePhoto;
   /** Short fact pill under the benefits. */
   note: ReactNode;
   /** The calls to action (buttons). */
@@ -28,6 +29,7 @@ type PartnerPanelProps = {
  */
 export async function PartnerPanel({
   titleId,
+  photo,
   note,
   actions,
   badge,
@@ -87,7 +89,7 @@ export async function PartnerPanel({
               />
               <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border-4 border-white/20 shadow-lg lg:aspect-square">
                 <Image
-                  src={placeholderImages.activityBook.src}
+                  src={photo.src}
                   alt=""
                   fill
                   sizes="(min-width: 1024px) 32vw, 90vw"

@@ -80,6 +80,19 @@ test.describe("admin media", () => {
     await expect(page.getByRole("button", { name: "Hapus gambar" })).toHaveCount(0);
   });
 
+  test("counts a photo that is only in an activity's gallery", async ({ page }, testInfo) => {
+    // The seed uses this photo as a post cover and in one activity's gallery.
+    const path = "/admin/media?q=hero-girl-writing";
+    await signInTo(page, path, e2eUsers(testInfo.project.name).admin.email);
+    await page.getByRole("link", { name: /hero-girl-writing/ }).click();
+    const usages = page.getByRole("region", { name: "Dipakai di" });
+    await expect(usages.getByText("Kegiatan", { exact: true })).toBeVisible();
+    // The count the delete guard relies on agrees with the list of places.
+    const places = await usages.getByRole("listitem").count();
+    const badge = page.getByText(`Dipakai ${places}×`);
+    await expect(badge.filter({ visible: true })).toBeVisible();
+  });
+
   test("offers uploading from the image picker of a form", async ({ page }, testInfo) => {
     await signInTo(page, "/admin/kegiatan/baru", e2eUsers(testInfo.project.name).admin.email);
     await page.getByRole("button", { name: "Pilih gambar" }).click();

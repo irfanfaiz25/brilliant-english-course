@@ -132,6 +132,18 @@ test.describe("admin blog", () => {
     await expect(page).toHaveURL(/\/admin\/blog\/[0-9a-f-]{36}$/);
 
     try {
+      // The sitemap follows publishing without a new build (ADR-052).
+      await expect
+        .poll(async () => (await page.request.get("/sitemap.xml")).text())
+        .toContain(`/blog/${slug}<`);
+      // Saving expired the cached articles. The first visitor arriving by a link in the site (an
+      // RSC request) must not leave a copy without metadata, marked noindex, for everyone else.
+      const existing = "/blog/anak-malu-bicara-bahasa-inggris";
+      const navigation = await page.request.get(existing, { headers: { rsc: "1" } });
+      expect(navigation.status()).toBe(200);
+      const html = await (await page.request.get(existing)).text();
+      expect(html).toContain('<link rel="canonical"');
+      expect(html).not.toContain('content="noindex"');
       await page.goto(`/blog/${slug}`);
       await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
       const article = page.getByRole("main");
