@@ -1,6 +1,8 @@
 # Production stack on the VPS (ADR-043), installed at /srv/bec/compose.yml by an admin
 # (docs/DEPLOY.md). Releases are started by deploy.sh with BEC_TAG set to the image's git SHA.
 #
+# The staging stack is compose.staging.yml. Caddy runs here only and serves both environments.
+#
 # Docker-published ports bypass UFW, so only Caddy faces the internet and it runs in the host
 # network, where UFW lets 80/443 in from Cloudflare only. The app listens on localhost.
 

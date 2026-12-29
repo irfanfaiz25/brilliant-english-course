@@ -150,16 +150,17 @@ Sub-phases: 5a Beranda ✅ (5a-1 hero, stats, programs, activities · 5a-2 unit 
 ## Phase 8 — Deployment & operations
 
 Sub-phases: **8a** server setup ✅ (key-only SSH, fail2ban, UFW Cloudflare-only, Docker) · **8b** deploy
-pipeline 🟨 (ADR-043) · **8c** first deploy on `dash.beccourses.com` ⬜ · **8d** backups and monitoring 🟨 (ADR-050) ·
-**8e** launch on `beccourses.com` ⬜. Runbook: `docs/DEPLOY.md`.
+pipeline 🟨 (ADR-043) · **8c** first deploy on `dash.beccourses.com` ✅ · **8d** backups and monitoring 🟨 (ADR-050) ·
+**8e** separate production and staging 🟨 (ADR-051) ·
+**8f** launch on `beccourses.com` ⬜. Runbook: `docs/DEPLOY.md`.
 
 - Multi-stage Dockerfile (standalone `runner` + `tools`), images built in GitHub Actions → GHCR.
 - VPS (2 vCPU / 2 GB, swap 2 GB): app (+ worker in Phase 6) behind Caddy; Cloudflare DNS/CDN/SSL.
 - Managed PostgreSQL 17 (Sumopod, same region); migrations applied by the deploy script before the
   new release starts.
 - Backups (provider + daily logical dump to R2), uptime monitoring, error tracking.
-- One `production` environment; a preview on `dash.beccourses.com` (noindex) until launch.
-- **Done when:** a merge into `staging` releases automatically (ADR-044) with a health-gated restart, rollback is
+- Two environments: production from `main`, the test site `dash.beccourses.com` (always noindex) from `staging`.
+- **Done when:** a merge into `staging` or `main` releases its environment automatically (ADR-051) with a health-gated restart, rollback is
   one command, backups restore, and the site runs on `beccourses.com` with the old URLs redirected.
 
 ## Phase 9 — Partner (Mitra) portal _(later)_

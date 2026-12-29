@@ -24,11 +24,16 @@ export const serverEnvSchema = z
     /** Serves the internal `/design-system` preview. Defaults to on outside production. */
     ENABLE_DESIGN_PREVIEW: z.stringbool().optional(),
     /**
-     * Lets search engines index the public site (ADR-043). Off by default, so a preview such as
+     * Lets search engines index the public site (ADR-043). Off by default, so the test site
      * `dash.beccourses.com` sends `noindex` and a `Disallow: /` robots.txt; set `true` only on the
      * launch domain. Read at build time by `robots.ts` and at request time by `proxy.ts`.
      */
     SITE_INDEXING: z.stringbool().default(false),
+    /**
+     * Which deployment this is (ADR-051). `staging` is the test site: admin shows a badge and
+     * indexing cannot be turned on. Read at build time too, so it is baked into the image.
+     */
+    APP_ENV: z.enum(["production", "staging"]).default("production"),
     /** Release identifier (the image's git SHA), reported by `/api/health`. Set by the deploy. */
     APP_VERSION: optional(z.string()),
     /**
@@ -43,6 +48,13 @@ export const serverEnvSchema = z
     NEXT_PUBLIC_MEDIA_URL: optional(z.url({ protocol: /^https?$/ })),
   })
   .superRefine((value, ctx) => {
+    if (value.APP_ENV === "staging" && value.SITE_INDEXING) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["SITE_INDEXING"],
+        message: "The staging site must never be indexed.",
+      });
+    }
     const set = r2Keys.filter((key) => value[key] !== undefined);
     if (set.length > 0 && set.length < r2Keys.length) {
       for (const key of r2Keys.filter((key) => value[key] === undefined)) {

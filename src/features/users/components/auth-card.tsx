@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { EnvironmentBadge } from "@/components/admin/environment-badge";
 import { Card } from "@/components/ui/card";
 import { siteConfig } from "@/config/site";
 
@@ -29,6 +30,7 @@ export function AuthCard({ area, title, description, backLabel, children }: Auth
           sizes="72px"
           className="h-16 w-auto"
         />
+        <EnvironmentBadge />
         <Card padding="lg" className="w-full gap-6">
           <header className="flex flex-col gap-2">
             <p className="text-overline text-primary uppercase">{area}</p>

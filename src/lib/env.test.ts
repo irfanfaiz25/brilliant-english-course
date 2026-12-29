@@ -35,6 +35,15 @@ describe("parseServerEnv", () => {
     expect(() => parseServerEnv({ ...valid, SITE_INDEXING: "maybe" })).toThrow(/SITE_INDEXING/);
   });
 
+  it("is production by default and never lets staging be indexed", () => {
+    expect(parseServerEnv(valid).APP_ENV).toBe("production");
+    expect(parseServerEnv({ ...valid, APP_ENV: "staging" }).APP_ENV).toBe("staging");
+    expect(() => parseServerEnv({ ...valid, APP_ENV: "staging", SITE_INDEXING: "true" })).toThrow(
+      /SITE_INDEXING/,
+    );
+    expect(() => parseServerEnv({ ...valid, APP_ENV: "test" })).toThrow(/APP_ENV/);
+  });
+
   it("rejects a missing or non-postgres DATABASE_URL", () => {
     expect(() => parseServerEnv({})).toThrow(/DATABASE_URL/);
     expect(() => parseServerEnv({ ...valid, DATABASE_URL: "mysql://localhost/db" })).toThrow(

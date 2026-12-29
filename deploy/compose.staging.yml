@@ -1,0 +1,32 @@
+# Staging stack on the VPS (ADR-051), installed at /srv/bec-staging/compose.yml by an admin
+# (docs/DEPLOY.md). Releases are started by deploy.sh with BEC_TAG set to the image's git SHA.
+#
+# It shares the server with production (compose.yml), so it gets less memory and gives way first
+# when memory runs out. Caddy belongs to the production stack and forwards to port 3001.
+
+name: bec-staging
+
+x-logging: &logging
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+
+services:
+  app:
+    image: ghcr.io/irfanfaiz25/bec:staging-${BEC_TAG:?BEC_TAG is set by deploy.sh}
+    env_file: .env
+    ports:
+      - "127.0.0.1:3001:3000"
+    restart: unless-stopped
+    mem_limit: 500m
+    oom_score_adj: 500
+    init: true
+    logging: *logging
+
+  # One-off jobs from the tools image, as in the production stack.
+  tools:
+    image: ghcr.io/irfanfaiz25/bec-tools:staging-${BEC_TAG:?BEC_TAG is set by deploy.sh}
+    profiles: [tools]
+    env_file: .env
+    mem_limit: 768m
+    oom_score_adj: 500
+    logging: *logging

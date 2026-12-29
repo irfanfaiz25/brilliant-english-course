@@ -299,12 +299,14 @@ Create a local super admin with `pnpm auth:create-user --email you@example.com -
 Git hooks (Husky): pre-commit runs lint-staged and checks `AGENTS.md` == `CLAUDE.md`;
 commit-msg runs commitlint (Conventional Commits, rejects AI co-author trailers).
 
-Deploy (`.github/workflows/deploy.yml`, ADR-043/044): every merge into `staging` builds the images, pushes them to GHCR
-and `deploy/deploy.sh` releases them on the server (migrate before the app build → start → health check → restart the
-previous release on failure, ADR-045). Server files live in `deploy/`, the runbook in `docs/DEPLOY.md`. There is one production environment; it is
-`noindex` (`SITE_INDEXING=false`) until launch.
+Deploy (`.github/workflows/deploy.yml`, ADR-043/045/051): a merge into `staging` releases the test site
+(`dash.beccourses.com`), a merge into `main` releases production. Each builds its own images, pushes them to GHCR and
+`deploy/deploy.sh <env>` releases them on the server (production backup → migrate before the app build → start → health check → restart the
+previous release on failure). The environments have separate databases, buckets and secrets; `APP_ENV` tells the app which one it is
+(admin shows a badge on staging). Server files live in `deploy/`, the runbook in `docs/DEPLOY.md`. Production is
+`noindex` (`SITE_INDEXING=false`) until launch, staging always.
 
-CI (`.github/workflows/ci.yml`) on pull requests (branch protection requires it before a merge into `staging`): quality checks, migrations
+CI (`.github/workflows/ci.yml`) on pull requests (branch protection requires it before a merge into `staging` or `main`): quality checks, migrations
 applied to a throwaway Postgres 17, production build and E2E (on a throwaway database with regions and the dev seed:
 public pages are prerendered from it; the E2E global setup creates the staff accounts, so `pnpm test:e2e` locally needs
 the migrated, seeded Docker database).
@@ -312,9 +314,10 @@ the migrated, seeded Docker database).
 ## 6. Workflow
 
 - Work is delivered **phase by phase** (`docs/ROADMAP.md`). One phase (or sub-phase) = one branch = one PR.
-- Branches: `main` (production), `staging` (pre-production). Always pull the latest `staging`,
+- Branches: `main` (production), `staging` (test site). Always pull the latest `staging`,
   then branch from it: `feat/<scope>`, `fix/<scope>`, `chore/<scope>`, `docs/<scope>`.
-- PRs target `staging`; merging one releases it to production (ADR-044). `main` is not used for releases yet.
+- PRs target `staging`; merging one releases it to the test site. Production is released with a PR `staging` → `main`,
+  merged with a merge commit (ADR-051). Urgent fixes branch from `main` and are merged back into `staging`.
 - Commits and PRs: **Conventional Commits, in English** (`feat(units): add quota check`).
   Do **not** add AI agents/models as co-authors or contributors, and no `Co-Authored-By` trailers.
 - Record any decision that later work must follow in `docs/DECISIONS.md` (next ADR number).
