@@ -58,7 +58,8 @@ export default async function PartnershipPage(props: PageProps<"/[locale]/kemitr
     { slug: "cocok", label: t("tabs.fit") },
     { slug: "alur", label: t("tabs.steps") },
     { slug: "kuota", label: t("tabs.apply") },
-    { slug: "cerita", label: t("tabs.stories") },
+    // The section is hidden while no partner story is published.
+    ...(stories.length > 0 ? [{ slug: "cerita", label: t("tabs.stories") }] : []),
     { slug: "faq", label: t("tabs.faq") },
   ];
 

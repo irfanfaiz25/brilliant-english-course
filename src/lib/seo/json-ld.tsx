@@ -183,7 +183,7 @@ export function organizationJsonLd(org: OrganizationInput): JsonLdThing {
     email: org.email,
     telephone: org.telephone,
     address: { "@type": "PostalAddress", streetAddress: org.address, addressCountry: "ID" },
-    sameAs: org.sameAs,
+    ...(org.sameAs.length > 0 && { sameAs: org.sameAs }),
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "customer service",

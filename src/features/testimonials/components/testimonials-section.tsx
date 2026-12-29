@@ -20,7 +20,7 @@ type TestimonialsSectionProps = {
 
 /**
  * Testimonials (parents on Beranda, partners on Kemitraan): CSS scroll-snap row on phones,
- * three-column grid from `lg`. No carousel JS.
+ * three-column grid from `lg`. No carousel JS. Renders nothing while none are published.
  */
 export async function TestimonialsSection({
   testimonials,
@@ -29,6 +29,7 @@ export async function TestimonialsSection({
   title,
   lead,
 }: TestimonialsSectionProps) {
+  if (testimonials.length === 0) return null;
   const t = await getTranslations("Testimonials");
   const headingId = `${id}-title`;
 

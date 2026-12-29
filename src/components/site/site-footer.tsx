@@ -5,9 +5,9 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { BrandIcon } from "@/components/icons/brand-icon";
 import { Button } from "@/components/ui/button";
 import { mainNav } from "@/config/navigation";
-import { socialNetworkNames, type SocialNetwork } from "@/config/site";
 import { getLevels } from "@/features/programs/queries";
 import { getContactSettings } from "@/features/settings/queries";
+import { socialLinks } from "@/features/settings/social-links";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -15,6 +15,7 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { DecorBlob } from "./decor-blob";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
+import { SocialLinks } from "./social-links";
 
 /** Current year for the copyright line, cached so pages stay static (Cache Components). */
 async function getCopyrightYear() {
@@ -46,21 +47,10 @@ export async function SiteFooter() {
             <Logo label={tNav("homeLabel")} className="h-14" />
           </span>
           <p className="max-w-sm text-body-sm text-inverse-muted">{t("tagline")}</p>
-          <ul className="flex gap-2">
-            {(Object.keys(contact.social) as SocialNetwork[]).map((network) => (
-              <li key={network}>
-                <a
-                  href={contact.social[network]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={t("followUs", { network: socialNetworkNames[network] })}
-                  className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 text-inverse-foreground transition-[background-color,transform] duration-(--duration-fast) hover:-translate-y-0.5 hover:bg-white/20"
-                >
-                  <BrandIcon name={network} className="size-5" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <SocialLinks
+            links={socialLinks(contact.social)}
+            label={(network) => t("followUs", { network })}
+          />
         </div>
 
         <nav aria-labelledby="footer-programs" className="flex flex-col gap-4">

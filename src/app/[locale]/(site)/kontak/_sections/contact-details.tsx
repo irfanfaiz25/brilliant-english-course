@@ -4,8 +4,9 @@ import { getTranslations } from "next-intl/server";
 import { BrandIcon } from "@/components/icons/brand-icon";
 import { DecorBlob } from "@/components/site/decor-blob";
 import { FactRow } from "@/components/site/fact-row";
-import { socialNetworkNames, type SocialNetwork } from "@/config/site";
+import { SocialLinks } from "@/components/site/social-links";
 import type { ContactSettings } from "@/features/settings/schema";
+import { socialLinks } from "@/features/settings/social-links";
 import { buildDirectionsUrl } from "@/features/units/service";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -29,6 +30,7 @@ export async function ContactDetails({
 }) {
   const t = await getTranslations("Contact.details");
   const tWhatsApp = await getTranslations("WhatsApp");
+  const social = socialLinks(contact.social);
 
   return (
     <aside
@@ -79,24 +81,12 @@ export async function ContactDetails({
         </FactRow>
       </dl>
 
-      <div className="flex flex-col gap-3 border-t border-white/10 pt-6">
-        <p className="text-caption text-inverse-muted uppercase">{t("social")}</p>
-        <ul className="flex gap-2">
-          {(Object.keys(contact.social) as SocialNetwork[]).map((network) => (
-            <li key={network}>
-              <a
-                href={contact.social[network]}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("followUs", { network: socialNetworkNames[network] })}
-                className="inline-flex size-11 items-center justify-center rounded-full bg-white/10 transition-[background-color,transform] duration-(--duration-fast) hover:-translate-y-0.5 hover:bg-white/20"
-              >
-                <BrandIcon name={network} className="size-5" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {social.length > 0 && (
+        <div className="flex flex-col gap-3 border-t border-white/10 pt-6">
+          <p className="text-caption text-inverse-muted uppercase">{t("social")}</p>
+          <SocialLinks links={social} label={(network) => t("followUs", { network })} />
+        </div>
+      )}
     </aside>
   );
 }

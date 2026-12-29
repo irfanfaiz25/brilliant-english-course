@@ -173,7 +173,6 @@ export function ContactSettingsForm({ defaultValues, canEdit }: ContactSettingsF
                   key={network}
                   label={socialNetworkNames[network]}
                   error={errorText(errors.social?.[network]?.message)}
-                  required
                 >
                   {(control) => (
                     <Input
