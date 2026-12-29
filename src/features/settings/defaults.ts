@@ -15,10 +15,10 @@ export const contactSettingsDefaults: ContactSettings = {
     { days: [6], opens: "08:00", closes: "12:00" },
   ],
   social: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
-    tiktok: "https://www.tiktok.com/",
+    instagram: "",
+    facebook: "",
+    youtube: "",
+    tiktok: "",
   },
 };
 

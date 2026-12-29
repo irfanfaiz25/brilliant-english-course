@@ -1220,7 +1220,7 @@
       "addHours": "Tambah baris jam",
       "removeHours": "Hapus baris jam {index}",
       "socialTitle": "Media sosial",
-      "socialDescription": "Tautan profil di footer dan halaman Kontak."
+      "socialDescription": "Tautan profil di footer dan halaman Kontak. Kosongkan yang belum ada, nanti ikonnya tidak tampil."
     },
     "locales": {
       "id": "Bahasa Indonesia",

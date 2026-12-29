@@ -26,7 +26,11 @@ export const officeHoursSchema = z
     path: ["closes"],
   });
 
-const socialUrlSchema = z.url({ protocol: /^https$/, message: "urlInvalid" });
+/** A profile URL, or "" while BEC has no account there (the link is then hidden). */
+const socialUrlSchema = z.union([
+  z.literal(""),
+  z.url({ protocol: /^https$/, message: "urlInvalid" }),
+]);
 
 /** Head-office contact details, edited in admin settings (ADR-008). */
 export const contactSettingsSchema = z.object({
