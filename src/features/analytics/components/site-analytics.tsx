@@ -4,50 +4,22 @@ import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { Suspense, useEffect } from "react";
 
-import {
-  analyticsId,
-  gtag,
-  isWhatsAppChat,
-  measuredLocation,
-  trackEvent,
-  trackPageView,
-} from "../track";
+import { analyticsId, isWhatsAppChat, startAnalytics, trackEvent, trackPageView } from "../track";
 
 /** How long a page view waits for the page's title: checked every 100 ms, for 2 s at most. */
 const TITLE_CHECK_MS = 100;
 const TITLE_CHECKS = 20;
 
-let configured = false;
-
-/** Configures the tag once: measurement only, no advertising features (ADR-054). */
-function configure(id: string) {
-  if (configured) return;
-  configured = true;
-  gtag("consent", "default", {
-    analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
-    ad_personalization: "denied",
-  });
-  gtag("js", new Date());
-  gtag("set", { page_location: measuredLocation(window.location.href) });
-  gtag("config", id, {
-    send_page_view: false,
-    allow_google_signals: false,
-    allow_ad_personalization_signals: false,
-  });
-}
-
 /**
- * One page view per page. The raw pathname is needed: the locale-aware `usePathname` returns the
+ * One page view per page; the first one is counted by `startAnalytics`. The raw pathname is needed: the locale-aware `usePathname` returns the
  * same route pattern for every unit. The effect can run twice for one navigation (the default locale
  * is a rewrite), so `trackPageView` ignores a repeated path. Filters live in the query string and are not new pages.
  */
-function PageViews({ id }: { id: string }) {
+function PageViews() {
   const pathname = usePathname();
 
   useEffect(() => {
-    configure(id);
+    startAnalytics();
     // After a client navigation the new `<title>` streams in slightly later than the page.
     let checks = 0;
     const timer = setInterval(() => {
@@ -57,7 +29,7 @@ function PageViews({ id }: { id: string }) {
       trackPageView();
     }, TITLE_CHECK_MS);
     return () => clearInterval(timer);
-  }, [id, pathname]);
+  }, [pathname]);
 
   return null;
 }
@@ -84,7 +56,7 @@ export function SiteAnalytics() {
   return (
     <>
       <Suspense fallback={null}>
-        <PageViews id={analyticsId} />
+        <PageViews />
       </Suspense>
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${analyticsId}`}

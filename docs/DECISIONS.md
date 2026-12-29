@@ -875,6 +875,9 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
     measured;
   - `features/analytics` sends every event: `page_view` per pathname, `whatsapp_click` (part of the page only) and
     `generate_lead` (a stored application). Addresses are sent without query string, except campaign parameters;
+  - gtag's `js` command counts the first page of a visit itself, even with `send_page_view: false` (measured on
+    2026-12-30); our `page_view` counts the later ones. `page_location` is set before `js`, or the first address is sent
+    with its query string;
   - advertising storage, Google signals and ad personalization are off;
   - in the GA4 stream, "Outbound clicks", "Form interactions" and "Page changes based on browser history events" stay
     **off**: the first would send full WhatsApp links, the last would count every filter change as a page;
