@@ -309,7 +309,7 @@ Deploy (`.github/workflows/deploy.yml`, ADR-043/045/051): a merge into `staging`
 `deploy/deploy.sh <env>` releases them on the server (production backup → migrate before the app build → start → health check → restart the
 previous release on failure). The environments have separate databases, buckets and secrets; `APP_ENV` tells the app which one it is
 (admin shows a badge on staging). Server files live in `deploy/`, the runbook in `docs/DEPLOY.md`. Production is
-`noindex` (`SITE_INDEXING=false`) until launch, staging always.
+indexed (`SITE_INDEXING=true`) since the launch on 2026-12-29; staging is always `noindex`.
 
 CI (`.github/workflows/ci.yml`) on pull requests (branch protection requires it before a merge into `staging` or `main`): quality checks, migrations
 applied to a throwaway Postgres 17, production build and E2E (on a throwaway database with regions and the dev seed:
