@@ -5,12 +5,12 @@ import { getTranslations } from "next-intl/server";
 
 import { siteConfig } from "@/config/site";
 import { getQuotaRules } from "@/features/quota/queries";
-import type { Locale, StaticPathname } from "@/i18n/routing";
+import { routing, type Locale, type StaticPathname } from "@/i18n/routing";
 import { localizedAlternates } from "@/lib/seo/alternates";
 
 import { applySeoOverride } from "./format";
 import { getSeoOverride } from "./queries";
-import type { DerivedSeo, SeoPageKey } from "./schema";
+import { seoPageKeys, type DerivedSeo, type SeoPageKey } from "./schema";
 
 type SeoPage = {
   href: StaticPathname;
@@ -96,4 +96,19 @@ export async function pageMetadata(page: SeoPageKey, locale: Locale): Promise<Me
     getSeoOverride("page", page, locale),
   ]);
   return { ...applySeoOverride(derived, override), alternates: localizedAlternates(href, locale) };
+}
+
+/** Static pages for the sitemap, with the locales an admin has not marked `noindex`. */
+export async function getIndexablePages(): Promise<{ href: StaticPathname; locales: Locale[] }[]> {
+  return Promise.all(
+    seoPageKeys.map(async (page) => {
+      const overrides = await Promise.all(
+        routing.locales.map((locale) => getSeoOverride("page", page, locale)),
+      );
+      return {
+        href: seoPages[page].href,
+        locales: routing.locales.filter((_, index) => !overrides[index]?.noindex),
+      };
+    }),
+  );
 }
