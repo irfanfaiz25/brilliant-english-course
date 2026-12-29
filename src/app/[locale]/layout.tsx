@@ -6,6 +6,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { siteConfig } from "@/config/site";
+import { SiteAnalytics } from "@/features/analytics/components/site-analytics";
 import { titleTemplate } from "@/features/seo/format";
 import { getSeoDefaults } from "@/features/seo/queries";
 import { pickClientMessages } from "@/i18n/client-messages";
@@ -71,6 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           <MotionProvider>{children}</MotionProvider>
           <Toaster />
         </NextIntlClientProvider>
+        <SiteAnalytics />
       </body>
     </html>
   );

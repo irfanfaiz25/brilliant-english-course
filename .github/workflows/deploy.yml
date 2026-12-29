@@ -137,6 +137,7 @@ jobs:
           build-args: |
             NEXT_PUBLIC_SITE_URL=${{ vars.NEXT_PUBLIC_SITE_URL }}
             NEXT_PUBLIC_MEDIA_URL=${{ vars.NEXT_PUBLIC_MEDIA_URL }}
+            NEXT_PUBLIC_GA_ID=${{ vars.NEXT_PUBLIC_GA_ID }}
             SITE_INDEXING=${{ vars.SITE_INDEXING || 'false' }}
             APP_ENV=${{ env.ENVIRONMENT }}
             APP_VERSION=${{ needs.tools.outputs.sha }}

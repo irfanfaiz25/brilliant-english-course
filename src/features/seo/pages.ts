@@ -83,6 +83,13 @@ export const seoPages: Record<SeoPageKey, SeoPage> = {
       return fromMessages(t("metaTitle"), t("metaDescription"));
     },
   },
+  privacy: {
+    href: "/kebijakan-privasi",
+    derive: async (locale) => {
+      const t = await getTranslations({ locale, namespace: "Privacy" });
+      return fromMessages(t("metaTitle"), t("metaDescription"));
+    },
+  },
 };
 
 /**

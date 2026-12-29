@@ -87,7 +87,8 @@ description; prefer what is already in the stack.
 ### Domain modules (`src/features/<domain>/`)
 
 Domains: `regions`, `units`, `quota`, `partners` (leads), `programs`, `activities`,
-`blog`, `testimonials`, `faq`, `settings`, `seo`, `media`, `notifications`, `users`, `audit` (reads of the audit log).
+`blog`, `testimonials`, `faq`, `settings`, `seo`, `media`, `notifications`, `users`, `audit` (reads of the audit log),
+`analytics` (Google Analytics events, ADR-054).
 
 Each module uses the same files (create only what is needed):
 
@@ -181,6 +182,8 @@ Rules:
 - WhatsApp links are always built with `buildWhatsAppUrl()` (`src/lib/whatsapp.ts`); message templates live in the
   `WhatsApp` message namespace. The head-office number, email, address, office hours and social links come from
   `getContactSettings()` (`features/settings/queries.ts`, admin-editable in Pengaturan), never from `siteConfig`.
+- Analytics events go through `trackEvent()` (`features/analytics/track.ts`) and never carry personal data. A change in the
+  data the site collects also updates the privacy policy (`Privacy` messages, `UPDATED_AT` in `kebijakan-privasi/page.tsx`).
 - Motion: use the primitives in `src/components/motion` (import each from its own file). For custom animations use
   `m` from `motion/react-m` (LazyMotion is strict) and values from `motion/tokens.ts`; follow `DESIGN.md` § 3.
 
@@ -309,7 +312,7 @@ Deploy (`.github/workflows/deploy.yml`, ADR-043/045/051): a merge into `staging`
 `deploy/deploy.sh <env>` releases them on the server (production backup → migrate before the app build → start → health check → restart the
 previous release on failure). The environments have separate databases, buckets and secrets; `APP_ENV` tells the app which one it is
 (admin shows a badge on staging). Server files live in `deploy/`, the runbook in `docs/DEPLOY.md`. Production is
-`noindex` (`SITE_INDEXING=false`) until launch, staging always.
+indexed (`SITE_INDEXING=true`) since the launch on 2026-12-29; staging is always `noindex`.
 
 CI (`.github/workflows/ci.yml`) on pull requests (branch protection requires it before a merge into `staging` or `main`): quality checks, migrations
 applied to a throwaway Postgres 17, production build and E2E (on a throwaway database with regions and the dev seed:

@@ -22,6 +22,7 @@ import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { limits } from "@/config/limits";
+import { trackEvent } from "@/features/analytics/track";
 import { submitPartnerApplication } from "@/features/partners/actions";
 import {
   partnerApplicantSchema,
@@ -32,7 +33,7 @@ import {
   type PartnerApplicationError,
 } from "@/features/partners/schema";
 import type { QuotaStatus } from "@/features/quota/schema";
-import { useRouter } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
 export type SelectedVillage = {
@@ -140,6 +141,8 @@ export function PartnerForm({ village }: { village: SelectedVillage | null }) {
         trap,
       );
       if (result.ok) {
+        // A filled honeypot also answers "ok", but nothing was stored.
+        if (!trap) trackEvent("generate_lead", { form: "partner" });
         movedRef.current = true;
         setSubmitted({ ...result.data, name: values.fullName.trim() });
         return;
@@ -399,6 +402,14 @@ export function PartnerForm({ village }: { village: SelectedVillage | null }) {
                     {errorText(errors.consent.message)}
                   </p>
                 )}
+                {/* A new tab keeps what was typed. */}
+                <Link
+                  href="/kebijakan-privasi"
+                  target="_blank"
+                  className="ml-8 w-fit text-body-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  {t("privacyLink")}
+                </Link>
               </div>
             </>
           )}

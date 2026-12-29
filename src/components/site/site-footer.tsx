@@ -116,7 +116,15 @@ export async function SiteFooter() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex w-full max-w-page flex-col-reverse items-center justify-between gap-4 px-5 pt-6 pb-28 md:px-8 lg:flex-row lg:pb-6">
-          <p className="text-caption text-inverse-muted">{t("rights", { year })}</p>
+          <div className="flex flex-col items-center gap-x-6 gap-y-2 text-caption text-inverse-muted sm:flex-row">
+            <p>{t("rights", { year })}</p>
+            <Link
+              href="/kebijakan-privasi"
+              className="underline underline-offset-4 transition-colors duration-(--duration-fast) hover:text-inverse-foreground"
+            >
+              {t("privacy")}
+            </Link>
+          </div>
           <LocaleSwitcher tone="dark" />
         </div>
       </div>

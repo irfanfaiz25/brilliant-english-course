@@ -25,23 +25,23 @@
 	log
 }
 
-# Production. In place before the launch (docs/DEPLOY.md § 8): it gets visitors once DNS points here.
-# Until then the app itself answers `noindex` (SITE_INDEXING).
+# Production.
 beccourses.com {
 	import common 3000
 }
 
-# `www` is a CNAME of beccourses.com, so it moves to this server together with it.
+# `www` is a CNAME of beccourses.com.
 www.beccourses.com {
 	tls /certs/origin.pem /certs/origin.key
 	redir https://beccourses.com{uri} permanent
 	log
 }
 
-# Production on its address before the launch, never indexed.
+# Production's address before the launch (docs/DEPLOY.md § 8). Temporary, so it is easy to undo.
 live.beccourses.com {
-	import common 3000
-	header X-Robots-Tag "noindex, nofollow"
+	tls /certs/origin.pem /certs/origin.key
+	redir https://beccourses.com{uri} temporary
+	log
 }
 
 # Staging: the test site, never indexed, whatever the app says.
@@ -49,10 +49,3 @@ dash.beccourses.com {
 	import common 3001
 	header X-Robots-Tag "noindex, nofollow"
 }
-
-# After the launch is checked, the `live.` block becomes (temporary, so it is easy to undo):
-#
-# live.beccourses.com {
-# 	tls /certs/origin.pem /certs/origin.key
-# 	redir https://beccourses.com{uri} temporary
-# }

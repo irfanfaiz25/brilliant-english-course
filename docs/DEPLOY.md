@@ -20,14 +20,14 @@ Visitor ──► Cloudflare (DNS proxied, SSL Full (strict), cache)
 
 There are two environments on one server and one database server (ADR-051):
 
-|                        | Production                                                | Staging (test site)                                     |
-| ---------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
-| Address                | `live.beccourses.com` until launch, then `beccourses.com` | `dash.beccourses.com`                                   |
-| Released from          | `main`                                                    | `staging`                                               |
-| Database (app / build) | `bec` (`bec_app` / `bec_build`)                           | `bec_staging` (`bec_staging_app` / `bec_staging_build`) |
-| Photos                 | `bec-production`, `media.beccourses.com`                  | `bec-staging`, `media-staging.beccourses.com`           |
-| Search engines         | noindex until launch                                      | never indexed                                           |
-| Backups                | nightly, and before a release migrates                    | none: refreshed from production (§ 11)                  |
+|                        | Production                                           | Staging (test site)                                     |
+| ---------------------- | ---------------------------------------------------- | ------------------------------------------------------- |
+| Address                | `beccourses.com` (`www.` and `live.` redirect to it) | `dash.beccourses.com`                                   |
+| Released from          | `main`                                               | `staging`                                               |
+| Database (app / build) | `bec` (`bec_app` / `bec_build`)                      | `bec_staging` (`bec_staging_app` / `bec_staging_build`) |
+| Photos                 | `bec-production`, `media.beccourses.com`             | `bec-staging`, `media-staging.beccourses.com`           |
+| Search engines         | indexed since 2026-12-29                             | never indexed                                           |
+| Backups                | nightly, and before a release migrates               | none: refreshed from production (§ 11)                  |
 
 - Real data is entered in production only. Admin on staging shows a "Situs TEST" badge (`APP_ENV`).
 - An image belongs to one environment: the site URL, indexing and the prerendered content are baked in. The same
@@ -54,15 +54,16 @@ Written by `setup-env.sh production|staging` (§ 3).
 
 ### GitHub: environments `production` and `staging`
 
-| Kind     | Name                    | Production                                                          | Staging                                      |
-| -------- | ----------------------- | ------------------------------------------------------------------- | -------------------------------------------- |
-| Secret   | `BUILD_DATABASE_URL`    | `postgres://bec_build:…/bec` (read-only role, § 4)                  | `postgres://bec_staging_build:…/bec_staging` |
-| Secret   | `DEPLOY_SSH_KEY`        | Private key of the production forced command (§ 3)                  | Private key of the staging forced command    |
-| Secret   | `DEPLOY_KNOWN_HOSTS`    | `ssh-keyscan -t ed25519 <server ip>` output                         | same                                         |
-| Variable | `DEPLOY_HOST`           | Server IP. Also a **repository** variable: it switches Deploy on    | same                                         |
-| Variable | `NEXT_PUBLIC_SITE_URL`  | `https://live.beccourses.com` (at launch: `https://beccourses.com`) | `https://dash.beccourses.com`                |
-| Variable | `NEXT_PUBLIC_MEDIA_URL` | `https://media.beccourses.com`                                      | `https://media-staging.beccourses.com`       |
-| Variable | `SITE_INDEXING`         | `false` (at launch: `true`)                                         | `false` (the app refuses `true`)             |
+| Kind     | Name                    | Production                                                       | Staging                                      |
+| -------- | ----------------------- | ---------------------------------------------------------------- | -------------------------------------------- |
+| Secret   | `BUILD_DATABASE_URL`    | `postgres://bec_build:…/bec` (read-only role, § 4)               | `postgres://bec_staging_build:…/bec_staging` |
+| Secret   | `DEPLOY_SSH_KEY`        | Private key of the production forced command (§ 3)               | Private key of the staging forced command    |
+| Secret   | `DEPLOY_KNOWN_HOSTS`    | `ssh-keyscan -t ed25519 <server ip>` output                      | same                                         |
+| Variable | `DEPLOY_HOST`           | Server IP. Also a **repository** variable: it switches Deploy on | same                                         |
+| Variable | `NEXT_PUBLIC_SITE_URL`  | `https://beccourses.com`                                         | `https://dash.beccourses.com`                |
+| Variable | `NEXT_PUBLIC_MEDIA_URL` | `https://media.beccourses.com`                                   | `https://media-staging.beccourses.com`       |
+| Variable | `NEXT_PUBLIC_GA_ID`     | `G-3QG43WVL6X` (Google Analytics, ADR-054)                       | not set: staging is not measured             |
+| Variable | `SITE_INDEXING`         | `true`                                                           | `false` (the app refuses `true`)             |
 
 Each environment's deployment branches are limited to its own branch (`main` or `staging`), so a workflow on another
 branch cannot read its secrets.
@@ -266,7 +267,7 @@ data. The first super admin creates everyone else in Pengguna.
 
 ## 8. Launch on beccourses.com
 
-Tracked in tasks APX-301 (noindex), APX-302 (redirects), APX-303 (launch checklist).
+Launched on 2026-12-29. Tracked in tasks APX-301 (noindex), APX-302 (redirects), APX-303 (launch checklist).
 
 The new site is released and checked on the server first; visitors move only when DNS changes (ADR-053).
 
@@ -297,7 +298,7 @@ The new site is released and checked on the server first; visitors move only whe
    - `/sitemap.xml` lists `https://beccourses.com` addresses, and `/kemitraan-bec/` leads to `/kemitraan`;
    - `http://` and `www.` lead to the main domain; `dash.` stays the test site, still noindex;
    - sign in, photo upload and the partner form work; an email to and from the domain arrives.
-8. Redirect `live.` with the block at the end of `deploy/Caddyfile`, and move the uptime monitor to `beccourses.com`.
+8. Redirect `live.` to `beccourses.com` in `deploy/Caddyfile` (temporary, ADR-053), and move the uptime monitor to `beccourses.com`.
 9. Search Console: verify the domain and submit `https://beccourses.com/sitemap.xml`. Watch 404s in the Caddy logs for two weeks.
 
 **Way back:** restore the A and AAAA records and purge the three URLs. Then undo the `live.` redirect, the variables and
