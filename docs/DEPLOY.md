@@ -111,17 +111,18 @@ One-time setup (2026-11-15):
 
 5. **TLS.** A Cloudflare Origin Certificate for `beccourses.com` and `*.beccourses.com` sits in `/srv/bec/certs/`,
    installed by a person with `sudo /srv/bec/setup-cert.sh`. SSL mode **Full (strict)** is set with a Cloudflare
-   **Configuration Rule** for `dash.` and `live.beccourses.com` (Rules → Configuration Rules), not zone-wide, so other
-   subdomains keep their current mode. At launch, the rule extends to `beccourses.com`.
+   **Configuration Rule** per address: `dash.`, `live.` and `beccourses.com` with `www.` (Rules → Configuration
+   Rules). The zone runs on Cloudflare's automatic mode, which may change by itself; the rules do not.
 6. **DNS.** `dash` and `live` → A records to the server IP, **proxied**. `media` and `media-staging` → the custom
    domains of the R2 buckets.
 7. **R2 CORS** (browser uploads use presigned URLs): allow `PUT` and `GET`, header `Content-Type`, on
-   `bec-production` from `https://live.beccourses.com` (add `https://beccourses.com` at launch) and on `bec-staging`
+   `bec-production` from `https://live.beccourses.com` and `https://beccourses.com`, and on `bec-staging`
    from `https://dash.beccourses.com`.
 
 When `deploy/` changes in the repo, an admin copies the changed files to `/srv/bec`. The deploy
 key can only start `deploy.sh`, never replace it. After a change to the Caddyfile:
-`docker exec bec-caddy-1 caddy reload --config /etc/caddy/Caddyfile`.
+`docker exec bec-caddy-1 caddy reload --config /etc/caddy/Caddyfile`. Overwrite the Caddyfile in place (`cp`, not `mv`):
+it is mounted as a single file, so the container keeps reading the old one when the file is replaced.
 
 ## 4. Database
 
@@ -267,23 +268,40 @@ data. The first super admin creates everyone else in Pengguna.
 
 Tracked in tasks APX-301 (noindex), APX-302 (redirects), APX-303 (launch checklist).
 
-1. Real content complete. Test data deleted: test leads, units and photos.
-2. The old WordPress site was not backed up (no access). Keep its hosting active and do not change it.
-3. GitHub variables: `NEXT_PUBLIC_SITE_URL=https://beccourses.com`, `SITE_INDEXING=true`. Same in
-   `/srv/bec/.env`.
-4. Caddyfile: replace the `live.` block with the launch blocks at the end of `deploy/Caddyfile`. The old
-   WordPress addresses are redirected by the app (`src/config/legacy-redirects.ts`, ADR-052).
-5. R2 CORS: add `https://beccourses.com`.
-6. DNS: `beccourses.com` → server IP (proxied). Cloudflare: extend the Full (strict) Configuration Rule
-   to `beccourses.com`, and add a Redirect Rule `www.beccourses.com/*` → `https://beccourses.com/$1` (301).
-7. Run the Deploy workflow on `main` (new build with the new URL), then reload Caddy:
-   `docker compose exec caddy caddy reload --config /etc/caddy/Caddyfile`.
-8. Check:
+The new site is released and checked on the server first; visitors move only when DNS changes (ADR-053).
+
+**Before launch day** (visitors notice nothing):
+
+1. Content approved by the client, no test data left.
+2. The old WordPress site was not backed up (no access). Keep its hosting active and do not change it: it also serves the
+   email and is the way back.
+3. Install `deploy/Caddyfile` (it already serves `beccourses.com` and `www.`) and reload Caddy (§ 3). Without the `www.`
+   block, visitors of `www.` would get an empty page after the DNS change.
+4. Cloudflare: Full (strict) Configuration Rule for `beccourses.com` and `www.beccourses.com`.
+5. Cloudflare: export the DNS records and note the A and AAAA records of `beccourses.com`, the way back.
+
+**Launch day:**
+
+1. Nobody edits content. Back up the database: `sudo systemctl start bec-backup.service`.
+2. GitHub `production` variables: `NEXT_PUBLIC_SITE_URL=https://beccourses.com`, `SITE_INDEXING=true`. Same in
+   `/srv/bec/.env` (edit it as `deploy`, so its owner and mode stay).
+3. Release `staging` → `main`. A new commit matters: `deploy.sh production rollback` then returns to the build for `live.`.
+   The workflow's last step, the check of the public URL, fails because `beccourses.com` is still the old site.
+4. Check on the server, before anyone sees it: `curl -k --resolve beccourses.com:443:127.0.0.1 https://beccourses.com/…`
+   for pages, `robots.txt`, `sitemap.xml` and the old addresses, and the same for `www.`. Stop here if anything fails.
+5. DNS: A record of `beccourses.com` → server IP (proxied), and **delete its AAAA record**, which points to the old
+   hosting. `www` is a CNAME and follows. Leave every other record alone, above all MX, `mail`, SPF and DKIM.
+6. Cloudflare: purge `/robots.txt`, `/sitemap.xml` and `/favicon.ico` of `beccourses.com` by URL.
+7. Check from outside, then re-run the failed workflow job:
    - canonical URLs, `robots.txt` (names the sitemap) and the absence of `X-Robots-Tag` on `beccourses.com`;
    - `/sitemap.xml` lists `https://beccourses.com` addresses, and `/kemitraan-bec/` leads to `/kemitraan`;
-   - `live.` and `www.` redirect to the main domain; `dash.` stays the test site, still noindex;
-   - sign in works.
+   - `http://` and `www.` lead to the main domain; `dash.` stays the test site, still noindex;
+   - sign in, photo upload and the partner form work; an email to and from the domain arrives.
+8. Redirect `live.` with the block at the end of `deploy/Caddyfile`, and move the uptime monitor to `beccourses.com`.
 9. Search Console: verify the domain and submit `https://beccourses.com/sitemap.xml`. Watch 404s in the Caddy logs for two weeks.
+
+**Way back:** restore the A and AAAA records and purge the three URLs. Then undo the `live.` redirect, the variables and
+`.env`, and run `deploy.sh production rollback`. Never restore the database: applications sent meanwhile would be lost.
 
 ## 9. Troubleshooting
 

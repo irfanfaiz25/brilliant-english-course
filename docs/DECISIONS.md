@@ -848,3 +848,18 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
   a manual step on launch day.
 - **Consequences:** An old address with a trailing slash takes two hops, because Next.js removes the slash first. Search
   engines follow that. A new static page appears in the sitemap once it is in `seoPages`.
+
+## ADR-053 — Launch: release first, move DNS last, redirect `www` in Caddy
+
+- **Status:** accepted (2026-12-29)
+- **Context:** `beccourses.com` is proxied by Cloudflare to the old WordPress hosting, which also serves the email and has no
+  backup. `www` is a CNAME of it, so both move with one DNS change.
+- **Decision:**
+  - Caddy serves `beccourses.com` before the launch, and the build for it is released and checked on the server with
+    `curl --resolve`. DNS is the last step;
+  - `www` is redirected by Caddy, not by a Cloudflare Redirect Rule;
+  - `live.` redirects only after the launch is checked, with a temporary redirect.
+- **Why:** Until DNS changes, a failure costs nothing. The `www` redirect must exist before that moment; in Caddy it is
+  reviewed with the code and can be tested early.
+- **Consequences:** The release on launch day ends with a failed public URL check, which is run again after the DNS change.
+  The old hosting must stay active, as the way back and for the email.
