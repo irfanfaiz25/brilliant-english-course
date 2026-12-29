@@ -28,6 +28,7 @@ export const routing = defineRouting({
     "/blog": "/blog",
     "/blog/[slug]": "/blog/[slug]",
     "/kontak": { id: "/kontak", en: "/contact" },
+    "/kebijakan-privasi": { id: "/kebijakan-privasi", en: "/privacy-policy" },
   },
 });
 

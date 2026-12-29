@@ -863,3 +863,24 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
   reviewed with the code and can be tested early.
 - **Consequences:** The release on launch day ends with a failed public URL check, which is run again after the DNS change.
   The old hosting must stay active, as the way back and for the email.
+
+## ADR-054 — Google Analytics without personal data, and a privacy page in code
+
+- **Status:** accepted (2026-12-30)
+- **Context:** After the launch BEC wants to know where visitors come from and how many start a WhatsApp chat or apply as a
+  partner. The site is aimed at parents of young children, and the WhatsApp link after an application contains the
+  applicant's name.
+- **Decision:**
+  - GA4 loads only where `NEXT_PUBLIC_GA_ID` is set, which is the production build. Admin, staging, CI and local are never
+    measured;
+  - `features/analytics` sends every event: `page_view` per pathname, `whatsapp_click` (part of the page only) and
+    `generate_lead` (a stored application). Addresses are sent without query string, except campaign parameters;
+  - advertising storage, Google signals and ad personalization are off;
+  - in the GA4 stream, "Outbound clicks", "Form interactions" and "Page changes based on browser history events" stay
+    **off**: the first would send full WhatsApp links, the last would count every filter change as a page;
+  - the privacy policy (`/kebijakan-privasi`) lives in the messages, not in admin.
+- **Why:** The events answer the business questions without sending names or numbers to Google. The policy describes what
+  the code does, so both change in the same PR.
+- **Consequences:** A new event is added to `AnalyticsEvents` and must not carry personal data. A change in what is
+  collected, shared or kept also updates the `Privacy` messages and `UPDATED_AT`. There is no consent banner; the policy
+  explains how to opt out.

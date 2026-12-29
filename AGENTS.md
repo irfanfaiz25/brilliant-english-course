@@ -87,7 +87,8 @@ description; prefer what is already in the stack.
 ### Domain modules (`src/features/<domain>/`)
 
 Domains: `regions`, `units`, `quota`, `partners` (leads), `programs`, `activities`,
-`blog`, `testimonials`, `faq`, `settings`, `seo`, `media`, `notifications`, `users`, `audit` (reads of the audit log).
+`blog`, `testimonials`, `faq`, `settings`, `seo`, `media`, `notifications`, `users`, `audit` (reads of the audit log),
+`analytics` (Google Analytics events, ADR-054).
 
 Each module uses the same files (create only what is needed):
 
@@ -181,6 +182,8 @@ Rules:
 - WhatsApp links are always built with `buildWhatsAppUrl()` (`src/lib/whatsapp.ts`); message templates live in the
   `WhatsApp` message namespace. The head-office number, email, address, office hours and social links come from
   `getContactSettings()` (`features/settings/queries.ts`, admin-editable in Pengaturan), never from `siteConfig`.
+- Analytics events go through `trackEvent()` (`features/analytics/track.ts`) and never carry personal data. A change in the
+  data the site collects also updates the privacy policy (`Privacy` messages, `UPDATED_AT` in `kebijakan-privasi/page.tsx`).
 - Motion: use the primitives in `src/components/motion` (import each from its own file). For custom animations use
   `m` from `motion/react-m` (LazyMotion is strict) and values from `motion/tokens.ts`; follow `DESIGN.md` § 3.
 

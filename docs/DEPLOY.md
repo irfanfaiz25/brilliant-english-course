@@ -62,6 +62,7 @@ Written by `setup-env.sh production|staging` (§ 3).
 | Variable | `DEPLOY_HOST`           | Server IP. Also a **repository** variable: it switches Deploy on | same                                         |
 | Variable | `NEXT_PUBLIC_SITE_URL`  | `https://beccourses.com`                                         | `https://dash.beccourses.com`                |
 | Variable | `NEXT_PUBLIC_MEDIA_URL` | `https://media.beccourses.com`                                   | `https://media-staging.beccourses.com`       |
+| Variable | `NEXT_PUBLIC_GA_ID`     | `G-3QG43WVL6X` (Google Analytics, ADR-054)                       | not set: staging is not measured             |
 | Variable | `SITE_INDEXING`         | `true`                                                           | `false` (the app refuses `true`)             |
 
 Each environment's deployment branches are limited to its own branch (`main` or `staging`), so a workflow on another

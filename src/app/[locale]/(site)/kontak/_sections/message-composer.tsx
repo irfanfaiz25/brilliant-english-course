@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { trackEvent } from "@/features/analytics/track";
 import {
   contactMessageLimits,
   contactMessageSchema,
@@ -59,6 +60,7 @@ export function MessageComposer({ whatsapp }: { whatsapp: string }) {
     });
     const url = buildWhatsAppUrl(whatsapp, text);
     setOpenedUrl(url);
+    trackEvent("whatsapp_click", { area: "contact_form" });
     window.open(url, "_blank", "noopener,noreferrer");
   });
 

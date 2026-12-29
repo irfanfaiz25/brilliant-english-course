@@ -16,6 +16,7 @@ export const seoPageKeys = [
   "partnership",
   "blog",
   "contact",
+  "privacy",
 ] as const;
 export type SeoPageKey = (typeof seoPageKeys)[number];
 
