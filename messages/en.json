@@ -1220,7 +1220,7 @@
       "addHours": "Add hours row",
       "removeHours": "Remove hours row {index}",
       "socialTitle": "Social media",
-      "socialDescription": "Profile links in the footer and on the Contact page."
+      "socialDescription": "Profile links in the footer and on the Contact page. Leave a network empty to hide its icon."
     },
     "locales": {
       "id": "Bahasa Indonesia",

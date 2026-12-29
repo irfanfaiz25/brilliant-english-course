@@ -4,6 +4,7 @@ import { z } from "zod";
 import { contactSettingsDefaults } from "./defaults";
 import { contactSettingsSchema } from "./schema";
 import { parseSetting } from "./service";
+import { socialLinks } from "./social-links";
 
 // `service.ts` also writes settings; the database is not needed for these pure checks.
 vi.mock("@/db/client", () => ({ db: {} }));
@@ -88,5 +89,21 @@ describe("contactSettingsSchema", () => {
         social: { ...contactSettingsDefaults.social, tiktok: "http://tiktok.com/@bec" },
       }),
     ).toEqual({ "social.tiktok": "urlInvalid" });
+  });
+
+  it("shows only networks with a real profile", () => {
+    const social = {
+      instagram: "https://www.instagram.com/bec.id",
+      facebook: "",
+      youtube: "https://www.youtube.com/",
+      tiktok: "https://www.tiktok.com/@bec",
+    };
+    expect(contactSettingsSchema.safeParse({ ...contactSettingsDefaults, social }).success).toBe(
+      true,
+    );
+    expect(socialLinks(social)).toEqual([
+      { network: "instagram", url: social.instagram },
+      { network: "tiktok", url: social.tiktok },
+    ]);
   });
 });

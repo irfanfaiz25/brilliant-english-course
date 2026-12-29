@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
+  // `next dev` would add its reminders to AGENTS.md only, which must stay identical to CLAUDE.md.
+  experimental: { agentUpgrade: false },
   // Addresses of the old WordPress site (ADR-052).
   redirects: () => Promise.resolve(legacyRedirects),
   images: {

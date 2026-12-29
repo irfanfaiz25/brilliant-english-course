@@ -12,7 +12,7 @@ import type { UnitRecord } from "../insert";
  *   number, owner, WhatsApp and address are theirs. Coordinates are approximate village centres,
  *   and hours, levels, enrollment and student counts are DUMMY until each partner confirms them;
  * - contact: head office address and WhatsApp from beccourses.com (home and Kontak Kami). The
- *   email, office hours and social links are DUMMY (the old site has none).
+ *   email and office hours are DUMMY, the social links empty (the old site has none).
  *
  * Programs, activities and FAQ reuse the reviewed copy of `../content` with its placeholder photos.
  */
@@ -96,9 +96,9 @@ export const starterContact: ContactSettings = {
     { days: [6], opens: "08:00", closes: "12:00" },
   ],
   social: {
-    instagram: "https://www.instagram.com/",
-    facebook: "https://www.facebook.com/",
-    youtube: "https://www.youtube.com/",
-    tiktok: "https://www.tiktok.com/",
+    instagram: "",
+    facebook: "",
+    youtube: "",
+    tiktok: "",
   },
 };

@@ -7,6 +7,7 @@ import { Section } from "@/components/site/section";
 import { SectionHeader } from "@/components/site/section-header";
 import { siteConfig } from "@/config/site";
 import { getContactSettings } from "@/features/settings/queries";
+import { socialLinks } from "@/features/settings/social-links";
 import { formatUnitSchedule } from "@/features/units/service";
 import { getPathname } from "@/i18n/navigation";
 import { pageMetadata } from "@/features/seo/pages";
@@ -58,7 +59,7 @@ export default async function ContactPage({ params }: PageProps<"/[locale]/konta
           email: contact.email,
           telephone: `+${contact.whatsapp}`,
           address: contact.address,
-          sameAs: Object.values(contact.social),
+          sameAs: socialLinks(contact.social).map(({ url }) => url),
           hours: contact.officeHours.map((entry) => ({
             days: entry.days.map((day) => SCHEMA_DAYS[day - 1] ?? "Monday"),
             opens: entry.opens,
