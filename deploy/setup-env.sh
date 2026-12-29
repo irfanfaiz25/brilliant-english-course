@@ -21,12 +21,11 @@ readonly DB_PORT=30034
 case "$ENVIRONMENT" in
   production)
     readonly DIR=/srv/bec DB_NAME=bec ROLE_PREFIX=bec POOL_MAX=10 DEFAULT_BUCKET=bec-production
-    # At launch: https://beccourses.com (docs/DEPLOY.md § 8).
-    readonly SITE_URL=https://live.beccourses.com MEDIA_URL=https://media.beccourses.com
+    readonly SITE_URL=https://beccourses.com MEDIA_URL=https://media.beccourses.com INDEXING=true
     ;;
   staging)
     readonly DIR=/srv/bec-staging DB_NAME=bec_staging ROLE_PREFIX=bec_staging POOL_MAX=5 DEFAULT_BUCKET=bec-staging
-    readonly SITE_URL=https://dash.beccourses.com MEDIA_URL=https://media-staging.beccourses.com
+    readonly SITE_URL=https://dash.beccourses.com MEDIA_URL=https://media-staging.beccourses.com INDEXING=false
     ;;
   *)
     echo "usage: sudo setup-env.sh production|staging" >&2
@@ -70,7 +69,7 @@ R2_SECRET_ACCESS_KEY=${r2_secret}
 R2_BUCKET=${r2_bucket}
 NEXT_PUBLIC_SITE_URL=${SITE_URL}
 NEXT_PUBLIC_MEDIA_URL=${MEDIA_URL}
-SITE_INDEXING=false
+SITE_INDEXING=${INDEXING}
 APP_ENV=${ENVIRONMENT}
 ENV
 chown "$OWNER:$OWNER" "$DIR/.env"
