@@ -13,6 +13,10 @@ import {
   trackPageView,
 } from "../track";
 
+/** How long a page view waits for the page's title: checked every 100 ms, for 2 s at most. */
+const TITLE_CHECK_MS = 100;
+const TITLE_CHECKS = 20;
+
 let configured = false;
 
 /** Configures the tag once: measurement only, no advertising features (ADR-054). */
@@ -44,7 +48,15 @@ function PageViews({ id }: { id: string }) {
 
   useEffect(() => {
     configure(id);
-    trackPageView();
+    // After a client navigation the new `<title>` streams in slightly later than the page.
+    let checks = 0;
+    const timer = setInterval(() => {
+      checks += 1;
+      if (!document.title && checks < TITLE_CHECKS) return;
+      clearInterval(timer);
+      trackPageView();
+    }, TITLE_CHECK_MS);
+    return () => clearInterval(timer);
   }, [id, pathname]);
 
   return null;
