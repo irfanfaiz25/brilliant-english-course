@@ -8,9 +8,9 @@ import { DecorBlob } from "@/components/site/decor-blob";
 import { Doodle } from "@/components/site/doodle";
 import { Button } from "@/components/ui/button";
 import { getQuotaRules } from "@/features/quota/queries";
-import { placeholderImages } from "@/config/placeholder-images";
 import { ItemIcon } from "@/features/partners/components/item-icon";
 import type { PartnershipPage } from "@/features/partners/queries";
+import type { PagePhoto } from "@/features/settings/queries";
 import type { NetworkStats } from "@/features/units/schema";
 
 /**
@@ -21,9 +21,11 @@ import type { NetworkStats } from "@/features/units/schema";
 export async function PartnershipHero({
   stats,
   highlights,
+  photo,
 }: {
   stats: NetworkStats;
   highlights: PartnershipPage["benefits"];
+  photo: PagePhoto;
 }) {
   const rules = await getQuotaRules();
   const t = await getTranslations("Partnership.hero");
@@ -134,7 +136,7 @@ export async function PartnershipHero({
           />
           <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border-4 border-background shadow-lg">
             <Image
-              src={placeholderImages.activityStorytelling.src}
+              src={photo.src}
               alt=""
               fill
               priority

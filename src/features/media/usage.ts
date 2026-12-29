@@ -27,15 +27,19 @@ import type { SettingKey } from "@/features/settings/keys";
  */
 
 /**
- * Settings whose JSON may hold photo or custom icon ids: the Kemitraan page sections (ADR-041). Ids are UUIDs, so
- * a text search of the document finds exactly the photos it uses.
+ * Settings whose JSON may hold photo or custom icon ids, by the admin page that edits them: the
+ * Kemitraan sections (ADR-041) and the page photos (ADR-052). Ids are UUIDs, so a text search of
+ * the document finds exactly the photos it uses.
  */
-const pagePhotoKeys: readonly SettingKey[] = [
-  "partnership",
-  "partnershipBenefits",
-  "partnershipTraining",
-  "partnershipSteps",
+const settingEditors: readonly { keys: readonly SettingKey[]; label: string; href: string }[] = [
+  {
+    keys: ["partnership", "partnershipBenefits", "partnershipTraining", "partnershipSteps"],
+    label: "Kemitraan",
+    href: adminRoutes.partnershipPage,
+  },
+  { keys: ["pagePhotos"], label: "Foto halaman", href: adminRoutes.settings },
 ];
+const settingKeysWithMedia = settingEditors.flatMap((editor) => editor.keys);
 
 /** The library row in correlated subqueries (Drizzle leaves columns unqualified there). */
 const assetIdColumn = sql`"media_assets"."id"`;
@@ -46,7 +50,9 @@ const assetIdColumn = sql`"media_assets"."id"`;
  */
 export function usageCount(mediaId: string | SQL = assetIdColumn): SQL<number> {
   return sql<number>`(
-    (select count(*) from activities a where a.image_id = ${mediaId})
+    (select count(*) from activities a where a.image_id = ${mediaId}
+        or exists (select 1 from activity_photos ap
+          where ap.activity_id = a.id and ap.media_id = ${mediaId}))
     + (select count(*) from program_levels pl where pl.image_id = ${mediaId})
     + (select count(*) from posts p where p.deleted_at is null and (
         p.cover_image_id = ${mediaId}
@@ -57,7 +63,7 @@ export function usageCount(mediaId: string | SQL = assetIdColumn): SQL<number> {
         where up.media_id = ${mediaId} and u.deleted_at is null)
     + (select count(*) from settings st
         where st.key in (${sql.join(
-          pagePhotoKeys.map((key) => sql`${key}`),
+          settingKeysWithMedia.map((key) => sql`${key}`),
           sql`, `,
         )})
         and position(${mediaId}::text in st.value::text) > 0)
@@ -71,7 +77,7 @@ export type MediaUsage = { kind: MediaUsageKind; label: string; href: string | n
 
 /** Every place using the asset, grouped by kind. */
 export async function listUsages(mediaId: string): Promise<MediaUsage[]> {
-  const [activityRows, levelRows, postRows, seoRows, unitRows, pageRows] = await Promise.all([
+  const [activityRows, levelRows, postRows, seoRows, unitRows, settingRows] = await Promise.all([
     db
       .select({ id: activities.id, name: activityTranslations.name })
       .from(activities)
@@ -148,12 +154,12 @@ export async function listUsages(mediaId: string): Promise<MediaUsage[]> {
       .from(settings)
       .where(
         and(
-          inArray(settings.key, [...pagePhotoKeys]),
+          inArray(settings.key, settingKeysWithMedia),
           sql`position(${mediaId} in ${settings.value}::text) > 0`,
         ),
-      )
-      .limit(1),
+      ),
   ]);
+  const usedSettings = new Set(settingRows.map((row) => row.key));
 
   return [
     ...levelRows.map((row) => ({
@@ -176,11 +182,9 @@ export async function listUsages(mediaId: string): Promise<MediaUsage[]> {
       label: row.title,
       href: `${adminRoutes.blog}/${row.id}`,
     })),
-    ...pageRows.map(() => ({
-      kind: "page" as const,
-      label: "Kemitraan",
-      href: adminRoutes.partnershipPage,
-    })),
+    ...settingEditors
+      .filter(({ keys }) => keys.some((key) => usedSettings.has(key)))
+      .map(({ label, href }) => ({ kind: "page" as const, label, href })),
     ...seoRows.map((row) => ({
       kind: "seo" as const,
       label: `${row.entityType} ${row.entityId} (${row.locale.toUpperCase()})`,

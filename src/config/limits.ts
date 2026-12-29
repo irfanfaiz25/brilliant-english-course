@@ -57,6 +57,7 @@ export const limits = {
     addressMax: 200,
     /** Rows in the office-hours editor (one per group of days). */
     officeHoursMax: 7,
+    photoAltMax: 160,
   },
   programs: {
     ageMin: 3,

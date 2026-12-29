@@ -143,7 +143,7 @@ Sub-phases: 5a Beranda ✅ (5a-1 hero, stats, programs, activities · 5a-2 unit 
 
 ## Phase 7 — SEO, performance & accessibility hardening
 
-- Sitemap (localized, with region/unit pages), robots, JSON-LD validation, OG images, hreflang audit.
+- Sitemap (localized, with region/unit pages) ✅ and robots ✅ (ADR-052), JSON-LD validation, OG images, hreflang audit.
 - Analytics events (WhatsApp clicks, form submits), Search Console verification.
 - Axe audit in Playwright, bundle analysis, image audit.
 

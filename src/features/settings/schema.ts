@@ -1,7 +1,13 @@
 import { z } from "zod";
 
 import { limits } from "@/config/limits";
-import { timeField, weekdaysField, whatsappField } from "@/lib/form-schemas";
+import {
+  optionalImageIdField,
+  textField,
+  timeField,
+  weekdaysField,
+  whatsappField,
+} from "@/lib/form-schemas";
 
 /*
  * Setting schemas validate both the stored JSON (public reads) and the admin forms. Messages are
@@ -50,3 +56,23 @@ export const contactSettingsSchema = z.object({
 export type OfficeHours = z.infer<typeof officeHoursSchema>;
 export type ContactSettings = z.infer<typeof contactSettingsSchema>;
 export type ContactSettingsInput = z.input<typeof contactSettingsSchema>;
+
+const altField = textField(0, limits.settings.photoAltMax);
+
+/**
+ * The `pagePhotos` setting (ADR-052): photos in fixed places of the public pages. An empty
+ * `imageId` keeps the photo bundled with the site. Only the home photo is described for screen
+ * readers; the other two are decoration next to text that says the same.
+ */
+export const pagePhotosSchema = z.object({
+  homeHero: z.object({
+    imageId: optionalImageIdField,
+    alt: z.object({ id: altField, en: altField }),
+  }),
+  partnershipHero: z.object({ imageId: optionalImageIdField }),
+  partnerPanel: z.object({ imageId: optionalImageIdField }),
+});
+
+export type PagePhotos = z.infer<typeof pagePhotosSchema>;
+export type PagePhotosInput = z.input<typeof pagePhotosSchema>;
+export type PagePhotoSlot = keyof PagePhotos;

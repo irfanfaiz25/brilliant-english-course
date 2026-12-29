@@ -169,6 +169,9 @@ Rules:
   picked with `IconPicker` (the fixed `partnershipIcons` grid, or a custom image) and shown with `ItemIcon`, and photos
   and custom icons in settings count as media usage (`usage.ts`). Captioned photo lists are edited with
   `PhotoListField` (`components/admin`).
+  Photos in fixed places of a page (home hero, Kemitraan hero, partner panel) are the `pagePhotos` setting (Pengaturan ›
+  Foto halaman): pages read `getPagePhotos()` and pass the photo to the section. A setting that holds photo ids is listed
+  in `settingEditors` (`features/media/usage.ts`), or the library would let staff delete a photo in use.
   Card lists whose length admins decide use `balancedGridClass` + `balancedItemClass()` (`lib/balanced-grid.ts`), so
   the last row is always full (`DESIGN.md` § 2.3 Balanced grids).
   Charts are hand-built SVG (`components/admin/charts`, geometry in `lib/chart.ts`, colours `chart-1`/`chart-2`): no chart
@@ -252,7 +255,9 @@ effective grants and `can()` reads them; the guard rails (`normalizeRoleGrants()
 - Metadata is generated per route via `generateMetadata`: admin override → content-derived default → global default.
   Static pages return `pageMetadata(key, locale)` (`features/seo/pages.ts`, which also sets canonical and hreflang);
   other routes merge `applySeoOverride()` (`features/seo/format.ts`) with `getSeoOverride()`. The root layout takes the
-  global description from the `seo` setting and `titleTemplate`. Add a new static page to `seoPageKeys` and `seoPages`.
+  global description from the `seo` setting and `titleTemplate`. Add a new static page to `seoPageKeys` and `seoPages`;
+  the sitemap (`src/app/sitemap.ts`, `features/seo/sitemap.ts`) follows from there. A public page whose address changes gets
+  a permanent redirect; the old WordPress addresses are in `src/config/legacy-redirects.ts` (ADR-052).
 - Technical SEO (sitemap, robots, canonical, hreflang, JSON-LD shape) lives in code, not in the admin.
 - JSON-LD: `EducationalOrganization` (site), `LocalBusiness` (unit), `Course` (program), `Article` (post), `FAQPage`, `BreadcrumbList`.
   Render it with `<JsonLd data={…} />` and the builders in `src/lib/seo/json-ld.tsx` (`faqPageJsonLd`, `breadcrumbJsonLd`,

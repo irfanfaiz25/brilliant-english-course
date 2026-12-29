@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
+import { legacyRedirects } from "./src/config/legacy-redirects";
+
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 // Uploaded images are served from the R2 bucket's domain when it is set (validated in src/lib/env.ts).
@@ -13,6 +15,8 @@ const nextConfig: NextConfig = {
   output: process.env.NEXT_OUTPUT === "standalone" ? "standalone" : undefined,
   cacheComponents: true,
   partialPrefetching: true,
+  // Addresses of the old WordPress site (ADR-052).
+  redirects: () => Promise.resolve(legacyRedirects),
   images: {
     remotePatterns: mediaUrl ? [new URL(`${mediaUrl.replace(/\/$/, "")}/**`)] : [],
   },

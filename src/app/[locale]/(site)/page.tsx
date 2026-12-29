@@ -9,6 +9,7 @@ import { ActivitiesSection } from "@/features/activities/components/activities-s
 import { getActivities } from "@/features/activities/queries";
 import { getFaqItems } from "@/features/faq/queries";
 import { getLevels } from "@/features/programs/queries";
+import { getPagePhotos } from "@/features/settings/queries";
 import { TestimonialsSection } from "@/features/testimonials/components/testimonials-section";
 import { getTestimonials } from "@/features/testimonials/queries";
 import { unitPathsByCode } from "@/features/units/directory";
@@ -40,26 +41,28 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
 
   const t = await getTranslations("Home");
   const tWhatsApp = await getTranslations("WhatsApp");
-  const [levels, activities, stats, units, directory, testimonials, faqItems] = await Promise.all([
-    getLevels(locale),
-    getActivities(locale),
-    getNetworkStats(),
-    getFeaturedUnits(),
-    getUnitDirectory(),
-    getTestimonials(locale, "parent"),
-    getFaqItems(locale, "parents"),
-  ]);
+  const [levels, activities, stats, units, directory, testimonials, faqItems, photos] =
+    await Promise.all([
+      getLevels(locale),
+      getActivities(locale),
+      getNetworkStats(),
+      getFeaturedUnits(),
+      getUnitDirectory(),
+      getTestimonials(locale, "parent"),
+      getFaqItems(locale, "parents"),
+      getPagePhotos(locale),
+    ]);
 
   return (
     <PageCanvas>
-      <HeroSection levels={levels} />
+      <HeroSection levels={levels} photo={photos.homeHero} />
       <StatsSection stats={stats} />
       <WhySection />
       <ProgramsSection levels={levels} />
       <ActivitiesSection activities={activities} />
       <UnitFinderSection units={units} unitPaths={unitPathsByCode(directory)} />
       <StepsSection />
-      <PartnershipSection activeUnits={stats.activeUnits} />
+      <PartnershipSection activeUnits={stats.activeUnits} photo={photos.partnerPanel} />
       <TestimonialsSection
         testimonials={testimonials}
         overline={t("testimonials.overline")}
