@@ -50,11 +50,12 @@ flock -n 9 || fail "a deploy is running; try again when it is done"
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
+# pg_stat_statements is added by the database provider and only a superuser may create it.
 log "Dumping the production database"
 docker run --rm -e SOURCE_URL "$POSTGRES_IMAGE" sh -c 'pg_dump --format=custom --no-owner --no-privileges \
   --exclude-table-data=public.sessions --exclude-table-data=public.verifications \
   --exclude-table-data=public.audit_log --exclude-table-data=public.notification_log \
-  --exclude-table-data=public.partner_lead_notes --dbname="$SOURCE_URL"' >"$work/bec.dump"
+  --exclude-table-data=public.partner_lead_notes --exclude-extension=pg_stat_statements --dbname="$SOURCE_URL"' >"$work/bec.dump"
 
 # One script: empty the database, load the copy, replace personal data, restore the read-only role.
 {
