@@ -46,7 +46,8 @@
     "rights": "© {year} Brilliant English Course. All rights reserved.",
     "chatWhatsApp": "Chat on WhatsApp",
     "level": "{name} · ages {min}–{max}",
-    "language": "Language"
+    "language": "Language",
+    "privacy": "Privacy Policy"
   },
   "MobileBar": {
     "label": "Quick actions",
@@ -574,7 +575,8 @@
       "available": "Available",
       "almostFull": "{remaining} slot left",
       "full": "Full"
-    }
+    },
+    "privacyLink": "Read the privacy policy"
   },
   "Blog": {
     "metaTitle": "Blog — Tips for Kids Learning English",
@@ -711,6 +713,52 @@
       "nameTooLong": "The name is too long.",
       "messageTooShort": "Write at least 10 characters.",
       "messageTooLong": "500 characters at most."
+    }
+  },
+  "Privacy": {
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "What data the Brilliant English Course site collects, what it is used for, how long it is kept, and how to ask for its deletion.",
+    "overline": "Privacy",
+    "title": "Privacy Policy",
+    "lead": "This page explains the data we receive through beccourses.com, what we use it for, and the choices you have.",
+    "updated": "Last updated {date}",
+    "collected": {
+      "title": "Data we receive",
+      "text": "We only ask for what we need:",
+      "partner": "Partner application form: name, WhatsApp number, email (optional), the village you chose, your current occupation, whether you have a classroom, and the plans you write down.",
+      "contact": "Messages on the Contact page: not stored on this site. They open straight in your own WhatsApp app.",
+      "visits": "Visits: pages opened, where the visit came from, approximate location and type of device, through Google Analytics.",
+      "technical": "Technical data: IP address and browser type, logged on the server for security. With a partner application the IP address is stored as a code, not as the address itself."
+    },
+    "use": {
+      "title": "What we use it for",
+      "text": "Applicants' data is used to process the application and to contact you by WhatsApp or email. Visit data helps us see which pages are useful and improve the site. We do not sell data or use it for advertising."
+    },
+    "analytics": {
+      "title": "Google Analytics and cookies",
+      "text": "Google Analytics uses cookies to recognise visits from the same browser. We have turned its advertising features off. We do not send names, WhatsApp numbers or form contents to Google Analytics.",
+      "optOut": "You can opt out by blocking cookies in your browser settings or installing <link>Google's opt-out add-on</link>. The site keeps working normally."
+    },
+    "sharing": {
+      "title": "Who can see the data",
+      "text": "Applicants' data is only opened by the BEC team that handles partnerships. It is stored and processed with the help of our hosting, database and network providers, and Google for visit data. Some providers may process data outside Indonesia."
+    },
+    "retention": {
+      "title": "How long we keep it",
+      "text": "Applicants' data is kept for as long as the partnership process needs it, or until you ask us to delete it. After deletion it can remain in backup copies, which are removed automatically after about 6 months at most."
+    },
+    "children": {
+      "title": "Children's data",
+      "text": "This site is meant for parents and prospective partners. We do not ask for children's data here, so please do not write it in the form."
+    },
+    "rights": {
+      "title": "Your rights",
+      "text": "You may ask to see, correct or delete your data, and withdraw consent you gave.",
+      "contact": "Contact us at <email>{address}</email> or <whatsapp>on WhatsApp</whatsapp>. Mention your application number if you have one."
+    },
+    "changes": {
+      "title": "Changes to this policy",
+      "text": "If the way we use data changes, we update this page and its date."
     }
   },
   "UnitPages": {
@@ -1266,7 +1314,8 @@
         "units": "Unit Directory",
         "partnership": "Partnership",
         "blog": "Blog",
-        "contact": "Contact"
+        "contact": "Contact",
+        "privacy": "Privacy Policy"
       }
     },
     "editor": {

@@ -46,7 +46,8 @@
     "rights": "© {year} Brilliant English Course. Hak cipta dilindungi.",
     "chatWhatsApp": "Chat WhatsApp",
     "level": "{name} · {min}–{max} tahun",
-    "language": "Bahasa"
+    "language": "Bahasa",
+    "privacy": "Kebijakan Privasi"
   },
   "MobileBar": {
     "label": "Aksi cepat",
@@ -574,7 +575,8 @@
       "available": "Tersedia",
       "almostFull": "Sisa {remaining} slot",
       "full": "Penuh"
-    }
+    },
+    "privacyLink": "Baca kebijakan privasi"
   },
   "Blog": {
     "metaTitle": "Blog — Tips Belajar Bahasa Inggris Anak",
@@ -711,6 +713,52 @@
       "nameTooLong": "Nama terlalu panjang.",
       "messageTooShort": "Tulis pesan minimal 10 karakter.",
       "messageTooLong": "Maksimal 500 karakter."
+    }
+  },
+  "Privacy": {
+    "metaTitle": "Kebijakan Privasi",
+    "metaDescription": "Data apa yang dikumpulkan situs Brilliant English Course, untuk apa dipakai, berapa lama disimpan, dan cara meminta data dihapus.",
+    "overline": "Privasi",
+    "title": "Kebijakan Privasi",
+    "lead": "Halaman ini menjelaskan data yang kami terima lewat situs beccourses.com, untuk apa dipakai, dan pilihan yang kamu punya.",
+    "updated": "Terakhir diperbarui {date}",
+    "collected": {
+      "title": "Data yang kami terima",
+      "text": "Kami hanya meminta data yang diperlukan:",
+      "partner": "Formulir calon mitra: nama, nomor WhatsApp, email (opsional), desa yang dipilih, kegiatan saat ini, ketersediaan ruang kelas, dan rencana yang kamu tulis.",
+      "contact": "Pesan di halaman Kontak: tidak disimpan di situs ini. Pesan langsung terbuka di aplikasi WhatsApp milikmu.",
+      "visits": "Kunjungan: halaman yang dibuka, asal kunjungan, perkiraan lokasi, dan jenis perangkat, lewat Google Analytics.",
+      "technical": "Data teknis: alamat IP dan jenis browser yang tercatat di server untuk keamanan. Pada formulir mitra, alamat IP disimpan dalam bentuk kode, bukan alamat aslinya."
+    },
+    "use": {
+      "title": "Untuk apa data dipakai",
+      "text": "Data calon mitra dipakai untuk memproses pendaftaran dan menghubungimu lewat WhatsApp atau email. Data kunjungan dipakai untuk memahami halaman mana yang membantu dan memperbaiki situs. Kami tidak menjual data dan tidak memakainya untuk iklan."
+    },
+    "analytics": {
+      "title": "Google Analytics dan cookie",
+      "text": "Google Analytics memakai cookie untuk mengenali kunjungan dari browser yang sama. Fitur iklannya kami matikan. Nama, nomor WhatsApp, dan isi formulir tidak kami kirim ke Google Analytics.",
+      "optOut": "Kamu bisa menolaknya dengan memblokir cookie di pengaturan browser atau memasang <link>add-on penonaktifan dari Google</link>. Situs tetap berfungsi normal."
+    },
+    "sharing": {
+      "title": "Siapa yang bisa melihat data",
+      "text": "Data calon mitra hanya dibuka oleh tim BEC yang mengurus kemitraan. Data disimpan dan diproses dengan bantuan penyedia layanan hosting, database, dan jaringan situs, serta Google untuk data kunjungan. Sebagian penyedia dapat memproses data di luar Indonesia."
+    },
+    "retention": {
+      "title": "Berapa lama data disimpan",
+      "text": "Data calon mitra disimpan selama dibutuhkan untuk proses kemitraan, atau sampai kamu meminta kami menghapusnya. Setelah dihapus, data masih bisa ada di salinan cadangan yang terhapus otomatis paling lama sekitar 6 bulan kemudian."
+    },
+    "children": {
+      "title": "Data anak",
+      "text": "Situs ini ditujukan untuk orang tua dan calon mitra. Kami tidak meminta data anak lewat situs, jadi mohon tidak menuliskannya di formulir."
+    },
+    "rights": {
+      "title": "Hak kamu",
+      "text": "Kamu boleh meminta melihat, memperbaiki, atau menghapus datamu, dan menarik persetujuan yang pernah kamu berikan.",
+      "contact": "Hubungi kami di <email>{address}</email> atau <whatsapp>lewat WhatsApp</whatsapp>. Sebutkan nomor pendaftaranmu jika ada."
+    },
+    "changes": {
+      "title": "Perubahan kebijakan",
+      "text": "Jika cara kami memakai data berubah, halaman ini diperbarui beserta tanggalnya."
     }
   },
   "UnitPages": {
@@ -1266,7 +1314,8 @@
         "units": "Daftar Unit",
         "partnership": "Kemitraan",
         "blog": "Blog",
-        "contact": "Kontak"
+        "contact": "Kontak",
+        "privacy": "Kebijakan Privasi"
       }
     },
     "editor": {

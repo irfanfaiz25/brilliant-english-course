@@ -9,6 +9,7 @@ const pages = [
   "/blog",
   "/blog/cara-seru-anak-berbicara-bahasa-inggris-di-rumah",
   "/kontak",
+  "/kebijakan-privasi",
   "/unit",
   "/unit/jawa-barat",
   "/unit/jawa-barat/kab-bogor",
