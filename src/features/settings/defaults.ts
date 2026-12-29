@@ -1,4 +1,6 @@
-import type { ContactSettings } from "./schema";
+import { placeholderImages } from "@/config/placeholder-images";
+
+import type { ContactSettings, PagePhotos, PagePhotoSlot } from "./schema";
 
 /**
  * Code default of the `contact` setting, used until an admin saves one in Pengaturan.
@@ -19,3 +21,17 @@ export const contactSettingsDefaults: ContactSettings = {
     tiktok: "https://www.tiktok.com/",
   },
 };
+
+/** Default of the `pagePhotos` setting: nothing picked, so every place shows its bundled photo. */
+export const pagePhotosDefaults: PagePhotos = {
+  homeHero: { imageId: "", alt: { id: "", en: "" } },
+  partnershipHero: { imageId: "" },
+  partnerPanel: { imageId: "" },
+};
+
+/** The bundled photo of each place, shown while no photo is picked (or the picked one is gone). */
+export const bundledPagePhotos = {
+  homeHero: placeholderImages.hero,
+  partnershipHero: placeholderImages.activityStorytelling,
+  partnerPanel: placeholderImages.activityBook,
+} as const satisfies Record<PagePhotoSlot, { src: string; width: number; height: number }>;

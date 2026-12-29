@@ -8,8 +8,10 @@ import { LastSaved } from "@/components/admin/last-saved";
 import { Skeleton } from "@/components/ui/skeleton";
 import { adminLocale, adminRoutes } from "@/config/admin-routes";
 import { getSettingMeta } from "@/features/settings/admin-queries";
+import { getMediaOptions } from "@/features/media/admin-queries";
 import { ContactSettingsForm } from "@/features/settings/components/contact-settings-form";
-import { getContactSettings } from "@/features/settings/queries";
+import { PagePhotosForm } from "@/features/settings/components/page-photos-form";
+import { getContactSettings, getPagePhotoSettings } from "@/features/settings/queries";
 import { requirePermission } from "@/features/users/session";
 import { can } from "@/lib/permissions";
 
@@ -39,10 +41,12 @@ export default async function SettingsPage() {
 
 async function SettingsContent() {
   const user = await requirePermission("read", "settings", adminRoutes.settings);
-  const [t, contact, meta] = await Promise.all([
+  const [t, contact, photos, meta, mediaOptions] = await Promise.all([
     getTranslations({ locale: adminLocale, namespace: "AdminSettings" }),
     getContactSettings(),
-    getSettingMeta(user, "settings", ["contact"]),
+    getPagePhotoSettings(),
+    getSettingMeta(user, "settings", ["contact", "pagePhotos"]),
+    can(user, "read", "media") ? getMediaOptions(user) : [],
   ]);
   const canEdit = can(user, "update", "settings");
 
@@ -54,6 +58,18 @@ async function SettingsContent() {
         meta={<LastSaved meta={meta.contact} />}
       >
         <ContactSettingsForm defaultValues={contact} canEdit={canEdit} />
+      </AdminPanel>
+      <AdminPanel
+        title={t("photos.title")}
+        description={t("photos.description")}
+        meta={<LastSaved meta={meta.pagePhotos} />}
+      >
+        <PagePhotosForm
+          defaultValues={photos}
+          mediaOptions={mediaOptions}
+          canUploadMedia={can(user, "create", "media")}
+          canEdit={canEdit}
+        />
       </AdminPanel>
     </div>
   );

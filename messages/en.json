@@ -1141,7 +1141,9 @@
       "cancelPick": "Cancel",
       "upload": "Upload a new image",
       "backToLibrary": "Back to the library",
-      "remove": "Remove image"
+      "remove": "Remove image",
+      "fallback": "The site's built-in photo.",
+      "useFallback": "Use the built-in photo"
     },
     "preview": {
       "title": "Preview on the site",
@@ -1202,7 +1204,7 @@
     }
   },
   "AdminSettings": {
-    "description": "Head-office contact details and the partnership package shown on the site.",
+    "description": "Head-office contact details and the main photos shown on the site.",
     "contact": {
       "title": "Head-office contact",
       "description": "Used in the header, footer, Contact page and every general WhatsApp button.",
@@ -1223,6 +1225,18 @@
     "locales": {
       "id": "Bahasa Indonesia",
       "en": "English"
+    },
+    "photos": {
+      "title": "Page photos",
+      "description": "Photos in fixed places on the Home and Partnership pages. The site uses its built-in photo until one is picked.",
+      "homeHero": "Home main photo",
+      "homeHeroHint": "Top of the Home page. Shown upright, so keep the subject in the middle.",
+      "alt": "Photo description ({locale})",
+      "altHint": "Read aloud to blind visitors, for example \"Children learning in class\".",
+      "partnershipHero": "Partnership main photo",
+      "partnershipHeroHint": "Top of the Partnership page, on computer screens only. Shown upright.",
+      "partnerPanel": "Partner invitation photo",
+      "partnerPanelHint": "Invitation panel on Home and Partnership. Upright on phones, square on computers."
     }
   },
   "AdminSeo": {

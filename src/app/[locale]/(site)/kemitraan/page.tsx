@@ -7,6 +7,7 @@ import { PageCanvas } from "@/components/site/page-canvas";
 import { SectionTabs } from "@/components/site/section-tabs";
 import { getFaqItems } from "@/features/faq/queries";
 import { getPartnershipPage } from "@/features/partners/queries";
+import { getPagePhotos } from "@/features/settings/queries";
 import { TestimonialsSection } from "@/features/testimonials/components/testimonials-section";
 import { getTestimonials } from "@/features/testimonials/queries";
 import { getNetworkStats } from "@/features/units/queries";
@@ -42,11 +43,12 @@ export default async function PartnershipPage(props: PageProps<"/[locale]/kemitr
 
   const t = await getTranslations("Partnership");
   const tWhatsApp = await getTranslations("WhatsApp");
-  const [stats, content, stories, faqItems] = await Promise.all([
+  const [stats, content, stories, faqItems, photos] = await Promise.all([
     getNetworkStats(),
     getPartnershipPage(locale),
     getTestimonials(locale, "partner"),
     getFaqItems(locale, "partners"),
+    getPagePhotos(locale),
   ]);
 
   const tabs = [
@@ -65,6 +67,7 @@ export default async function PartnershipPage(props: PageProps<"/[locale]/kemitr
       <PartnershipHero
         stats={stats}
         highlights={content.benefits.filter((benefit) => benefit.featured)}
+        photo={photos.partnershipHero}
       />
       <SectionTabs label={t("tabs.label")} tabs={tabs} />
       <BenefitsSection benefits={content.benefits} />
@@ -93,7 +96,7 @@ export default async function PartnershipPage(props: PageProps<"/[locale]/kemitr
           whatsappMessage: tWhatsApp("partner"),
         }}
       />
-      <PartnerCtaSection activeUnits={stats.activeUnits} />
+      <PartnerCtaSection activeUnits={stats.activeUnits} photo={photos.partnerPanel} />
     </PageCanvas>
   );
 }

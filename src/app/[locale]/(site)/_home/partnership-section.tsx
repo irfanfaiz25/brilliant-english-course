@@ -5,15 +5,23 @@ import { CountUp } from "@/components/motion/count-up";
 import { PartnerPanel } from "@/components/site/partner-panel";
 import { Button } from "@/components/ui/button";
 import { getQuotaRules } from "@/features/quota/queries";
+import type { PagePhoto } from "@/features/settings/queries";
 import { Link } from "@/i18n/navigation";
 
 /** Partnership teaser for prospective partners: quota note and the number of units so far. */
-export async function PartnershipSection({ activeUnits }: { activeUnits: number }) {
+export async function PartnershipSection({
+  activeUnits,
+  photo,
+}: {
+  activeUnits: number;
+  photo: PagePhoto;
+}) {
   const [t, rules] = await Promise.all([getTranslations("Home.partnership"), getQuotaRules()]);
 
   return (
     <PartnerPanel
       titleId="partnership-title"
+      photo={photo}
       note={
         <>
           <MapPinnedIcon aria-hidden />
