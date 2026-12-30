@@ -42,7 +42,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
       siteName: siteConfig.name,
       locale: localeRegion[locale],
       alternateLocale: routing.locales.filter((l) => l !== locale).map((l) => localeRegion[l]),
+      images: [
+        {
+          url: siteConfig.shareImage.src,
+          width: siteConfig.shareImage.width,
+          height: siteConfig.shareImage.height,
+          alt: siteConfig.name,
+        },
+      ],
     },
+    twitter: { card: "summary_large_image" },
     // Closed to search engines until launch (ADR-043); pages never re-open it.
     ...(env.SITE_INDEXING ? {} : { robots: { index: false, follow: false } }),
   };

@@ -26,6 +26,15 @@ test("sitemap lists only pages that open, in both languages", async ({ request, 
   }
 });
 
+test("a shared link shows a preview image", async ({ request, baseURL }) => {
+  for (const path of ["/", "/en/partnership"]) {
+    const html = await (await request.get(path)).text();
+    const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    const preview = await request.get(new URL(image ?? "/missing-image", baseURL).pathname);
+    expect(preview.headers()["content-type"], path).toBe("image/jpeg");
+  }
+});
+
 test("old WordPress addresses lead to their new page", async ({ request }) => {
   const moved = {
     "/kemitraan-bec/": "/kemitraan",
