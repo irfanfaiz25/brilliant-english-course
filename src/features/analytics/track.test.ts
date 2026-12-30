@@ -40,6 +40,7 @@ describe("analytics", () => {
     const visit = (pathname: string) => {
       vi.stubGlobal("window", {
         dataLayer: window.dataLayer,
+        document: { referrer: "" },
         location: { pathname, href: `https://x.test${pathname}` },
       });
       startAnalytics();
@@ -60,15 +61,22 @@ describe("analytics", () => {
     expect(count("event", "page_view")).toBe(2);
   });
 
-  it("sets consent and the cleaned address before the tag starts counting", async () => {
+  it("sets consent and the cleaned addresses before the tag starts counting", async () => {
     const { startAnalytics } = await load("G-TEST123");
     vi.stubGlobal("window", {
+      document: { referrer: "https://x.test/cek-unit?q=Rina" },
       location: { pathname: "/unit", href: "https://x.test/unit?q=Rina&utm_source=ig" },
     });
     startAnalytics();
     const commands = window.dataLayer?.map((entry) => [...(entry as IArguments)] as unknown[]);
     expect(commands?.map(([name]) => name)).toEqual(["consent", "set", "js", "config"]);
-    expect(commands?.[1]).toEqual(["set", { page_location: "https://x.test/unit?utm_source=ig" }]);
+    expect(commands?.[1]).toEqual([
+      "set",
+      {
+        page_location: "https://x.test/unit?utm_source=ig",
+        page_referrer: "https://x.test/cek-unit",
+      },
+    ]);
   });
 
   it("tells chats from share links", async () => {

@@ -13,6 +13,8 @@ export const siteConfig = {
     width: 384,
     height: 371,
   },
+  /** Preview of a shared link (WhatsApp, Facebook, …) on pages without an image of their own. */
+  shareImage: { src: "/brand/share.jpg", width: 1200, height: 630 },
 } as const;
 
 /** Social networks the site links to; their URLs are part of the `contact` setting. */

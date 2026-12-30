@@ -879,8 +879,9 @@ Format: **ADR-NNN — Title** · Date · Status · Decision · Why · Alternativ
     2026-12-30); our `page_view` counts the later ones. `page_location` is set before `js`, or the first address is sent
     with its query string;
   - advertising storage, Google signals and ad personalization are off;
-  - in the GA4 stream, "Outbound clicks", "Form interactions" and "Page changes based on browser history events" stay
-    **off**: the first would send full WhatsApp links, the last would count every filter change as a page;
+  - in the GA4 stream, "Outbound clicks", "Site search", "Form interactions" and "Page changes based on browser history
+    events" stay **off**: the first would send full WhatsApp links, the second the search words of an address, the last
+    would count every filter change as a page;
   - the privacy policy (`/kebijakan-privasi`) lives in the messages, not in admin.
 - **Why:** The events answer the business questions without sending names or numbers to Google. The policy describes what
   the code does, so both change in the same PR.

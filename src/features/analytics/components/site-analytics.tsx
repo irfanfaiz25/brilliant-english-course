@@ -37,11 +37,12 @@ function PageViews() {
 /** Google Analytics of the public site; renders nothing where no measurement ID is set. */
 export function SiteAnalytics() {
   useEffect(() => {
-    // One listener instead of a client component around every WhatsApp button.
+    // One listener instead of a client component around every WhatsApp button. The mobile menu
+    // belongs to the header but is rendered in a portal outside it.
     const onClick = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest("a") : null;
       if (!link || !isWhatsAppChat(link.href)) return;
-      const area = link.closest("header")
+      const area = link.closest("header, [data-site-menu]")
         ? "header"
         : link.closest("footer")
           ? "footer"

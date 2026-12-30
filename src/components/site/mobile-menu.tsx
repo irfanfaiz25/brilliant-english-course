@@ -47,7 +47,7 @@ export function MobileMenu({ items, labels, whatsappUrl }: MobileMenuProps) {
           <MenuIcon aria-hidden />
         </Button>
       </SheetTrigger>
-      <SheetContent className="gap-8 overflow-y-auto">
+      <SheetContent data-site-menu className="gap-8 overflow-y-auto">
         <SheetHeader>
           <SheetTitle>{labels.title}</SheetTitle>
           <SheetDescription>{labels.description}</SheetDescription>
