@@ -35,18 +35,48 @@ describe("analytics", () => {
     ).toBe("https://x.test/cek-unit?utm_source=ig&gclid=1");
   });
 
-  it("counts a page once until the visitor moves on", async () => {
-    const { trackPageView } = await load("G-TEST123");
+  it("leaves the first page to the tag and counts every later page once", async () => {
+    const { startAnalytics, trackPageView } = await load("G-TEST123");
     const visit = (pathname: string) => {
       vi.stubGlobal("window", {
         dataLayer: window.dataLayer,
+        document: { referrer: "" },
         location: { pathname, href: `https://x.test${pathname}` },
       });
+      startAnalytics();
       trackPageView();
     };
-    ["/unit", "/unit", "/blog", "/unit"].forEach(visit);
-    const names = window.dataLayer?.map((entry) => (entry as IArguments)[1] as unknown);
-    expect(names?.filter((name) => name === "page_view")).toHaveLength(3);
+    const count = (command: string, target: string) =>
+      window.dataLayer?.filter((entry) => {
+        const [name, value] = [...(entry as IArguments)] as unknown[];
+        return name === command && value === target;
+      }).length;
+
+    ["/unit", "/unit"].forEach(visit);
+    expect(count("config", "G-TEST123")).toBe(1);
+    expect(count("event", "page_view")).toBe(0);
+
+    ["/blog", "/blog", "/unit"].forEach(visit);
+    expect(count("config", "G-TEST123")).toBe(1);
+    expect(count("event", "page_view")).toBe(2);
+  });
+
+  it("sets consent and the cleaned addresses before the tag starts counting", async () => {
+    const { startAnalytics } = await load("G-TEST123");
+    vi.stubGlobal("window", {
+      document: { referrer: "https://x.test/cek-unit?q=Rina" },
+      location: { pathname: "/unit", href: "https://x.test/unit?q=Rina&utm_source=ig" },
+    });
+    startAnalytics();
+    const commands = window.dataLayer?.map((entry) => [...(entry as IArguments)] as unknown[]);
+    expect(commands?.map(([name]) => name)).toEqual(["consent", "set", "js", "config"]);
+    expect(commands?.[1]).toEqual([
+      "set",
+      {
+        page_location: "https://x.test/unit?utm_source=ig",
+        page_referrer: "https://x.test/cek-unit",
+      },
+    ]);
   });
 
   it("tells chats from share links", async () => {

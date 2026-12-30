@@ -51,7 +51,35 @@ export function measuredLocation(href: string): string {
 
 let measuredPath: string | null = null;
 
-/** Counts the current page, once until the visitor moves to another path. */
+/**
+ * Configures the tag once: measurement only, no advertising features (ADR-054). The `js`
+ * command itself counts the current page, even with `send_page_view: false` on `config`. So the
+ * first page gets no `page_view` of ours, and the cleaned addresses must be set before `js`: set
+ * later, the full ones with their query strings are sent. The referrer can be a page of this site.
+ */
+export function startAnalytics() {
+  if (measuredPath !== null) return;
+  const { href, pathname } = window.location;
+  measuredPath = pathname;
+  gtag("consent", "default", {
+    analytics_storage: "granted",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  });
+  const { referrer } = window.document;
+  gtag("set", {
+    page_location: measuredLocation(href),
+    ...(referrer ? { page_referrer: measuredLocation(referrer) } : {}),
+  });
+  gtag("js", new Date());
+  gtag("config", analyticsId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+  });
+}
+
+/** Counts a page the visitor moved to, once until they move to another path. */
 export function trackPageView() {
   const { href, pathname } = window.location;
   if (pathname === measuredPath) return;
